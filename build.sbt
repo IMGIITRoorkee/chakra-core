@@ -6,6 +6,7 @@ ThisBuild / organization     := "in.channeli.img"
 ThisBuild / organizationName := "Information Management Group"
 
 lazy val root = (project in file("."))
+  .enablePlugins(JavaAppPackaging)
   .settings(
     name := "cms-transpiler",
     libraryDependencies += scalaTest % Test
