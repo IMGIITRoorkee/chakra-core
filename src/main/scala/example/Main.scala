@@ -1,48 +1,52 @@
 package example
 import scopt.OParser
 import java.lang.Runtime.Version
+import scala.xml._
 
+import format.XMLTree
 /* This is the main object which is run. We parse command line options to get
 the filename to transpile into HTML/CSS here. Magic begins!!
-*/
-object Main{
+ */
+object Main {
 
-    // This is the config class that is parsed from the command line
-    // arguments that the transpiler gets. Right now contains just a
-    // single filename
+  // This is the config class that is parsed from the command line
+  // arguments that the transpiler gets. Right now contains just a
+  // single filename
 
-    case class ExecConfig(
-        xmlFilename: String = ""// XML Filename input
-    )
+  case class ExecConfig(
+      xmlFilename: String = "" // XML Filename input
+  )
 
-    val builder = OParser.builder[ExecConfig]
+  val builder = OParser.builder[ExecConfig]
 
-    def parseCommandLine(args: Array[String]): ExecConfig = {
+  def parseCommandLine(args: Array[String]): Option[ExecConfig] = {
 
-        val parser = {
-            import builder._
+    val parser = {
+      import builder._
 
-            OParser.sequence(
-            programName("cms-transpiler"),
-            
-            opt[String]('f', "file").required()
-            .action((x, c) => c.copy(xmlFilename = x))
-            .text("provide your xml file")
-            )
-        }
-
-        OParser.parse(parser, args, ExecConfig()) match {
-            case Some(execConfig) => 
-                return execConfig
-            case _ => 
-                throw new Exception("Error parsing command line")
-        }
-        
+      OParser.sequence(
+        programName("cms-transpiler"),
+        head("HEAD of usage"),
+        opt[String]('f', "file")
+          .required()
+          .action((x, c) => c.copy(xmlFilename = x))
+          .text("provide your xml file")
+      )
     }
 
-    def main(args: Array[String]): Unit = {
-        parseCommandLine(args)
+    OParser.parse(parser, args, ExecConfig())
+  }
+
+  def main(args: Array[String]): Unit = {
+    var execConfig = parseCommandLine(args) match {
+      case Some(config) => {
+
+        var xmlTree = XMLTree.fromFile(config.xmlFilename)
+
+      }
+      case None => System.exit(1)
+
     }
+  }
 
 }
-

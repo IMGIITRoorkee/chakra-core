@@ -42,3 +42,19 @@ This packs the executable into a zip file present in `target/universal` director
 This project is written in Scala2, so follow Scala 2 syntax. Proper tests should be added for each of the component added to the transpiler.
 
 - Every Parent Component (the one's which have multiple types e.g Card can be an ImageCard, ContactCard etc) should be made an `abstract class` only in order to follow proper OOP guidelines.
+
+- The formmatting is done using [https://scalameta.org/scalafmt/docs/installation.html](scalafmt) version 3.0.5
+
+# Transpiler Structure
+
+- Standard scala XML library is used to get the initial XML Tree.
+
+- This is parsed to our structure then.
+
+- All the Components in the [https://github.com/IMGIITRoorkee/cms-component-library/blob/staging/structure.md](Component-Library) are represented by a base `Component` trait.
+
+- Two base classes are extended from it. `ParentNodeComponent` for Components which can be in any level of Document Tree, and `LeafNodeComponent` which are leaf nodes in the tree i.e don't have any children
+
+- Create new Spec by inheriting from the appropriate class and if this Spec can have different types (e.g Cards, Containers) keep this parent Spec as abstract. Then inherit its different types from this Spec.
+
+- Every Component also has a rawType member. This will be used to add a layer for checking if a child is valid for a Component or not. Currently, rudimentarily done by Component Name (which makes the whole point of Object-Oriented Structure useless 

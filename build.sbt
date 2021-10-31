@@ -10,7 +10,8 @@ lazy val root = (project in file("."))
   .settings(
     name := "cms-transpiler",
     libraryDependencies += scalaTest % Test,
-    libraryDependencies += "com.github.scopt" %% "scopt" % "4.0.1"
+    libraryDependencies += scopt,
+    libraryDependencies += scalaXml
   )
 
 // See https://www.scala-sbt.org/1.x/docs/Using-Sonatype.html for instructions on how to publish to Sonatype.
