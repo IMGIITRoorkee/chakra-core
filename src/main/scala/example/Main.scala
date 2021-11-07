@@ -4,6 +4,8 @@ import java.lang.Runtime.Version
 import scala.xml._
 
 import format.XMLTree
+import example.format.specs.ParentNodeComponent
+import example.format.specs.LeafNodeComponent
 /* This is the main object which is run. We parse command line options to get
 the filename to transpile into HTML/CSS here. Magic begins!!
  */
@@ -14,7 +16,8 @@ object Main {
   // single filename
 
   case class ExecConfig(
-      xmlFilename: String = "" // XML Filename input
+      xmlFilename: String = "", // XML Filename input
+      outFilename: String = ""
   )
 
   val builder = OParser.builder[ExecConfig]
@@ -30,7 +33,11 @@ object Main {
         opt[String]('f', "file")
           .required()
           .action((x, c) => c.copy(xmlFilename = x))
-          .text("provide your xml file")
+          .text("provide your xml file"),
+        opt[String]('o', "outfile")
+          .required()
+          .action((x, c) => c.copy(outFilename = x))
+          .text("Output HTML File required")
       )
     }
 
@@ -41,7 +48,14 @@ object Main {
     var execConfig = parseCommandLine(args) match {
       case Some(config) => {
 
-        var xmlTree = XMLTree.fromFile(config.xmlFilename)
+        var xmlTree: XMLTree = XMLTree.fromFile(config.xmlFilename)
+
+        var componentSpec = xmlTree.generateCompleteSpec()
+
+        componentSpec.rawType match {
+          case Some(value) => value.writeHtml()
+          case None        =>
+        }
 
       }
       case None => System.exit(1)

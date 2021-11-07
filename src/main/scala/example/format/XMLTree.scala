@@ -1,8 +1,45 @@
 package example.format
 
-class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
+import example.format.specs._
 
-  // We'll implement methods for the initial XML tree here.
+final case class CustomException(
+    private val message: String = "",
+    private val cause: Throwable = None.orNull
+) extends Exception(message, cause)
+
+case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
+
+  /*
+  This method takes a node of the tree and performs Bottom-up parsing on it to
+  generate the XML Tree.
+   */
+  def generateComponentSpec(xmlNode: xml.Node): Component = {
+
+    var children =
+      Seq(xmlNode.child: _*).map((childNode: xml.Node) => {
+        generateComponentSpec(childNode)
+      })
+
+    // Big Switch Coming up!!
+    xmlNode.label match {
+      case "FullWidth" => FullWidthContainer.parseNode(xmlNode, children)
+      case _           => new FullWidthContainer(children)
+    }
+
+  }
+
+  def generateCompleteSpec(): ParentNodeComponent = {
+
+    generateComponentSpec(rootDocumentNode) match {
+
+      case rootComponent: ParentNodeComponent => rootComponent
+
+      case _ =>
+        throw CustomException("XML base didnt have a proper parent component")
+
+    }
+
+  }
 
 }
 
