@@ -1,0 +1,43 @@
+package example.format
+
+class StringLanguageOutputWriter(indentStr: String) {
+  private val sb = new StringBuilder
+
+  var indentLevel = 0
+
+  def inc: Unit = indentLevel += 1
+  def dec: Unit = indentLevel -= 1
+  def indentNow: String = indentStr * indentLevel
+
+  def result = sb.toString
+
+  def add(other: StringLanguageOutputWriter) = sb.append(other.result)
+  def puts(s: String): Unit = {
+    sb.append(indentNow)
+    sb.append(s)
+    sb.append("\n")
+  }
+  def put(s: String): Unit = {
+    sb.append(s)
+  }
+  def puts: Unit = sb.append("\n")
+  def close = {}
+
+  def clear() = sb.clear()
+
+  /** Utility method that outputs several lines at once, splitting input by
+    * newline. Useful to print out multi-line comments, as for docstrings.
+    * @param prefix
+    *   prefix to prepend to every line
+    * @param lines
+    *   lines as a string, joined by newline
+    * @param hanging
+    *   prefix to prepend to every line except for the first (i.e. hanging
+    *   indent)
+    */
+  def putsLines(prefix: String, lines: String, hanging: String = ""): Unit = {
+    val strs = lines.split("\n")
+    puts(s"$prefix${strs(0)}")
+    strs.drop(1).foreach((line) => puts(s"$prefix$hanging$line"))
+  }
+}
