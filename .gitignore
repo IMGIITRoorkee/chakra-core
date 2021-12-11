@@ -1,3 +1,9 @@
 target/
 .bloop/
 .bsp/
+.metals/
+.vscode/
+project/project
+project/metals.sbt
+samples/
+.scalafmt.conf
