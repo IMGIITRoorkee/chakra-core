@@ -58,3 +58,6 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
 - Create new Spec by inheriting from the appropriate class and if this Spec can have different types (e.g Cards, Containers) keep this parent Spec as abstract. Then inherit its different types from this Spec.
 
 - Every Component also has a rawType member. This will be used to add a layer for checking if a child is valid for a Component or not. Currently, rudimentarily done by Component Name (which makes the whole point of Object-Oriented Structure useless 
+
+- Header and Footer not included as possible children because they would be inserted from their respective specfiles
+ 

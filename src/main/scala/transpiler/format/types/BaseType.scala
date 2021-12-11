@@ -57,11 +57,4 @@ abstract class RawType {
   }
 
 }
-/*
-<SampleTag>
-  innerHtml
-  <Children1>
-  <children2>
-</SampleTag>
 
- */
