@@ -30,7 +30,10 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 
     // Big Switch Coming up!!
     xmlNode.label match {
-      case "FullWidth" => FullWidthContainer.parseNode(xmlNode, children, innerHtml)
+      case "FullWidthContainer" => FullWidthContainer.parseNode(xmlNode, children, innerHtml)
+      case "HalfWidthContainer" => HalfWidthContainer.parseNode(xmlNode, children, innerHtml)
+      case "SixtyFortyContainer" => SixtyFortyContainer.parseNode(xmlNode, children, innerHtml)
+      case "FortySixtyContainer" => FortySixtyContainer.parseNode(xmlNode, children, innerHtml)
       case _ =>
         throw CustomException("Component Not implemented in the transpiler!")
     }
