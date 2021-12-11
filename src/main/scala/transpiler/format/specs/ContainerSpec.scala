@@ -42,10 +42,11 @@ object FullWidthContainer {
 
   def parseNode(
       xmlNode: xml.Node,
-      children: Seq[Component]
+      children: Seq[Component],
+      innerHtml: String
   ): FullWidthContainer = {
 
-    return new FullWidthContainer(children, xmlNode.text)
+    return new FullWidthContainer(children, innerHtml)
 
   }
 
@@ -67,10 +68,11 @@ object HalfWidthContainer {
 
   def parseNode(
       xmlNode: xml.Node,
-      children: Seq[Component]
+      children: Seq[Component],
+      innerHtml: String
   ): HalfWidthContainer = {
 
-    return new HalfWidthContainer(children, xmlNode.text)
+    return new HalfWidthContainer(children, innerHtml)
 
   }
 
@@ -93,10 +95,11 @@ object SixtyFortyContainer {
 
   def parseNode(
       xmlNode: xml.Node,
-      children: Seq[Component]
+      children: Seq[Component],
+      innerHtml: String
   ): SixtyFortyContainer = {
 
-    return new SixtyFortyContainer(children, xmlNode.text)
+    return new SixtyFortyContainer(children, innerHtml)
 
   }
 
@@ -115,10 +118,11 @@ object NinetyTenContainer {
 
   def parseNode(
       xmlNode: xml.Node,
-      children: Seq[Component]
+      children: Seq[Component],
+      innerHtml: String
   ): NinetyTenContainer = {
 
-    return new NinetyTenContainer(children, xmlNode.text)
+    return new NinetyTenContainer(children, innerHtml)
 
   }
 

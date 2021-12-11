@@ -3,17 +3,17 @@ package transpiler.format.specs
 import transpiler.format.types._
 
 /* A trait representing all components */
-sealed trait Component {
+abstract class  Component(innerHtml: String) {
   def componentName: String
   def rawType: Option[RawType]
-
+  def getInnerHtml: String = innerHtml
 }
 
 /* This abstrace class represents every component which can possibly have a child */
 abstract class ParentNodeComponent(
     children: Seq[Component],
     innerHtml: String
-) extends Component {
+) extends Component(innerHtml) {
 
   def validChildren: Seq[String]
 
@@ -23,7 +23,7 @@ abstract class ParentNodeComponent(
     return validChildren.contains(child.componentName)
   }
 
-  def getInnerHtml: String = innerHtml
+  // def getInnerHtml: String = innerHtml
 
   def isChildrenValid(): Boolean = {
     children.foreach { child =>
@@ -38,4 +38,4 @@ abstract class ParentNodeComponent(
 
 /* This abstart class represent every compoennt which will be in the leaf node of tree */
 abstract class LeafNodeComponent(parent: ParentNodeComponent, innerHtml: String)
-    extends Component
+    extends Component(innerHtml)
