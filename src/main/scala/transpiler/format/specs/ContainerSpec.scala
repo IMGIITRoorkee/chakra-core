@@ -1,12 +1,13 @@
-package example.format.specs
+package transpiler.format.specs
 
 import scala.xml
-import example.format.specs.ParentNodeComponent
-import example.format.types._
+import transpiler.format.specs.ParentNodeComponent
+import transpiler.format.types._
 
 abstract class ContainerSpec(
-    children: Seq[Component]
-) extends ParentNodeComponent(children) {
+    children: Seq[Component],
+    innerHtml: String
+) extends ParentNodeComponent(children, innerHtml) {
 
   override def componentName: String = "Component"
 
@@ -25,8 +26,9 @@ abstract class ContainerSpec(
 }
 
 class FullWidthContainer(
-    children: Seq[Component]
-) extends ContainerSpec(children) {
+    children: Seq[Component],
+    innerHtml: String
+) extends ContainerSpec(children, innerHtml) {
   override def componentName = "Full Width Container"
 
   override def rawType = Some(new FullWidthContainerType())
@@ -43,15 +45,16 @@ object FullWidthContainer {
       children: Seq[Component]
   ): FullWidthContainer = {
 
-    return new FullWidthContainer(children)
+    return new FullWidthContainer(children, xmlNode.text)
 
   }
 
 }
 
 class HalfWidthContainer(
-    children: Seq[Component]
-) extends ContainerSpec(children) {
+    children: Seq[Component],
+    innerHtml: String
+) extends ContainerSpec(children, innerHtml) {
   override def componentName = "Half Width Container"
 
   override def rawType = None
@@ -67,15 +70,16 @@ object HalfWidthContainer {
       children: Seq[Component]
   ): HalfWidthContainer = {
 
-    return new HalfWidthContainer(children)
+    return new HalfWidthContainer(children, xmlNode.text)
 
   }
 
 }
 
 class SixtyFortyContainer(
-    children: Seq[Component]
-) extends ContainerSpec(children) {
+    children: Seq[Component],
+    innerHtml: String
+) extends ContainerSpec(children, innerHtml) {
   override def componentName = "Sixty Forty Container"
 
   override def rawType = None
@@ -92,14 +96,15 @@ object SixtyFortyContainer {
       children: Seq[Component]
   ): SixtyFortyContainer = {
 
-    return new SixtyFortyContainer(children)
+    return new SixtyFortyContainer(children, xmlNode.text)
 
   }
 
 }
 class NinetyTenContainer(
-    children: Seq[Component]
-) extends ContainerSpec(children) {
+    children: Seq[Component],
+    innerHtml: String
+) extends ContainerSpec(children, innerHtml) {
   override def componentName = "Ninety Ten Container"
 
   override def rawType = None
@@ -113,7 +118,7 @@ object NinetyTenContainer {
       children: Seq[Component]
   ): NinetyTenContainer = {
 
-    return new NinetyTenContainer(children)
+    return new NinetyTenContainer(children, xmlNode.text)
 
   }
 

@@ -1,11 +1,17 @@
-package example
+package transpiler
+
+import java.io.File
+import java.io.PrintWriter
+
 import scopt.OParser
 import java.lang.Runtime.Version
 import scala.xml._
 
 import format.XMLTree
-import example.format.specs.ParentNodeComponent
-import example.format.specs.LeafNodeComponent
+import transpiler.format.specs.ParentNodeComponent
+import transpiler.format.specs.LeafNodeComponent
+
+import transpiler.format.StringLanguageOutputWriter
 /* This is the main object which is run. We parse command line options to get
 the filename to transpile into HTML/CSS here. Magic begins!!
  */
@@ -17,7 +23,9 @@ object Main {
 
   case class ExecConfig(
       xmlFilename: String = "", // XML Filename input
-      outFilename: String = ""
+      outFilename: String = "",
+      xmlHeaderSpec: String = "",
+      xmlFooterSpec: String = ""
   )
 
   val builder = OParser.builder[ExecConfig]
@@ -30,14 +38,20 @@ object Main {
       OParser.sequence(
         programName("cms-transpiler"),
         head("HEAD of usage"),
-        opt[String]('f', "file")
+        opt[String]('i', "input-spec")
           .required()
           .action((x, c) => c.copy(xmlFilename = x))
           .text("provide your xml file"),
         opt[String]('o', "outfile")
           .required()
           .action((x, c) => c.copy(outFilename = x))
-          .text("Output HTML File required")
+          .text("Output HTML File required"),
+        opt[String]('h', "header-spec")
+          .required()
+          .action((x, c) => c.copy(xmlHeaderSpec = x)),
+        opt[String]('f', "footer-spec")
+          .required()
+          .action((x, c) => c.copy(xmlFooterSpec = x))
       )
     }
 
@@ -52,10 +66,18 @@ object Main {
 
         var componentSpec = xmlTree.generateCompleteSpec()
 
+        var ioWriter: StringLanguageOutputWriter =
+          new StringLanguageOutputWriter("\t")
+
         componentSpec.rawType match {
-          case Some(value) => value.writeHtml()
-          case None        =>
+          case Some(typObj) => typObj.write(ioWriter, componentSpec)
+          case None         =>
         }
+
+        println(ioWriter.result)
+        val writer = new PrintWriter(new File(config.outFilename))
+        writer.write(ioWriter.result)
+        writer.close
 
       }
       case None => System.exit(1)

@@ -1,4 +1,4 @@
-package example.format
+package transpiler.format
 
 class StringLanguageOutputWriter(indentStr: String) {
   private val sb = new StringBuilder

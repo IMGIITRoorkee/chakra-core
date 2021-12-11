@@ -1,6 +1,6 @@
-package example.format
+package transpiler.format
 
-import example.format.specs._
+import transpiler.format.specs._
 
 final case class CustomException(
     private val message: String = "",
@@ -15,15 +15,22 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
    */
   def generateComponentSpec(xmlNode: xml.Node): Component = {
 
-    var children =
-      Seq(xmlNode.child: _*).map((childNode: xml.Node) => {
-        generateComponentSpec(childNode)
-      })
+    var children: Seq[Component] = Seq()
+
+    xmlNode.child.foreach { child =>
+      {
+        if (child.label != "#PCDATA") {
+          children = children :+ generateComponentSpec(child)
+        }
+
+      }
+    }
 
     // Big Switch Coming up!!
     xmlNode.label match {
       case "FullWidth" => FullWidthContainer.parseNode(xmlNode, children)
-      case _           => new FullWidthContainer(children)
+      case _ =>
+        throw CustomException("Component Not implemented in the transpiler!")
     }
 
   }
