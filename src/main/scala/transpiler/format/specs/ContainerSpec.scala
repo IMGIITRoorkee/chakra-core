@@ -58,7 +58,7 @@ class HalfWidthContainer(
 ) extends ContainerSpec(children, innerHtml) {
   override def componentName = "Half Width Container"
 
-  override def rawType = None
+  override def rawType = Some(new HalfWidthContainerType())
 
   override def validChildren = super.validChildren ++ Seq("Card", "I-Frame")
 

@@ -15,6 +15,8 @@ This method writes
  */
 abstract class RawType {
 
+  def styleClass: String = ???
+
   def writeHeader(ioWriter: StringLanguageOutputWriter): Unit = ???
 
   def writeFooter(ioWriter: StringLanguageOutputWriter): Unit = ???
@@ -57,4 +59,3 @@ abstract class RawType {
   }
 
 }
-
