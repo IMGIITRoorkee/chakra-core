@@ -11,7 +11,10 @@ import format.XMLTree
 import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.specs.LeafNodeComponent
 
-import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.{
+  StringLanguageOutputWriter => ioWriter,
+  JSONConfig
+}
 /* This is the main object which is run. We parse command line options to get
 the filename to transpile into HTML/CSS here. Magic begins!!
  */
@@ -77,6 +80,8 @@ object Main {
           case Some(typObj) => typObj.write(componentSpec)
           case None         =>
         }
+
+        JSONConfig.createConfig(config.configFile)
 
         println(ioWriter.result)
         val writer = new PrintWriter(new File(config.outFilename))

@@ -1,0 +1,120 @@
+package transpiler.format.utils
+
+import scala.io.Source
+
+import org.json4s._
+import org.json4s.jackson.JsonMethods._
+import transpiler.format.CustomException
+
+object JSONConfig {
+
+  private var configMap: Map[String, Any] = Map()
+
+  def jsonStrToMap(jsonStr: String): Map[String, Any] = {
+    implicit val formats = org.json4s.DefaultFormats
+
+    parse(jsonStr).extract[Map[String, Any]]
+  }
+
+  def createConfig(fileName: String): Unit = {
+
+    val fileContents = Source.fromFile(fileName).getLines.mkString
+
+    configMap = jsonStrToMap(fileContents)
+
+  }
+
+  def getCSSClasses(component: String): List[String] = {
+    var componentConfig = configMap(component)
+
+    var componentMap = asMapStr(componentConfig)
+
+    var cssClasses = getListStr(componentMap, "css_classes")
+
+    cssClasses match {
+      case cssList: List[String] => cssList
+      case _ => throw CustomException("Problem in CSS Class list")
+    }
+
+  }
+
+  def getPossibleChildren(component: String): List[String] = {
+    var componentConfig = configMap(component)
+
+    var componentMap = asMapStr(componentConfig)
+
+    var possibleChildren = getListStr(componentMap, "possible_children")
+
+    possibleChildren match {
+      case childrenList: List[String] => childrenList
+      case _ => throw CustomException("Problem in CSS Children List")
+    }
+  }
+
+  private def asMap(src: Any): Map[Any, Any] = {
+    src match {
+      case srcMap: Map[Any, Any] =>
+        srcMap
+      case unknown =>
+        throw CustomException("Error parsing Config JSON")
+    }
+  }
+
+  private def asMapStr(src: Any): Map[String, Any] =
+    anyMapToStrMap(asMap(src))
+
+  private def asMapStrStr(src: Any, path: List[String]): Map[String, String] =
+    anyMapToStrStrMap(asMap(src, path))
+
+  private def anyMapToStrMap(
+      anyMap: Map[Any, Any]
+  ): Map[String, Any] = {
+    anyMap.map { case (key, value) =>
+      val keyStr = asStr(key)
+      keyStr -> value
+    }
+  }
+  private def anyMapToStrStrMap(anyMap: Map[Any, Any]): Map[String, String] = {
+    anyMap.map { case (key, value) =>
+      val keyStr = asStr(key)
+      val valueStr = asStr(value)
+      keyStr -> valueStr
+    }
+  }
+
+  private def asStr(src: Any): String = {
+    src match {
+      case str: String =>
+        str
+      case n: Int =>
+        n.toString
+      case n: Long =>
+        n.toString
+      case n: Double =>
+        n.toString
+      case n: Boolean =>
+        n.toString
+      case _ =>
+        throw CustomException("Error Parsing key in Config")
+    }
+  }
+
+  private def getListStr(
+      src: Map[String, Any],
+      field: String
+  ): List[String] = {
+    src.get(field) match {
+      case Some(srcList: List[Any]) =>
+        srcList.zipWithIndex.map { case (element, idx) =>
+          asStr(element)
+        }
+      case Some(singleObject: String) =>
+        List(singleObject)
+      case None =>
+        List()
+      case unknown =>
+        throw CustomException("Problem getting css class list")
+    }
+  }
+
+}

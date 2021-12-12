@@ -4,4 +4,7 @@ object Dependencies {
   lazy val scalaTest = "org.scalatest" %% "scalatest" % "3.2.8"
   lazy val scopt = "com.github.scopt" %% "scopt" % "4.0.1"
   lazy val scalaXml = "org.scala-lang.modules" %% "scala-xml" % "2.0.0"
+  lazy val json4s = "org.json4s" %% "json4s-native" % "4.0.3"
+  lazy val json4sJackson = "org.json4s" %% "json4s-jackson" % "4.0.3"
+
 }
