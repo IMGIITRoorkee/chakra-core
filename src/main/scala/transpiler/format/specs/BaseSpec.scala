@@ -3,7 +3,7 @@ package transpiler.format.specs
 import transpiler.format.types._
 
 /* A trait representing all components */
-abstract class  Component(innerText: String) {
+abstract class Component(innerText: String) {
   def componentName: String
   def rawType: Option[RawType]
   def getInnerText: String = innerText
@@ -37,5 +37,4 @@ abstract class ParentNodeComponent(
 }
 
 /* This abstart class represent every compoennt which will be in the leaf node of tree */
-abstract class LeafNodeComponent(parent: ParentNodeComponent, innerText: String)
-    extends Component(innerText)
+abstract class LeafNodeComponent(innerText: String) extends Component(innerText)

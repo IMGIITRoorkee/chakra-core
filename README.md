@@ -43,6 +43,36 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
 
 - Every Parent Component (the one's which have multiple types e.g Card can be an ImageCard, ContactCard etc) should be made an `abstract class` only in order to follow proper OOP guidelines.
 
+- Extending `ParentNodeComponent` or `LeafNodeComponent`
+    - Decide wheather your component is a LeafNodeComponent(No child component POSSIBLE) or ParentNodeComponent(child component POSSIBLE)
+    - `Component` Class Members are
+        - `innerText` - Every HTML tag can have some inner text so this member represents that. (Getter member is `getInnerText`)
+        - `componentName` - Name of the component (as taken from the component library)
+        - `rawType` - This is the underlying `RawType` class for this component
+    - Implement a companion object for every **CONCRETE** component that you create. Implement a `parseNode` function in this object, whose signature for `ParentNodeComponent` is 
+    ```Scala
+    def parseNode(xmlNode: xml.Node, children: Seq[Component],innerText: String)
+    ```
+    for `ChildNodeComponent` is
+    ```Scala
+    def parseNode(xmlNode: xml.Node, innerText: String)
+    ```
+    - If your XML tag has attributes in it, these will be stored here in this component
+
+- Extending `RawType`
+
+    - This abstract class represents and writes the underlying HTML that we have to write for each component.
+    
+    - Class Members are
+        - `cssClasses` - A list of CSS Classes that the Raw Component has. This is parsed from the config json file.
+        - `htmlTag` - This member is the tag that the header and footer of this Component uses. Can be div, img or such HTML tags. It's default value is div, override this in your `ComponentType` class if needed.
+
+    - Class Methods are:
+        - `writeHeader` - This method writes the main tag of the component including its CSS Classes. Override this when you need to add attributes other than `class` in your tag opening (like img tag etc).
+        - `writeFooter` - This method closes the main tag of the component. It need not be overridden for most (if not all) cases.
+        - `writeText` - This method writed the inner Text of the component. Need not be overriden in most cases.
+        - `write` - This is the main method which is called by the transpiler on every component's type to write its HTML. Override this if required (as will for many components).
+
 - The formmatting is done using [https://scalameta.org/scalafmt/docs/installation.html](scalafmt) version 3.0.5
 
 # Transpiler Structure
