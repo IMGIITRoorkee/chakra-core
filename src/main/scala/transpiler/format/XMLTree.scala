@@ -34,6 +34,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "HalfWidthContainer" => HalfWidthContainer.parseNode(xmlNode, children, innerText)
       case "SixtyFortyContainer" => SixtyFortyContainer.parseNode(xmlNode, children, innerText)
       case "FortySixtyContainer" => FortySixtyContainer.parseNode(xmlNode, children, innerText)
+      case "EightyTwentyContainer" => EightyTwentyContainer.parseNode(xmlNode, children, innerText)
+      case "TwentyEightyContainer" => TwentyEightyContainer.parseNode(xmlNode, children, innerText)
       case _ =>
         throw CustomException("Component Not implemented in the transpiler!")
     }

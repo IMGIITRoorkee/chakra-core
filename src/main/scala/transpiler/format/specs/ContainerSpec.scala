@@ -132,25 +132,55 @@ object FortySixtyContainer {
 
 }
 
-class NinetyTenContainer(
+class EightyTwentyContainer(
     children: Seq[Component],
     innerText: String
 ) extends ContainerSpec(children, innerText) {
-  override def componentName = "Ninety Ten Container"
+  override def componentName = "Eighty Twenty Container"
 
-  override def rawType = None
+  override def rawType = Some(new EightyTwentyContainerType())
+
+  override def validChildren =
+    super.validChildren ++ Seq("Header", "Footer", "Container")
 
 }
 
-object NinetyTenContainer {
+object EightyTwentyContainer {
 
   def parseNode(
       xmlNode: xml.Node,
       children: Seq[Component],
       innerText: String
-  ): NinetyTenContainer = {
+  ): EightyTwentyContainer = {
 
-    return new NinetyTenContainer(children, innerText)
+    return new EightyTwentyContainer(children, innerText)
+
+  }
+
+}
+
+class TwentyEightyContainer(
+    children: Seq[Component],
+    innerText: String
+) extends ContainerSpec(children, innerText) {
+  override def componentName = "Twenty Eighty Container"
+
+  override def rawType = Some(new TwentyEightyContainerType())
+
+  override def validChildren =
+    super.validChildren ++ Seq("Header", "Footer", "Container")
+
+}
+
+object TwentyEightyContainer {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      innerText: String
+  ): TwentyEightyContainer = {
+
+    return new TwentyEightyContainer(children, innerText)
 
   }
 
