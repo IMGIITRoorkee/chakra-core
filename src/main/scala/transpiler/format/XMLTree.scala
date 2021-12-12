@@ -16,11 +16,11 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
   def generateComponentSpec(xmlNode: xml.Node): Component = {
 
     var children: Seq[Component] = Seq()
-    var innerHtml: String = ""
+    var innerText: String = ""
     xmlNode.child.foreach { child =>
       {
         if (child.label == "#PCDATA"){
-          innerHtml = child.toString()
+          innerText = child.toString()
         }else {
           children = children :+ generateComponentSpec(child)
         }
@@ -30,10 +30,10 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 
     // Big Switch Coming up!!
     xmlNode.label match {
-      case "FullWidthContainer" => FullWidthContainer.parseNode(xmlNode, children, innerHtml)
-      case "HalfWidthContainer" => HalfWidthContainer.parseNode(xmlNode, children, innerHtml)
-      case "SixtyFortyContainer" => SixtyFortyContainer.parseNode(xmlNode, children, innerHtml)
-      case "FortySixtyContainer" => FortySixtyContainer.parseNode(xmlNode, children, innerHtml)
+      case "FullWidthContainer" => FullWidthContainer.parseNode(xmlNode, children, innerText)
+      case "HalfWidthContainer" => HalfWidthContainer.parseNode(xmlNode, children, innerText)
+      case "SixtyFortyContainer" => SixtyFortyContainer.parseNode(xmlNode, children, innerText)
+      case "FortySixtyContainer" => FortySixtyContainer.parseNode(xmlNode, children, innerText)
       case _ =>
         throw CustomException("Component Not implemented in the transpiler!")
     }

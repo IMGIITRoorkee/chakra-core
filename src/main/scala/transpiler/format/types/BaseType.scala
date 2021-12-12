@@ -21,7 +21,7 @@ abstract class RawType {
 
   def writeFooter(): Unit = ???
 
-  def writeHtml(innerHtml: String): Unit =
+  def writeText(innerText: String): Unit =
     ???
 
   def write(
@@ -44,7 +44,7 @@ abstract class RawType {
 
         }
 
-        writeHtml(parentNode.getInnerHtml)
+        writeText(parentNode.getInnerText)
       }
 
       case leafNode: LeafNodeComponent =>

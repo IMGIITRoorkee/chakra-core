@@ -10,10 +10,10 @@ abstract class ContainerType() extends RawType {
     ioWriter.puts(s"</div>")
   }
 
-  override def writeHtml(
-      innerHtml: String
+  override def writeText(
+      innerText: String
   ): Unit = {
-    ioWriter.puts(innerHtml)
+    ioWriter.puts(innerText)
   }
 
 }

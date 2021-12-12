@@ -6,8 +6,8 @@ import transpiler.format.types._
 
 abstract class ContainerSpec(
     children: Seq[Component],
-    innerHtml: String
-) extends ParentNodeComponent(children, innerHtml) {
+    innerText: String
+) extends ParentNodeComponent(children, innerText) {
 
   override def componentName: String = "Component"
 
@@ -27,8 +27,8 @@ abstract class ContainerSpec(
 
 class FullWidthContainer(
     children: Seq[Component],
-    innerHtml: String
-) extends ContainerSpec(children, innerHtml) {
+    innerText: String
+) extends ContainerSpec(children, innerText) {
   override def componentName = "Full Width Container"
 
   override def rawType = Some(new FullWidthContainerType())
@@ -43,10 +43,10 @@ object FullWidthContainer {
   def parseNode(
       xmlNode: xml.Node,
       children: Seq[Component],
-      innerHtml: String
+      innerText: String
   ): FullWidthContainer = {
 
-    return new FullWidthContainer(children, innerHtml)
+    return new FullWidthContainer(children, innerText)
 
   }
 
@@ -54,8 +54,8 @@ object FullWidthContainer {
 
 class HalfWidthContainer(
     children: Seq[Component],
-    innerHtml: String
-) extends ContainerSpec(children, innerHtml) {
+    innerText: String
+) extends ContainerSpec(children, innerText) {
   override def componentName = "Half Width Container"
 
   override def rawType = Some(new HalfWidthContainerType())
@@ -69,10 +69,10 @@ object HalfWidthContainer {
   def parseNode(
       xmlNode: xml.Node,
       children: Seq[Component],
-      innerHtml: String
+      innerText: String
   ): HalfWidthContainer = {
 
-    return new HalfWidthContainer(children, innerHtml)
+    return new HalfWidthContainer(children, innerText)
 
   }
 
@@ -80,8 +80,8 @@ object HalfWidthContainer {
 
 class SixtyFortyContainer(
     children: Seq[Component],
-    innerHtml: String
-) extends ContainerSpec(children, innerHtml) {
+    innerText: String
+) extends ContainerSpec(children, innerText) {
   override def componentName = "Sixty Forty Container"
 
   override def rawType = Some(new SixtyFortyContainerType())
@@ -96,10 +96,10 @@ object SixtyFortyContainer {
   def parseNode(
       xmlNode: xml.Node,
       children: Seq[Component],
-      innerHtml: String
+      innerText: String
   ): SixtyFortyContainer = {
 
-    return new SixtyFortyContainer(children, innerHtml)
+    return new SixtyFortyContainer(children, innerText)
 
   }
 
@@ -107,8 +107,8 @@ object SixtyFortyContainer {
 
 class FortySixtyContainer(
     children: Seq[Component],
-    innerHtml: String
-) extends ContainerSpec(children, innerHtml) {
+    innerText: String
+) extends ContainerSpec(children, innerText) {
   override def componentName = "Forty Sixty Container"
 
   override def rawType = Some(new FortySixtyContainerType())
@@ -123,10 +123,10 @@ object FortySixtyContainer {
   def parseNode(
       xmlNode: xml.Node,
       children: Seq[Component],
-      innerHtml: String
+      innerText: String
   ): FortySixtyContainer = {
 
-    return new FortySixtyContainer(children, innerHtml)
+    return new FortySixtyContainer(children, innerText)
 
   }
 
@@ -134,8 +134,8 @@ object FortySixtyContainer {
 
 class NinetyTenContainer(
     children: Seq[Component],
-    innerHtml: String
-) extends ContainerSpec(children, innerHtml) {
+    innerText: String
+) extends ContainerSpec(children, innerText) {
   override def componentName = "Ninety Ten Container"
 
   override def rawType = None
@@ -147,10 +147,10 @@ object NinetyTenContainer {
   def parseNode(
       xmlNode: xml.Node,
       children: Seq[Component],
-      innerHtml: String
+      innerText: String
   ): NinetyTenContainer = {
 
-    return new NinetyTenContainer(children, innerHtml)
+    return new NinetyTenContainer(children, innerText)
 
   }
 
