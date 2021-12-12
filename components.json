@@ -69,5 +69,24 @@
             "Description",
             "Slider"
         ]
+    },
+    "ListItem": {
+        "css_classes": [
+            "liatItem"
+        ],
+        "possible_children": []
+    },
+    "List": {
+        "css_classes": [
+            "ui",
+            "list"
+        ],
+        "possible_children": []
+    },
+    "FlexBox": {
+        "css_classes": [
+            "ui",
+            "flexbox"
+        ]
     }
 }

@@ -3,6 +3,7 @@ package transpiler.format.specs
 import scala.xml
 import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.types._
+import transpiler.format.utils.{JSONConfig => config}
 
 abstract class ContainerSpec(
     children: Seq[Component],
@@ -29,9 +30,11 @@ class FullWidthContainer(
     children: Seq[Component],
     innerText: String
 ) extends ContainerSpec(children, innerText) {
-  override def componentName = "Full Width Container"
+  override def componentName = "FullWidthContainer"
 
-  override def rawType = Some(new FullWidthContainerType())
+  override def rawType = Some(
+    new FullWidthContainerType(config.getCSSClasses(componentName))
+  )
 
   override def validChildren =
     super.validChildren ++ Seq("Header", "Footer", "Container")
@@ -56,9 +59,11 @@ class HalfWidthContainer(
     children: Seq[Component],
     innerText: String
 ) extends ContainerSpec(children, innerText) {
-  override def componentName = "Half Width Container"
+  override def componentName = "HalfWidthContainer"
 
-  override def rawType = Some(new HalfWidthContainerType())
+  override def rawType = Some(
+    new HalfWidthContainerType(config.getCSSClasses(componentName))
+  )
 
   override def validChildren = super.validChildren ++ Seq("Card", "I-Frame")
 
@@ -82,9 +87,11 @@ class SixtyFortyContainer(
     children: Seq[Component],
     innerText: String
 ) extends ContainerSpec(children, innerText) {
-  override def componentName = "Sixty Forty Container"
+  override def componentName = "SixtyFortyContainer"
 
-  override def rawType = Some(new SixtyFortyContainerType())
+  override def rawType = Some(
+    new SixtyFortyContainerType(config.getCSSClasses(componentName))
+  )
 
   override def validChildren =
     super.validChildren ++ Seq("Header", "Footer", "Container")
@@ -109,9 +116,11 @@ class FortySixtyContainer(
     children: Seq[Component],
     innerText: String
 ) extends ContainerSpec(children, innerText) {
-  override def componentName = "Forty Sixty Container"
+  override def componentName = "FortySixtyContainer"
 
-  override def rawType = Some(new FortySixtyContainerType())
+  override def rawType = Some(
+    new FortySixtyContainerType(config.getCSSClasses(componentName))
+  )
 
   override def validChildren =
     super.validChildren ++ Seq("Header", "Footer", "Container")
@@ -136,9 +145,11 @@ class EightyTwentyContainer(
     children: Seq[Component],
     innerText: String
 ) extends ContainerSpec(children, innerText) {
-  override def componentName = "Eighty Twenty Container"
+  override def componentName = "EightyTwentyContainer"
 
-  override def rawType = Some(new EightyTwentyContainerType())
+  override def rawType = Some(
+    new EightyTwentyContainerType(config.getCSSClasses(componentName))
+  )
 
   override def validChildren =
     super.validChildren ++ Seq("Header", "Footer", "Container")
@@ -163,9 +174,11 @@ class TwentyEightyContainer(
     children: Seq[Component],
     innerText: String
 ) extends ContainerSpec(children, innerText) {
-  override def componentName = "Twenty Eighty Container"
+  override def componentName = "TwentyEightyContainer"
 
-  override def rawType = Some(new TwentyEightyContainerType())
+  override def rawType = Some(
+    new TwentyEightyContainerType(config.getCSSClasses(componentName))
+  )
 
   override def validChildren =
     super.validChildren ++ Seq("Header", "Footer", "Container")

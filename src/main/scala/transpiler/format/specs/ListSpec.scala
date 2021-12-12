@@ -3,15 +3,18 @@ package transpiler.format.specs
 import scala.xml
 import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.types._
+import transpiler.format.utils.{JSONConfig => config}
 
 class ListItem(
     children: Seq[Component],
     innerText: String
 ) extends ParentNodeComponent(children, innerText) {
 
-  override def componentName = "List Item"
+  override def componentName = "ListItem"
 
-  override def rawType = Some(new BasicListItemType())
+  override def rawType = Some(
+    new BasicListItemType(config.getCSSClasses(componentName))
+  )
 
   override def validChildren = Seq("Description", "Icon")
 
@@ -36,9 +39,11 @@ class List(
     innerText: String
 ) extends ParentNodeComponent(children, innerText) {
 
-  override def componentName = "Basic List"
+  override def componentName = "List"
 
-  override def rawType = Some(new BasicListType())
+  override def rawType = Some(
+    new BasicListType(config.getCSSClasses(componentName))
+  )
 
   override def validChildren = Seq("ListItem")
 

@@ -76,12 +76,12 @@ object Main {
 
         var componentSpec = xmlTree.generateCompleteSpec()
 
+        JSONConfig.createConfig(config.configFile)
+
         componentSpec.rawType match {
           case Some(typObj) => typObj.write(componentSpec)
           case None         =>
         }
-
-        JSONConfig.createConfig(config.configFile)
 
         println(ioWriter.result)
         val writer = new PrintWriter(new File(config.outFilename))

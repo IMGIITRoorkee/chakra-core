@@ -9,20 +9,28 @@ import transpiler.format.specs.{
   LeafNodeComponent
 }
 import transpiler.format.CustomException
+
 /*
-RawType is a trait every rawType for a component inherits from.
-This method writes
+RawType is an abstract class every rawType for a component inherits from.
+It has a styleClass list for the css classes that it uses
  */
-abstract class RawType {
+abstract class RawType(cssClasses: List[String]) {
 
-  def styleClass: String = ???
+  def htmlTag = "div"
 
-  def writeHeader(): Unit = ???
+  def writeHeader(): Unit = {
+    ioWriter.puts(s"<$htmlTag class=\"${cssClasses.mkString(" ")}\" >")
+  }
 
-  def writeFooter(): Unit = ???
+  def writeFooter(): Unit = {
+    ioWriter.puts(s"</$htmlTag>")
+  }
 
-  def writeText(innerText: String): Unit =
-    ???
+  def writeText(
+      innerText: String
+  ): Unit = {
+    ioWriter.puts(innerText)
+  }
 
   def write(
       component: Component

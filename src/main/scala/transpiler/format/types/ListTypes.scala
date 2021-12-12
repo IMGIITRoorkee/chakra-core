@@ -4,16 +4,8 @@ import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.specs.{ParentNodeComponent, Component}
 import transpiler.format.CustomException
 
-abstract class ListItemType() extends RawType {
-  override def writeFooter(): Unit = {
-    ioWriter.puts(s"</div>")
-  }
-
-  override def writeText(
-      innerText: String
-  ): Unit = {
-    ioWriter.puts(innerText)
-  }
+abstract class ListItemType(cssClasses: List[String])
+    extends RawType(cssClasses) {
 
   override def write(
       component: Component
@@ -56,31 +48,9 @@ abstract class ListItemType() extends RawType {
   }
 }
 
-class BasicListItemType() extends ListItemType {
-  override def styleClass: String = "listItem"
+class BasicListItemType(cssClasses: List[String])
+    extends ListItemType(cssClasses) {}
 
-  override def writeHeader(): Unit = {
-    ioWriter.puts(s"<div class=\"${styleClass}\">")
-  }
-}
+abstract class ListType(cssClasses: List[String]) extends RawType(cssClasses) {}
 
-abstract class ListType() extends RawType {
-  override def writeFooter(): Unit = {
-    ioWriter.puts(s"</div>")
-  }
-
-  override def writeText(
-      innerText: String
-  ): Unit = {
-    ioWriter.puts(innerText)
-  }
-
-}
-
-class BasicListType() extends ListType {
-  override def styleClass: String = "ui list"
-
-  override def writeHeader(): Unit = {
-    ioWriter.puts(s"<div class=\"${styleClass}\">")
-  }
-}
+class BasicListType(cssClasses: List[String]) extends ListType(cssClasses) {}

@@ -4,21 +4,11 @@ import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.specs.{ParentNodeComponent, Component}
 import transpiler.format.CustomException
 
-abstract class ContainerType() extends RawType {
+abstract class ContainerType(cssClasses: List[String])
+    extends RawType(cssClasses) {}
 
-  override def writeFooter(): Unit = {
-    ioWriter.puts(s"</div>")
-  }
-
-  override def writeText(
-      innerText: String
-  ): Unit = {
-    ioWriter.puts(innerText)
-  }
-
-}
-
-abstract class DividedContainerType() extends ContainerType {
+abstract class DividedContainerType(cssClasses: List[String])
+    extends ContainerType(cssClasses) {
   override def write(
       component: Component
   ): Unit = {
@@ -61,62 +51,20 @@ abstract class DividedContainerType() extends ContainerType {
 
 }
 
-class FullWidthContainerType() extends ContainerType {
+class FullWidthContainerType(cssClasses: List[String])
+    extends ContainerType(cssClasses) {}
 
-  override def styleClass: String = "ui full-width-container"
+class HalfWidthContainerType(cssClasses: List[String])
+    extends DividedContainerType(cssClasses) {}
 
-  override def writeHeader(): Unit = {
-    ioWriter.puts(s"<div class=\"${styleClass}\">")
-  }
+class SixtyFortyContainerType(cssClasses: List[String])
+    extends DividedContainerType(cssClasses) {}
 
-}
+class FortySixtyContainerType(cssClasses: List[String])
+    extends DividedContainerType(cssClasses) {}
 
-class HalfWidthContainerType() extends DividedContainerType {
+class EightyTwentyContainerType(cssClasses: List[String])
+    extends DividedContainerType(cssClasses) {}
 
-  override def styleClass: String = "ui half-width-container"
-
-  override def writeHeader(): Unit = {
-    ioWriter.puts(s"<div class=\"${styleClass}\">")
-  }
-
-}
-
-class SixtyFortyContainerType() extends DividedContainerType {
-
-  override def styleClass: String = "ui sixty-forty-container"
-
-  override def writeHeader(): Unit = {
-    ioWriter.puts(s"<div class=\"${styleClass}\">")
-  }
-
-}
-
-class FortySixtyContainerType() extends DividedContainerType {
-
-  override def styleClass: String = "ui forty-sixty-container"
-
-  override def writeHeader(): Unit = {
-    ioWriter.puts(s"<div class=\"${styleClass}\">")
-  }
-
-}
-
-class EightyTwentyContainerType() extends DividedContainerType {
-  override def styleClass: String = "ui eighty-twenty-container"
-
-  override def writeHeader(): Unit = {
-    ioWriter.puts(s"<div class=\"${styleClass}\">")
-  }
-
-}
-
-class TwentyEightyContainerType() extends DividedContainerType {
-  override def styleClass: String = "ui twenty-eighty-container"
-
-  override def writeHeader(): Unit = {
-    ioWriter.puts(s"<div class=\"${styleClass}\">")
-  }
-
-}
-
-
+class TwentyEightyContainerType(cssClasses: List[String])
+    extends DividedContainerType(cssClasses) {}
