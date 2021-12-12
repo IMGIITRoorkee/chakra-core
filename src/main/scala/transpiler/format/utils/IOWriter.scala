@@ -1,4 +1,4 @@
-package transpiler.format
+package transpiler.format.utils
 
 object StringLanguageOutputWriter {
   private val sb = new StringBuilder

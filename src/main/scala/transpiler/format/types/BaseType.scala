@@ -2,7 +2,7 @@ package transpiler.format.types
 
 import transpiler.format.specs.Component
 
-import transpiler.format.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.specs.{
   Component,
   ParentNodeComponent,

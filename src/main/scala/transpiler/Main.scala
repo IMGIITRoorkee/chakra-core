@@ -11,7 +11,7 @@ import format.XMLTree
 import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.specs.LeafNodeComponent
 
-import transpiler.format.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 /* This is the main object which is run. We parse command line options to get
 the filename to transpile into HTML/CSS here. Magic begins!!
  */
@@ -25,7 +25,8 @@ object Main {
       xmlFilename: String = "", // XML Filename input
       outFilename: String = "",
       xmlHeaderSpec: String = "",
-      xmlFooterSpec: String = ""
+      xmlFooterSpec: String = "",
+      configFile: String = ""
   )
 
   val builder = OParser.builder[ExecConfig]
@@ -37,7 +38,7 @@ object Main {
 
       OParser.sequence(
         programName("cms-transpiler"),
-        head("HEAD of usage"),
+        head("CMS Transpiler 0.1.0"),
         opt[String]('i', "input-spec")
           .required()
           .action((x, c) => c.copy(xmlFilename = x))
@@ -48,10 +49,16 @@ object Main {
           .text("Output HTML File required"),
         opt[String]('h', "header-spec")
           .required()
-          .action((x, c) => c.copy(xmlHeaderSpec = x)),
+          .action((x, c) => c.copy(xmlHeaderSpec = x))
+          .text("Header Spec for the page required"),
         opt[String]('f', "footer-spec")
           .required()
           .action((x, c) => c.copy(xmlFooterSpec = x))
+          .text("Footer Spec for the page required"),
+        opt[String]('c', "config-file")
+          .required()
+          .action((x, c) => c.copy(configFile = x))
+          .text("YAML config for the component library required")
       )
     }
 
