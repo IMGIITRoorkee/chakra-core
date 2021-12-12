@@ -11,7 +11,7 @@ import format.XMLTree
 import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.specs.LeafNodeComponent
 
-import transpiler.format.StringLanguageOutputWriter
+import transpiler.format.{StringLanguageOutputWriter => ioWriter}
 /* This is the main object which is run. We parse command line options to get
 the filename to transpile into HTML/CSS here. Magic begins!!
  */
@@ -66,11 +66,8 @@ object Main {
 
         var componentSpec = xmlTree.generateCompleteSpec()
 
-        var ioWriter: StringLanguageOutputWriter =
-          new StringLanguageOutputWriter("\t")
-
         componentSpec.rawType match {
-          case Some(typObj) => typObj.write(ioWriter, componentSpec)
+          case Some(typObj) => typObj.write(componentSpec)
           case None         =>
         }
 

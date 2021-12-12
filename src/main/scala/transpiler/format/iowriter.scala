@@ -1,8 +1,8 @@
 package transpiler.format
 
-class StringLanguageOutputWriter(indentStr: String) {
+object StringLanguageOutputWriter {
   private val sb = new StringBuilder
-
+  private val indentStr = "\t"
   var indentLevel = 0
 
   def inc: Unit = indentLevel += 1
@@ -11,7 +11,7 @@ class StringLanguageOutputWriter(indentStr: String) {
 
   def result = sb.toString
 
-  def add(other: StringLanguageOutputWriter) = sb.append(other.result)
+  def add(other: StringBuilder) = sb.append(other.result())
   def puts(s: String): Unit = {
     sb.append(indentNow)
     sb.append(s)

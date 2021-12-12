@@ -1,17 +1,16 @@
 package transpiler.format.types
 
-import transpiler.format.StringLanguageOutputWriter
+import transpiler.format.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.specs.{ParentNodeComponent, Component}
 import transpiler.format.CustomException
 
 abstract class ContainerType() extends RawType {
 
-  override def writeFooter(ioWriter: StringLanguageOutputWriter): Unit = {
+  override def writeFooter(): Unit = {
     ioWriter.puts(s"</div>")
   }
 
   override def writeHtml(
-      ioWriter: StringLanguageOutputWriter,
       innerHtml: String
   ): Unit = {
     ioWriter.puts(innerHtml)
@@ -21,11 +20,10 @@ abstract class ContainerType() extends RawType {
 
 abstract class DividedContainerType() extends ContainerType {
   override def write(
-      ioWriter: StringLanguageOutputWriter,
       component: Component
   ): Unit = {
 
-    writeHeader(ioWriter)
+    writeHeader()
 
     ioWriter.inc
 
@@ -35,7 +33,7 @@ abstract class DividedContainerType() extends ContainerType {
       case parentComponent: ParentNodeComponent => {
         var child = parentComponent.getChildren(0)
         child.rawType match {
-          case Some(typObj) => typObj.write(ioWriter, child)
+          case Some(typObj) => typObj.write(child)
           case None         => throw CustomException("Type Object Not found")
         }
 
@@ -46,7 +44,7 @@ abstract class DividedContainerType() extends ContainerType {
 
         child = parentComponent.getChildren(1)
         child.rawType match {
-          case Some(typObj) => typObj.write(ioWriter, child)
+          case Some(typObj) => typObj.write(child)
           case None         => throw CustomException("Type Object Not found")
         }
         ioWriter.dec
@@ -57,7 +55,7 @@ abstract class DividedContainerType() extends ContainerType {
 
     ioWriter.dec
 
-    writeFooter(ioWriter)
+    writeFooter()
 
   }
 
@@ -67,10 +65,9 @@ class FullWidthContainerType() extends ContainerType {
 
   override def styleClass: String = "ui full-width-container"
 
-  override def writeHeader(ioWriter: StringLanguageOutputWriter): Unit = {
+  override def writeHeader(): Unit = {
     ioWriter.puts(s"<div class=\"${styleClass}\">")
   }
-
 
 }
 
@@ -78,11 +75,9 @@ class HalfWidthContainerType() extends DividedContainerType {
 
   override def styleClass: String = "ui half-width-container"
 
-  override def writeHeader(ioWriter: StringLanguageOutputWriter): Unit = {
+  override def writeHeader(): Unit = {
     ioWriter.puts(s"<div class=\"${styleClass}\">")
   }
-
-  
 
 }
 
@@ -90,7 +85,7 @@ class SixtyFortyContainerType() extends DividedContainerType {
 
   override def styleClass: String = "ui sixty-forty-container"
 
-  override def writeHeader(ioWriter: StringLanguageOutputWriter): Unit = {
+  override def writeHeader(): Unit = {
     ioWriter.puts(s"<div class=\"${styleClass}\">")
   }
 
@@ -100,7 +95,7 @@ class FortySixtyContainerType() extends DividedContainerType {
 
   override def styleClass: String = "ui forty-sixty-container"
 
-  override def writeHeader(ioWriter: StringLanguageOutputWriter): Unit = {
+  override def writeHeader(): Unit = {
     ioWriter.puts(s"<div class=\"${styleClass}\">")
   }
 

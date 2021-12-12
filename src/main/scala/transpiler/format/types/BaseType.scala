@@ -2,7 +2,7 @@ package transpiler.format.types
 
 import transpiler.format.specs.Component
 
-import transpiler.format.StringLanguageOutputWriter
+import transpiler.format.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.specs.{
   Component,
   ParentNodeComponent,
@@ -17,19 +17,18 @@ abstract class RawType {
 
   def styleClass: String = ???
 
-  def writeHeader(ioWriter: StringLanguageOutputWriter): Unit = ???
+  def writeHeader(): Unit = ???
 
-  def writeFooter(ioWriter: StringLanguageOutputWriter): Unit = ???
+  def writeFooter(): Unit = ???
 
-  def writeHtml(ioWriter: StringLanguageOutputWriter, innerHtml: String): Unit =
+  def writeHtml(innerHtml: String): Unit =
     ???
 
   def write(
-      ioWriter: StringLanguageOutputWriter,
       component: Component
   ): Unit = {
 
-    writeHeader(ioWriter)
+    writeHeader()
 
     ioWriter.inc
 
@@ -38,14 +37,14 @@ abstract class RawType {
         parentNode.getChildren.foreach { child =>
           {
             child.rawType match {
-              case Some(typObj) => typObj.write(ioWriter, child)
+              case Some(typObj) => typObj.write(child)
               case None => throw CustomException("Type Object Not found")
             }
           }
 
         }
 
-        writeHtml(ioWriter, parentNode.getInnerHtml)
+        writeHtml(parentNode.getInnerHtml)
       }
 
       case leafNode: LeafNodeComponent =>
@@ -54,7 +53,7 @@ abstract class RawType {
 
     ioWriter.dec
 
-    writeFooter(ioWriter)
+    writeFooter()
 
   }
 
