@@ -100,3 +100,23 @@ class FortySixtyContainerType() extends DividedContainerType {
   }
 
 }
+
+class EightyTwentyContainerType() extends DividedContainerType {
+  override def styleClass: String = "ui eighty-twenty-container"
+
+  override def writeHeader(ioWriter: StringLanguageOutputWriter): Unit = {
+    ioWriter.puts(s"<div class=\"${styleClass}\">")
+  }
+
+}
+
+class TwentyEightyContainerType() extends DividedContainerType {
+  override def styleClass: String = "ui twenty-eighty-container"
+
+  override def writeHeader(ioWriter: StringLanguageOutputWriter): Unit = {
+    ioWriter.puts(s"<div class=\"${styleClass}\">")
+  }
+
+}
+
+
