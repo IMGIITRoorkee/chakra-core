@@ -60,4 +60,5 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
 - Every Component also has a rawType member. This will be used to add a layer for checking if a child is valid for a Component or not. Currently, rudimentarily done by Component Name (which makes the whole point of Object-Oriented Structure useless 
 
 - Header and Footer not included as possible children because they would be inserted from their respective specfiles
- 
+
+- Using components.json instead of yaml because scala doesn't have a native yaml parser we need to use native java class for the same.
