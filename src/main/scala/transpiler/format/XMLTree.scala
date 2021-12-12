@@ -19,9 +19,9 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
     var innerText: String = ""
     xmlNode.child.foreach { child =>
       {
-        if (child.label == "#PCDATA"){
+        if (child.label == "#PCDATA") {
           innerText = child.toString()
-        }else {
+        } else {
           children = children :+ generateComponentSpec(child)
         }
 
@@ -30,12 +30,20 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 
     // Big Switch Coming up!!
     xmlNode.label match {
-      case "FullWidthContainer" => FullWidthContainer.parseNode(xmlNode, children, innerText)
-      case "HalfWidthContainer" => HalfWidthContainer.parseNode(xmlNode, children, innerText)
-      case "SixtyFortyContainer" => SixtyFortyContainer.parseNode(xmlNode, children, innerText)
-      case "FortySixtyContainer" => FortySixtyContainer.parseNode(xmlNode, children, innerText)
-      case "EightyTwentyContainer" => EightyTwentyContainer.parseNode(xmlNode, children, innerText)
-      case "TwentyEightyContainer" => TwentyEightyContainer.parseNode(xmlNode, children, innerText)
+      case "FullWidthContainer" =>
+        FullWidthContainer.parseNode(xmlNode, children, innerText)
+      case "HalfWidthContainer" =>
+        HalfWidthContainer.parseNode(xmlNode, children, innerText)
+      case "SixtyFortyContainer" =>
+        SixtyFortyContainer.parseNode(xmlNode, children, innerText)
+      case "FortySixtyContainer" =>
+        FortySixtyContainer.parseNode(xmlNode, children, innerText)
+      case "EightyTwentyContainer" =>
+        EightyTwentyContainer.parseNode(xmlNode, children, innerText)
+      case "TwentyEightyContainer" =>
+        TwentyEightyContainer.parseNode(xmlNode, children, innerText)
+      case "ListItem" => ListItem.parseNode(xmlNode, children, innerText)
+      case "List"     => List.parseNode(xmlNode, children, innerText)
       case _ =>
         throw CustomException("Component Not implemented in the transpiler!")
     }
