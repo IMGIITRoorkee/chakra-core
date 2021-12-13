@@ -3,7 +3,7 @@ package transpiler.format.specs
 import scala.xml
 import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.types._
-import transpiler.format.utils.{JSONConfig => config}
+import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 
 class ListItem(
     children: Seq[Component],
@@ -34,30 +34,32 @@ object ListItem {
 
 }
 
-class List(
+// Cannot use List because it collides with scala List class
+class BasicList(
     children: Seq[Component],
-    innerText: String
-) extends ParentNodeComponent(children, innerText) {
+    innerText: String,
+    inverted: Boolean = false
+) extends ParentNodeComponent(children, innerText, inverted) {
 
   override def componentName = "List"
 
   override def rawType = Some(
-    new BasicListType(config.getCSSClasses(componentName))
+    new BasicListType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 
   override def validChildren = Seq("ListItem")
 
 }
 
-object List {
+object BasicList {
 
   def parseNode(
       xmlNode: xml.Node,
       children: Seq[Component],
       innerText: String
-  ): List = {
+  ): BasicList = {
 
-    return new List(children, innerText)
+    return new BasicList(children, innerText, utils.getInverted(xmlNode))
 
   }
 

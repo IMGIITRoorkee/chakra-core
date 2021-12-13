@@ -17,7 +17,7 @@
             "Divider"
         ]
     },
-    "SixtFortyContainer": {
+    "SixtyFortyContainer": {
         "css_classes": [
             "ui",
             "sixty-forty-container"
@@ -37,7 +37,7 @@
             "IFrame"
         ]
     },
-    "HalfWidthConatiner": {
+    "HalfWidthContainer": {
         "css_classes": [
             "ui",
             "half-width-container"

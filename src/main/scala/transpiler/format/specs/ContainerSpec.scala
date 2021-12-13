@@ -3,12 +3,13 @@ package transpiler.format.specs
 import scala.xml
 import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.types._
-import transpiler.format.utils.{JSONConfig => config}
+import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 
 abstract class ContainerSpec(
     children: Seq[Component],
-    innerText: String
-) extends ParentNodeComponent(children, innerText) {
+    innerText: String,
+    inverted: Boolean = false
+) extends ParentNodeComponent(children, innerText, inverted) {
 
   override def componentName: String = "Component"
 
@@ -28,12 +29,15 @@ abstract class ContainerSpec(
 
 class FullWidthContainer(
     children: Seq[Component],
-    innerText: String
-) extends ContainerSpec(children, innerText) {
+    innerText: String,
+    inverted: Boolean = false
+) extends ContainerSpec(children, innerText, inverted) {
   override def componentName = "FullWidthContainer"
 
   override def rawType = Some(
-    new FullWidthContainerType(config.getCSSClasses(componentName))
+    new FullWidthContainerType(
+      getCSSClasses(config.getCSSClasses(componentName))
+    )
   )
 
   override def validChildren =
@@ -48,8 +52,11 @@ object FullWidthContainer {
       children: Seq[Component],
       innerText: String
   ): FullWidthContainer = {
-
-    return new FullWidthContainer(children, innerText)
+    return new FullWidthContainer(
+      children,
+      innerText,
+      utils.getInverted(xmlNode)
+    )
 
   }
 
@@ -57,12 +64,15 @@ object FullWidthContainer {
 
 class HalfWidthContainer(
     children: Seq[Component],
-    innerText: String
-) extends ContainerSpec(children, innerText) {
+    innerText: String,
+    inverted: Boolean = false
+) extends ContainerSpec(children, innerText, inverted) {
   override def componentName = "HalfWidthContainer"
 
   override def rawType = Some(
-    new HalfWidthContainerType(config.getCSSClasses(componentName))
+    new HalfWidthContainerType(
+      getCSSClasses(config.getCSSClasses(componentName))
+    )
   )
 
   override def validChildren = super.validChildren ++ Seq("Card", "I-Frame")
@@ -77,7 +87,11 @@ object HalfWidthContainer {
       innerText: String
   ): HalfWidthContainer = {
 
-    return new HalfWidthContainer(children, innerText)
+    return new HalfWidthContainer(
+      children,
+      innerText,
+      utils.getInverted(xmlNode)
+    )
 
   }
 
@@ -85,12 +99,15 @@ object HalfWidthContainer {
 
 class SixtyFortyContainer(
     children: Seq[Component],
-    innerText: String
-) extends ContainerSpec(children, innerText) {
+    innerText: String,
+    inverted: Boolean = false
+) extends ContainerSpec(children, innerText, inverted) {
   override def componentName = "SixtyFortyContainer"
 
   override def rawType = Some(
-    new SixtyFortyContainerType(config.getCSSClasses(componentName))
+    new SixtyFortyContainerType(
+      getCSSClasses(config.getCSSClasses(componentName))
+    )
   )
 
   override def validChildren =
@@ -106,7 +123,11 @@ object SixtyFortyContainer {
       innerText: String
   ): SixtyFortyContainer = {
 
-    return new SixtyFortyContainer(children, innerText)
+    return new SixtyFortyContainer(
+      children,
+      innerText,
+      utils.getInverted(xmlNode)
+    )
 
   }
 
@@ -114,12 +135,15 @@ object SixtyFortyContainer {
 
 class FortySixtyContainer(
     children: Seq[Component],
-    innerText: String
-) extends ContainerSpec(children, innerText) {
+    innerText: String,
+    inverted: Boolean = false
+) extends ContainerSpec(children, innerText, inverted) {
   override def componentName = "FortySixtyContainer"
 
   override def rawType = Some(
-    new FortySixtyContainerType(config.getCSSClasses(componentName))
+    new FortySixtyContainerType(
+      getCSSClasses(config.getCSSClasses(componentName))
+    )
   )
 
   override def validChildren =
@@ -135,7 +159,11 @@ object FortySixtyContainer {
       innerText: String
   ): FortySixtyContainer = {
 
-    return new FortySixtyContainer(children, innerText)
+    return new FortySixtyContainer(
+      children,
+      innerText,
+      utils.getInverted(xmlNode)
+    )
 
   }
 
@@ -143,12 +171,15 @@ object FortySixtyContainer {
 
 class EightyTwentyContainer(
     children: Seq[Component],
-    innerText: String
-) extends ContainerSpec(children, innerText) {
+    innerText: String,
+    inverted: Boolean = false
+) extends ContainerSpec(children, innerText, inverted) {
   override def componentName = "EightyTwentyContainer"
 
   override def rawType = Some(
-    new EightyTwentyContainerType(config.getCSSClasses(componentName))
+    new EightyTwentyContainerType(
+      getCSSClasses(config.getCSSClasses(componentName))
+    )
   )
 
   override def validChildren =
@@ -164,7 +195,11 @@ object EightyTwentyContainer {
       innerText: String
   ): EightyTwentyContainer = {
 
-    return new EightyTwentyContainer(children, innerText)
+    return new EightyTwentyContainer(
+      children,
+      innerText,
+      utils.getInverted(xmlNode)
+    )
 
   }
 
@@ -172,12 +207,15 @@ object EightyTwentyContainer {
 
 class TwentyEightyContainer(
     children: Seq[Component],
-    innerText: String
-) extends ContainerSpec(children, innerText) {
+    innerText: String,
+    inverted: Boolean = false
+) extends ContainerSpec(children, innerText, inverted) {
   override def componentName = "TwentyEightyContainer"
 
   override def rawType = Some(
-    new TwentyEightyContainerType(config.getCSSClasses(componentName))
+    new TwentyEightyContainerType(
+      getCSSClasses(config.getCSSClasses(componentName))
+    )
   )
 
   override def validChildren =
@@ -193,7 +231,11 @@ object TwentyEightyContainer {
       innerText: String
   ): TwentyEightyContainer = {
 
-    return new TwentyEightyContainer(children, innerText)
+    return new TwentyEightyContainer(
+      children,
+      innerText,
+      utils.getInverted(xmlNode)
+    )
 
   }
 

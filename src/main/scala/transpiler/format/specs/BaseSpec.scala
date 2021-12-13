@@ -3,17 +3,24 @@ package transpiler.format.specs
 import transpiler.format.types._
 
 /* A trait representing all components */
-abstract class Component(innerText: String) {
+abstract class Component(innerText: String, inverted: Boolean = false) {
   def componentName: String
   def rawType: Option[RawType]
   def getInnerText: String = innerText
+  def getCSSClasses(confCSSClasses: List[String]): List[String] = {
+    if (inverted)
+      return confCSSClasses ++ List("inverted")
+    else
+      return confCSSClasses
+  }
 }
 
 /* This abstrace class represents every component which can possibly have a child */
 abstract class ParentNodeComponent(
     children: Seq[Component],
-    innerText: String
-) extends Component(innerText) {
+    innerText: String,
+    inverted: Boolean = false
+) extends Component(innerText, inverted) {
 
   def validChildren: Seq[String]
 
@@ -37,4 +44,5 @@ abstract class ParentNodeComponent(
 }
 
 /* This abstart class represent every compoennt which will be in the leaf node of tree */
-abstract class LeafNodeComponent(innerText: String) extends Component(innerText)
+abstract class LeafNodeComponent(innerText: String, inverted: Boolean = false)
+    extends Component(innerText, inverted)

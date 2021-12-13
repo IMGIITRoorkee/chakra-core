@@ -3,7 +3,7 @@ package transpiler.format.specs
 import transpiler.format.specs.{ParentNodeComponent, LeafNodeComponent}
 import transpiler.format.types._
 import transpiler.format.CustomException
-import transpiler.format.utils.JSONConfig
+import transpiler.format.utils.{JSONConfig => config}
 
 /*
 This spec contains all the common HTML Document elements
@@ -16,7 +16,7 @@ class HTML(children: Seq[Component], innerText: String, val lang: String)
   def componentName: String = "HTML"
   def validChildren: Seq[String] = Seq("Head", "Body")
   def rawType: Option[RawType] = Some(
-    new HTMLType(JSONConfig.getCSSClasses(componentName))
+    new HTMLType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 }
 
