@@ -18,7 +18,7 @@ abstract class RawType(cssClasses: List[String]) {
 
   def htmlTag = "div"
 
-  def writeHeader(): Unit = {
+  def writeHeader(component: Component): Unit = {
     ioWriter.puts(s"<$htmlTag class=\"${cssClasses.mkString(" ")}\" >")
   }
 
@@ -36,7 +36,7 @@ abstract class RawType(cssClasses: List[String]) {
       component: Component
   ): Unit = {
 
-    writeHeader()
+    writeHeader(component)
 
     ioWriter.inc
 
@@ -51,14 +51,13 @@ abstract class RawType(cssClasses: List[String]) {
           }
 
         }
-
-        writeText(parentNode.getInnerText)
       }
 
       case leafNode: LeafNodeComponent =>
 
     }
 
+    writeText(component.getInnerText)
     ioWriter.dec
 
     writeFooter()

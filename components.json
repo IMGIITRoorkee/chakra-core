@@ -88,5 +88,8 @@
             "ui",
             "flexbox"
         ]
+    },
+    "HTML": {
+        "css_classes": []
     }
 }

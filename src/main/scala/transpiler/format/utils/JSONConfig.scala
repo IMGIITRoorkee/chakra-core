@@ -51,9 +51,10 @@ object JSONConfig {
     }
   }
 
+  // TODO: Maybe add scala type reflection to deal with possible erasure bugs? Or too much work :p
   private def asMap(src: Any): Map[Any, Any] = {
     src match {
-      case srcMap: Map[Any, Any] =>
+      case srcMap: Map[Any, Any] @unchecked =>
         srcMap
       case unknown =>
         throw CustomException("Error parsing Config JSON")

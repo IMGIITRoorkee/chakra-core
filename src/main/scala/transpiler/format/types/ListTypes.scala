@@ -11,7 +11,7 @@ abstract class ListItemType(cssClasses: List[String])
       component: Component
   ): Unit = {
 
-    writeHeader()
+    writeHeader(component)
 
     ioWriter.inc
 

@@ -57,7 +57,7 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
     ```Scala
     def parseNode(xmlNode: xml.Node, innerText: String)
     ```
-    - If your XML tag has attributes in it, these will be stored here in this component
+    - If your XML tag has attributes in it, these will be stored here in this component. See HTML component for example.
 
 - Extending `RawType`
 
@@ -70,7 +70,7 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
     - Class Methods are:
         - `writeHeader` - This method writes the main tag of the component including its CSS Classes. Override this when you need to add attributes other than `class` in your tag opening (like img tag etc).
         - `writeFooter` - This method closes the main tag of the component. It need not be overridden for most (if not all) cases.
-        - `writeText` - This method writed the inner Text of the component. Need not be overriden in most cases.
+        - `writeText` - This method writes the inner Text of the component. Need not be overriden in most cases.
         - `write` - This is the main method which is called by the transpiler on every component's type to write its HTML. Override this if required (as will for many components).
 
 - The formmatting is done using [https://scalameta.org/scalafmt/docs/installation.html](scalafmt) version 3.0.5
