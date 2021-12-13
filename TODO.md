@@ -5,3 +5,4 @@
 - Add constraint support to the components
 - ~~Convert `StringLanguageOutputWriter` class to object and remove instance passing across types~~
 - Write specs for components
+- Implement relevent javascript loading feature for components when they're parsed

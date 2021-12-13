@@ -87,9 +87,19 @@
         "css_classes": [
             "ui",
             "flexbox"
-        ]
+        ],
+        "possible_children": []
     },
     "HTML": {
         "css_classes": []
+    },
+    "FloatingButton": {
+        "css_classes": [
+            "ui",
+            "floating-btn"
+        ],
+        "possible_children": [
+            "Image"
+        ]
     }
 }
