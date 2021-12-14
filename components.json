@@ -101,5 +101,36 @@
         "possible_children": [
             "Image"
         ]
+    },
+    "Table": {
+        "css_classes": [
+            "ui",
+            "table"
+        ],
+        "possible_children": [
+            "TableRow"
+        ]
+    },
+    "TableRow": {
+        "css_classes": [
+            "ui",
+            "table-row"
+        ],
+        "possible_children": [
+            "TableHeadCell",
+            "TableValueCell"
+        ]
+    },
+    "TableHeadCell": {
+        "css_classes": [
+            "ui",
+            "table-head"
+        ]
+    },
+    "TableValueCell": {
+        "css_classes": [
+            "ui",
+            "table-value"
+        ]
     }
 }

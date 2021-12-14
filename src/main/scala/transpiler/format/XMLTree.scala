@@ -48,6 +48,10 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "HTML"     => HTML.parseNode(xmlNode, children, innerText)
       case "FloatingButton" =>
         FloatingButton.parseNode(xmlNode, children, innerText)
+      case "Table"          => Table.parseNode(xmlNode, children)
+      case "TableRow"       => TableRow.parseNode(xmlNode, children)
+      case "TableHeadCell"  => TableHeadCell.parseNode(xmlNode, innerText)
+      case "TableValueCell" => TableValueCell.parseNode(xmlNode, innerText)
       case _ =>
         throw CustomException("Component Not implemented in the transpiler!")
     }

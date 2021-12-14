@@ -18,7 +18,7 @@ abstract class Component(innerText: String, inverted: Boolean = false) {
 /* This abstrace class represents every component which can possibly have a child */
 abstract class ParentNodeComponent(
     children: Seq[Component],
-    innerText: String,
+    innerText: String = "",
     inverted: Boolean = false
 ) extends Component(innerText, inverted) {
 
