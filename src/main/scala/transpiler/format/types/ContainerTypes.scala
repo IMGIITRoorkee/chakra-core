@@ -71,3 +71,7 @@ class TwentyEightyContainerType(cssClasses: List[String])
 
 class TabsContainerType(cssClasses: List[String])
     extends ContainerType(cssClasses) {}
+
+    class NumberedCardContainerType(cssClasses: List[String])
+    extends ContainerType(cssClasses) {}
+  

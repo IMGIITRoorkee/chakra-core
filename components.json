@@ -236,5 +236,24 @@
         "css_classes": [
             "ui"
         ]
+    },
+    "NumberedCardContainer": {
+        "css_classes": [
+            "ui",
+            "numbered-card-container"
+        ],
+        "possible_children": [
+            "NumberedCard"
+        ]
+    },
+    "NumberedCard": {
+        "css_classes": [
+            "ui",
+            "numbered-card"
+        ],
+        "possible_children": [
+            "Description"
+        ]
     }
+    
 }

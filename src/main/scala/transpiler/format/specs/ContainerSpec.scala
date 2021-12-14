@@ -286,3 +286,32 @@ object TabsContainer {
   }
 
 }
+
+class NumberedCardContainer(
+    children: Seq[Component],
+    innerText: String,
+) extends ParentNodeComponent(children, innerText) {
+
+    override def componentName = "NumberedCardContainer"
+
+    override def rawType = Some(
+    new NumberedCardContainerType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren = Seq("NumberedCard")
+
+}
+
+object NumberedCardContainer {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      innerText: String,
+  ): NumberedCardContainer = {
+
+    return new NumberedCardContainer(children, innerText)
+
+  }
+
+}

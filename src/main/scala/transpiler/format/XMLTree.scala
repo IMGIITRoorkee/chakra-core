@@ -59,6 +59,9 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "ArrowLink"      => ArrowLink.parseNode(xmlNode, innerText)
       case "InvertedButton" => InvertedButton.parseNode(xmlNode, innerText)
       case "MultiButton"    => MultiButton.parseNode(xmlNode, children)
+      case "NumberedCard" => NumberedCard.parseNode(xmlNode, children, innerText)
+      case "NumberedCardContainer" =>
+        NumberedCardContainer.parseNode(xmlNode, children, innerText)
       case "TabsContainer" =>
         TabsContainer.parseNode(xmlNode, children, innerText)
       case "Tabs"           => Tabs.parseNode(xmlNode, children, innerText)

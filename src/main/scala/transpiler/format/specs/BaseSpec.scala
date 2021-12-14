@@ -43,6 +43,6 @@ abstract class ParentNodeComponent(
 
 }
 
-/* This abstart class represent every compoennt which will be in the leaf node of tree */
+/* This abstart class represent every component which will be in the leaf node of tree */
 abstract class LeafNodeComponent(innerText: String, inverted: Boolean = false)
     extends Component(innerText, inverted)
