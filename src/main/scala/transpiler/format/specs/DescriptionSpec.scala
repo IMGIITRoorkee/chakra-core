@@ -9,28 +9,24 @@ class Description(
     innerText: String,
     val alignment: String,
     val font: String
-) extends LeafNodeComponent(innerText){
-    
-    override def componentName: String = "Description"
+) extends LeafNodeComponent(innerText) {
 
-    override def rawType: Option[RawType] = Some(
-        new DescriptionType(getCSSClasses(config.getCSSClasses(componentName)) :+ alignment :+ font)
+  override def componentName: String = "Description"
+
+  override def rawType: Option[RawType] = Some(
+    new DescriptionType(
+      getCSSClasses(config.getCSSClasses(componentName)) :+ alignment :+ font
     )
+  )
 }
 
 object Description {
-    def parseNode(xmlNode: xml.Node, innerText: String): Description = {
-
-    var alignment = xmlNode.attribute("alignment") match {
-      case Some(value) => value.text
-      case None => ""
-    }
-    var font = xmlNode.attribute("font") match {
-      case Some(value) => value.text
-      case None => ""
-    }
-
-    return new Description(innerText, alignment, font)
+  def parseNode(xmlNode: xml.Node, innerText: String): Description = {
+    return new Description(
+      innerText,
+      utils.getAttrib(xmlNode, "alignment"),
+      utils.getAttrib(xmlNode, "font")
+    )
 
   }
 }

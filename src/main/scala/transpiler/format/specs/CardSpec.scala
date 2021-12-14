@@ -17,15 +17,15 @@ class NumberedCard(
     innerText: String,
     inverted: Boolean = false,
     val title: String
-) extends CardSpec(children, innerText, inverted) {
+) extends ParentNodeComponent(children, innerText, inverted) {
 
-    override def componentName = "NumberedCard"
+  override def componentName = "NumberedCard"
 
-    override def rawType = Some(
+  override def rawType = Some(
     new NumberedCardType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 
-  override def validChildren : Seq[String] = Seq("Description")
+  override def validChildren: Seq[String] = Seq("Description")
 
 }
 
@@ -35,15 +35,15 @@ object NumberedCard {
       xmlNode: xml.Node,
       children: Seq[Component],
       innerText: String,
-      inverted: Boolean = false,
+      inverted: Boolean = false
   ): NumberedCard = {
 
-    var title = xmlNode.attribute("title") match {
-      case Some(value) => value.text
-      case None => throw CustomException("Missing required argument title in Numbered Card")
-    }
-
-    return new NumberedCard(children, innerText, utils.getInverted(xmlNode), title)
+    return new NumberedCard(
+      children,
+      innerText,
+      utils.getInverted(xmlNode),
+      utils.getAttrib(xmlNode, "title")
+    )
 
   }
 
