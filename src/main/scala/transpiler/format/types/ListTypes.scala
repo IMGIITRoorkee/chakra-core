@@ -54,3 +54,6 @@ class BasicListItemType(cssClasses: List[String])
 abstract class ListType(cssClasses: List[String]) extends RawType(cssClasses) {}
 
 class BasicListType(cssClasses: List[String]) extends ListType(cssClasses) {}
+
+class BlueBasicListType(cssClasses: List[String])
+    extends ListType(cssClasses) {}

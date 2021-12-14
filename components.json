@@ -88,6 +88,14 @@
         ],
         "possible_children": []
     },
+    "BlueBasicList": {
+        "css_classes": [
+            "ui",
+            "list",
+            "list-bluebg"
+        ],
+        "possible_children": []
+    },
     "FlexBox": {
         "css_classes": [
             "ui",
@@ -255,5 +263,4 @@
             "Description"
         ]
     }
-    
 }
