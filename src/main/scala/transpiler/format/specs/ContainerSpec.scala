@@ -240,3 +240,49 @@ object TwentyEightyContainer {
   }
 
 }
+
+class TabsContainer(
+    children: Seq[Component],
+    innerText: String,
+    inverted: Boolean = false,
+    tabType: String = "primary"
+) extends ContainerSpec(children, innerText, inverted) {
+  override def componentName = "TabsContainer"
+
+  override def getCSSClasses(confCSSClasses: List[String]): List[String] = {
+    super.getCSSClasses(confCSSClasses) ++ List(tabType)
+  }
+  override def rawType = Some(
+    new TabsContainerType(
+      getCSSClasses(config.getCSSClasses(componentName))
+    )
+  )
+
+  override def validChildren =
+    super.validChildren ++ Seq("Tabs", "Contents")
+
+}
+
+object TabsContainer {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      innerText: String
+  ): TabsContainer = {
+    var tabType = utils.getAttrib(xmlNode, "tab-type") match {
+      case "primary"   => "primary"
+      case "secondary" => "secondary"
+      case _           => "primary"
+    }
+
+    return new TabsContainer(
+      children,
+      innerText,
+      utils.getInverted(xmlNode),
+      tabType
+    )
+
+  }
+
+}

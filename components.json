@@ -185,5 +185,41 @@
             "dark",
             "inverted-button"
         ]
+    },
+    "TabsContainer": {
+        "css_classes": [
+            "ui",
+            "tabs-container"
+        ],
+        "possible_children": [
+            "Tabs",
+            "Contents"
+        ]
+    },
+    "Tabs": {
+        "css_classes": [
+            "tabs"
+        ],
+        "possible_children": [
+            "Tab"
+        ]
+    },
+    "Contents": {
+        "css_classes": [
+            "contents"
+        ],
+        "possible_children": [
+            "Content"
+        ]
+    },
+    "Tab": {
+        "css_classes": [
+            "tab"
+        ]
+    },
+    "Content": {
+        "css_classes": [
+            "content"
+        ]
     }
 }

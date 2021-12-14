@@ -68,3 +68,6 @@ class EightyTwentyContainerType(cssClasses: List[String])
 
 class TwentyEightyContainerType(cssClasses: List[String])
     extends DividedContainerType(cssClasses) {}
+
+class TabsContainerType(cssClasses: List[String])
+    extends ContainerType(cssClasses) {}
