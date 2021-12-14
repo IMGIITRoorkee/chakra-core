@@ -132,5 +132,11 @@
             "ui",
             "table-value"
         ]
+    },
+    "Description": {
+        "css_classes": [
+            "ui",
+            "description"
+        ]
     }
 }
