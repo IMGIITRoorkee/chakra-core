@@ -67,6 +67,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Tab"            => Tab.parseNode(xmlNode, innerText)
       case "TypographyText" => TypographyText.parseNode(xmlNode, innerText)
       case "TypographyLink" => TypographyLink.parseNode(xmlNode, innerText)
+      case "Body"           => Body.parseNode(xmlNode, children, innerText)
       case whoa =>
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"

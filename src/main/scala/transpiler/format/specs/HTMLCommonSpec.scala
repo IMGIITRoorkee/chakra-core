@@ -3,7 +3,7 @@ package transpiler.format.specs
 import transpiler.format.specs.{ParentNodeComponent, LeafNodeComponent}
 import transpiler.format.types._
 import transpiler.format.CustomException
-import transpiler.format.utils.{JSONConfig => config}
+import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 
 /*
 This spec contains all the common HTML Document elements
@@ -27,12 +27,34 @@ object HTML {
       children: Seq[Component],
       innerText: String
   ): HTML = {
-    var lang = xmlNode.attribute("lang") match {
-      case Some(value) => value.text
-      case None => throw CustomException("Missing required argument in HTML")
-    }
 
-    return new HTML(children, innerText, lang)
+    return new HTML(children, innerText, utils.getAttrib(xmlNode, "lang"))
+  }
+
+}
+
+class Body(children: Seq[Component], innerText: String)
+    extends ParentNodeComponent(children, innerText) {
+  override def componentName: String = "Body"
+
+  override def rawType: Option[RawType] = Some(
+    new BodyType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq()
+
+}
+
+object Body {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      innerText: String
+  ): Body = {
+
+    return new Body(children, innerText)
+
   }
 
 }

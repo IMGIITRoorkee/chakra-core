@@ -1,4 +1,9 @@
 {
+    "Body": {
+        "css_classes": [
+            "light"
+        ]
+    },
     "FullWidthContainer": {
         "css_classes": [
             "ui",

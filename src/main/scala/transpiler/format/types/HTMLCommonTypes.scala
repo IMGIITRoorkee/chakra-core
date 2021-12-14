@@ -22,3 +22,9 @@ class HTMLType(cssClasses: List[String]) extends RawType(cssClasses) {
   }
 
 }
+
+class BodyType(cssClasses: List[String]) extends RawType(cssClasses) {
+
+  override def htmlTag: String = "body"
+
+}
