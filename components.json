@@ -138,5 +138,14 @@
             "ui",
             "description"
         ]
+    },
+    "Slider": {
+        "css_classes": [
+            "ui",
+            "slider"
+        ],
+        "possible_children": [
+            "Card"
+        ]
     }
 }
