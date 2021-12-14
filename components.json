@@ -147,5 +147,43 @@
         "possible_children": [
             "Card"
         ]
+    },
+    "Button": {
+        "css_classes": [
+            "ui",
+            "link",
+            "button"
+        ]
+    },
+    "TextLink": {
+        "css_classes": [
+            "ui",
+            "link",
+            "text"
+        ]
+    },
+    "ArrowLink": {
+        "css_classes": [
+            "ui",
+            "link"
+        ]
+    },
+    "MultiButton": {
+        "css_classes": [
+            "ui",
+            "link",
+            "group-button"
+        ],
+        "possible_children": [
+            "Button"
+        ]
+    },
+    "InvertedButton": {
+        "css_classes": [
+            "ui",
+            "link",
+            "dark",
+            "inverted-button"
+        ]
     }
 }
