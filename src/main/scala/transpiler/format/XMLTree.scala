@@ -71,6 +71,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "TypographyText" => TypographyText.parseNode(xmlNode, innerText)
       case "TypographyLink" => TypographyLink.parseNode(xmlNode, innerText)
       case "Body"           => Body.parseNode(xmlNode, children, innerText)
+      case "Image"          => Image.parseNode(xmlNode)
+      case "FluidImage"     => FluidImage.parseNode(xmlNode)
       case whoa =>
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"

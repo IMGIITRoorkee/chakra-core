@@ -262,5 +262,18 @@
         "possible_children": [
             "Description"
         ]
+    },
+    "Image": {
+        "css_classes": [
+            "ui",
+            "image"
+        ]
+    },
+    "FluidImage": {
+        "css_classes": [
+            "ui",
+            "image",
+            "fluid"
+        ]
     }
 }
