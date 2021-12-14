@@ -221,5 +221,15 @@
         "css_classes": [
             "content"
         ]
+    },
+    "TypographyText": {
+        "css_classes": [
+            "ui"
+        ]
+    },
+    "TypographyLink": {
+        "css_classes": [
+            "ui"
+        ]
     }
 }

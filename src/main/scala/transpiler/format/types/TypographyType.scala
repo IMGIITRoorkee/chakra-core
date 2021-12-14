@@ -1,0 +1,28 @@
+package transpiler.format.types
+
+import transpiler.format.specs.{Component, TypographyLink}
+import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+
+abstract class TypographyType(cssClasses: List[String])
+    extends RawType(cssClasses) {}
+
+class TypographyTextType(cssClasses: List[String])
+    extends TypographyType(cssClasses) {}
+
+class TypographyLinkType(cssClasses: List[String])
+    extends TypographyType(cssClasses) {
+
+  override def htmlTag: String = "a"
+
+  override def writeHeader(component: Component): Unit = {
+    component match {
+      case typographyLinkSpec: TypographyLink =>
+        ioWriter.puts(
+          s"<$htmlTag href=\"${typographyLinkSpec.href}\" class=\"${cssClasses
+            .filter(p => p != null && !p.equals(""))
+            .mkString(" ")}\" >"
+        )
+    }
+  }
+
+}

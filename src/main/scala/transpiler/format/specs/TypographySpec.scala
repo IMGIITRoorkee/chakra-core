@@ -1,0 +1,97 @@
+package transpiler.format.specs
+
+import scala.xml
+import transpiler.format.specs.ParentNodeComponent
+import transpiler.format.types._
+import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
+import transpiler.format.CustomException
+
+abstract class TypographySpec(
+    innerText: String,
+    inverted: Boolean = false,
+    typographyType: String
+) extends LeafNodeComponent(innerText, inverted) {
+
+  def validTypographyStyles: Seq[String]
+
+  override def getCSSClasses(confCSSClasses: List[String]): List[String] = {
+
+    if (validTypographyStyles.contains(typographyType)) {
+      return super.getCSSClasses(confCSSClasses) ++ Seq(typographyType)
+    } else {
+      throw CustomException(
+        s"Invalid typography type found - ${typographyType}"
+      )
+    }
+  }
+}
+
+class TypographyText(
+    innerText: String,
+    inverted: Boolean = false,
+    typographyType: String
+) extends TypographySpec(innerText, inverted, typographyType) {
+
+  override def componentName = "TypographyText"
+
+  override def rawType = Some(
+    new TypographyTextType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validTypographyStyles: Seq[String] =
+    Seq("section-heading", "sub-heading", "intro-text", "one-liner-captions")
+
+}
+
+object TypographyText {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      innerText: String
+  ): TypographyText = {
+
+    return new TypographyText(
+      innerText,
+      utils.getInverted(xmlNode),
+      utils.getAttrib(xmlNode, "type")
+    )
+
+  }
+
+}
+
+class TypographyLink(
+    innerText: String,
+    inverted: Boolean = false,
+    typographyType: String,
+    val href: String
+) extends TypographySpec(innerText, inverted, typographyType) {
+
+  override def componentName = "TypographyLink"
+
+  override def rawType = Some(
+    new TypographyLinkType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validTypographyStyles: Seq[String] =
+    Seq("inactive-section-link", "active-section-link")
+
+}
+
+object TypographyLink {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      innerText: String
+  ): TypographyLink = {
+
+    return new TypographyLink(
+      innerText,
+      utils.getInverted(xmlNode),
+      utils.getAttrib(xmlNode, "type"),
+      utils.getAttrib(xmlNode, "href")
+    )
+
+  }
+
+}
