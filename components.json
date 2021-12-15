@@ -77,11 +77,11 @@
     },
     "ListItem": {
         "css_classes": [
-            "liatItem"
+            "listItem"
         ],
         "possible_children": []
     },
-    "List": {
+    "BasicList": {
         "css_classes": [
             "ui",
             "list"
@@ -106,6 +106,12 @@
     "HTML": {
         "css_classes": []
     },
+    "Meta": {
+        "css_classes": []
+    },
+    "Head": {
+        "css_classes": []
+    },
     "FloatingButton": {
         "css_classes": [
             "ui",
@@ -122,6 +128,13 @@
         ],
         "possible_children": [
             "TableRow"
+        ],
+        "js_files": [
+            "library\\javascript\\components\\table.js"
+        ],
+        "css_files": [
+            "library\\css\\components\\table.css",
+            "library\\css\\index.css"
         ]
     },
     "TableRow": {

@@ -17,8 +17,13 @@ class Table(children: Seq[Component]) extends ParentNodeComponent(children) {
 
 object Table {
   def parseNode(xmlNode: xml.Node, children: Seq[Component]): Table = {
-    return new Table(children)
+
+    var table: Table = new Table(children)
+    utils.js = utils.js ++ config.getJsFiles(table.componentName)
+    utils.css = utils.css ++ config.getCSSFiles(table.componentName)
+    table
   }
+
 }
 
 class TableRow(children: Seq[Component]) extends ParentNodeComponent(children) {

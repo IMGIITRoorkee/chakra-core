@@ -38,6 +38,34 @@ object JSONConfig {
 
   }
 
+  def getJsFiles(component: String): List[String] = {
+    var componentConfig = configMap(component)
+
+    var componentMap = asMapStr(componentConfig)
+
+    var cssClasses = getListStr(componentMap, "js_files")
+
+    cssClasses match {
+      case cssList: List[String] => cssList
+      case _                     => List()
+    }
+
+  }
+
+  def getCSSFiles(component: String): List[String] = {
+    var componentConfig = configMap(component)
+
+    var componentMap = asMapStr(componentConfig)
+
+    var cssClasses = getListStr(componentMap, "css_files")
+
+    cssClasses match {
+      case cssList: List[String] => cssList
+      case _                     => List()
+    }
+
+  }
+
   def getPossibleChildren(component: String): List[String] = {
     var componentConfig = configMap(component)
 

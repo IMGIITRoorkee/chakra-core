@@ -58,3 +58,65 @@ object Body {
   }
 
 }
+
+class Head(children: Seq[Component], innerText: String, val title: String)
+    extends ParentNodeComponent(children, innerText) {
+
+  override def componentName: String = "Head"
+
+  override def rawType: Option[RawType] = Some(
+    new HeadType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq("Meta")
+
+}
+
+object Head {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      innerText: String
+  ): Head = {
+
+    return new Head(children, innerText, utils.getAttrib(xmlNode, "title"))
+
+  }
+
+}
+
+class Meta(
+    innerText: String,
+    val charset: String,
+    val content: String,
+    val httpEquiv: String,
+    val name: String
+) extends LeafNodeComponent(innerText) {
+
+  override def componentName: String = "Meta"
+
+  override def rawType: Option[RawType] = Some(
+    new MetaType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+}
+
+object Meta {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      innerText: String
+  ): Meta = {
+
+    return new Meta(
+      innerText,
+      utils.getAttrib(xmlNode, "charset"),
+      utils.getAttrib(xmlNode, "content"),
+      utils.getAttrib(xmlNode, "http-equiv"),
+      utils.getAttrib(xmlNode, "name")
+    )
+
+  }
+
+}

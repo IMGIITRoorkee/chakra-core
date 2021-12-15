@@ -1,6 +1,23 @@
 package transpiler.format.utils
+import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 
 object SpecUtils {
+
+  var js: Set[String] = Set()
+
+  def importJS(jsFiles: Set[String]): Unit = {
+    jsFiles.foreach(jsFile =>
+      ioWriter.puts(s"<script src=\"${jsFile}\"> </script>")
+    )
+  }
+
+  var css: Set[String] = Set()
+
+  def importCSS(cssFiles: Set[String]): Unit = {
+    cssFiles.foreach(cssFile =>
+      ioWriter.puts(s"<link rel=\"stylesheet\" href=\"${cssFile}\">")
+    )
+  }
 
   def getAttrib(xmlNode: xml.Node, attrib: String): String = {
     xmlNode.attribute(attrib) match {

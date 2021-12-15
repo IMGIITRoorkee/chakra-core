@@ -74,16 +74,15 @@ object Main {
 
         var xmlTree: XMLTree = XMLTree.fromFile(config.xmlFilename)
 
-        var componentSpec = xmlTree.generateCompleteSpec()
-
         JSONConfig.createConfig(config.configFile)
+
+        var componentSpec = xmlTree.generateCompleteSpec()
 
         componentSpec.rawType match {
           case Some(typObj) => typObj.write(componentSpec)
           case None         =>
         }
 
-        println(ioWriter.result)
         val writer = new PrintWriter(new File(config.outFilename))
         writer.write(ioWriter.result)
         writer.close

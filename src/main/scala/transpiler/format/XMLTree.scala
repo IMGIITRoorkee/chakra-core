@@ -42,10 +42,12 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         EightyTwentyContainer.parseNode(xmlNode, children, innerText)
       case "TwentyEightyContainer" =>
         TwentyEightyContainer.parseNode(xmlNode, children, innerText)
-      case "ListItem" => ListItem.parseNode(xmlNode, children, innerText)
-      case "List"     => BasicList.parseNode(xmlNode, children, innerText)
-      case "FlexBox"  => FlexBox.parseNode(xmlNode, children, innerText)
-      case "HTML"     => HTML.parseNode(xmlNode, children, innerText)
+      case "ListItem"  => ListItem.parseNode(xmlNode, children, innerText)
+      case "BasicList" => BasicList.parseNode(xmlNode, children, innerText)
+      case "BlueBasicList" =>
+        BlueBasicList.parseNode(xmlNode, children, innerText)
+      case "FlexBox" => FlexBox.parseNode(xmlNode, children, innerText)
+      case "HTML"    => HTML.parseNode(xmlNode, children, innerText)
       case "FloatingButton" =>
         FloatingButton.parseNode(xmlNode, children, innerText)
       case "Table"          => Table.parseNode(xmlNode, children)
@@ -59,7 +61,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "ArrowLink"      => ArrowLink.parseNode(xmlNode, innerText)
       case "InvertedButton" => InvertedButton.parseNode(xmlNode, innerText)
       case "MultiButton"    => MultiButton.parseNode(xmlNode, children)
-      case "NumberedCard" => NumberedCard.parseNode(xmlNode, children, innerText)
+      case "NumberedCard" =>
+        NumberedCard.parseNode(xmlNode, children, innerText)
       case "NumberedCardContainer" =>
         NumberedCardContainer.parseNode(xmlNode, children, innerText)
       case "TabsContainer" =>
@@ -70,9 +73,14 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Tab"            => Tab.parseNode(xmlNode, innerText)
       case "TypographyText" => TypographyText.parseNode(xmlNode, innerText)
       case "TypographyLink" => TypographyLink.parseNode(xmlNode, innerText)
-      case "Body"           => Body.parseNode(xmlNode, children, innerText)
-      case "Image"          => Image.parseNode(xmlNode)
-      case "FluidImage"     => FluidImage.parseNode(xmlNode)
+      case "Body" =>
+        Body.parseNode(xmlNode, children, innerText)
+      case "Image" => Image.parseNode(xmlNode)
+      case "FluidImage" =>
+        FluidImage.parseNode(xmlNode)
+      case "Meta" => Meta.parseNode(xmlNode, innerText)
+      case "Head" =>
+        Head.parseNode(xmlNode, children, innerText)
       case whoa =>
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"
