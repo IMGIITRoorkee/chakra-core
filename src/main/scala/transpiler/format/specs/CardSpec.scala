@@ -169,3 +169,25 @@ object DescriptionCard {
   }
 
 }
+
+// MiniImageCard or Spotlight
+
+class MiniImageCard(children: Seq[Component], val caption: String)
+    extends CardSpec(children, "") {
+
+  override def componentName: String = "MiniImageCard"
+
+  override def rawType: Option[RawType] = Some(
+    new MiniImageCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq("Image", "Content")
+
+}
+
+object MiniImageCard {
+  def parseNode(xmlNode: xml.Node, children: Seq[Component]): MiniImageCard = {
+    val caption = utils.getAttrib(xmlNode, "caption")
+    return new MiniImageCard(children, caption)
+  }
+}

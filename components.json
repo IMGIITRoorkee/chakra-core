@@ -340,5 +340,35 @@
             "ui",
             "description-card-container"
         ]
+    },
+    "MiniImageCard": {
+        "css_classes": [
+            "ui",
+            "mini-image-card"
+        ]
+    },
+    "CompleteInfoCard": {
+        "css_classes": [
+            "ui",
+            "complete-info-card"
+        ]
+    },
+    "FacultyCard": {
+        "css_classes": [
+            "ui",
+            "faculty-card"
+        ]
+    },
+    "QuoteCard": {
+        "css_classes": [
+            "ui",
+            "quote-card"
+        ]
+    },
+    "ContactCard": {
+        "css_classes": [
+            "ui",
+            "contact-card"
+        ]
     }
 }

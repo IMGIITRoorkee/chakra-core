@@ -1,7 +1,13 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
-import transpiler.format.specs.{ParentNodeComponent, Component, NumberedCard}
+import transpiler.format.specs.{
+  ParentNodeComponent,
+  Component,
+  NumberedCard,
+  LeafNodeComponent,
+  MiniImageCard
+}
 import transpiler.format.CustomException
 
 abstract class CardType(cssClasses: List[String]) extends RawType(cssClasses) {}
@@ -59,3 +65,27 @@ class ImageCardType(cssClasses: List[String]) extends CardType(cssClasses) {}
 // DEDSCRIPTION CARD TYPE
 class DescriptionCardType(cssClasses: List[String])
     extends CardType(cssClasses) {}
+
+// MINI IMAGE CARD TYPE (SPOTLIGHT)
+class MiniImageCardType(cssClasses: List[String]) extends CardType(cssClasses) {
+  override def writeBody(component: Component): Unit = {
+
+    component match {
+      case miniImageCardComponent: MiniImageCard => {
+        var child = miniImageCardComponent.getChildren(0)
+        child.rawType match {
+          case Some(typObj) => typObj.write(child)
+          case None =>
+            throw CustomException(
+              s"Type Object Not found for ${child.componentName}"
+            )
+        }
+
+        ioWriter.puts(
+          s"<div class=\"caption\">${miniImageCardComponent.caption}</div>"
+        )
+      }
+      case _ =>
+    }
+  }
+}
