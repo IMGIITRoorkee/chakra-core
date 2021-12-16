@@ -287,6 +287,12 @@
             "Description"
         ]
     },
+    "IconCard": {
+        "css_classes": [
+            "ui",
+            "icon-card"
+        ]
+    },
     "Image": {
         "css_classes": [
             "ui",
@@ -298,6 +304,12 @@
             "ui",
             "image",
             "fluid"
+        ]
+    },
+    "Icon": {
+        "css_classes": [
+            "ui",
+            "icon"
         ]
     }
 }

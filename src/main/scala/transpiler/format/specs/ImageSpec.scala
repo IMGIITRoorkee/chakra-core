@@ -47,3 +47,25 @@ object FluidImage {
   }
 
 }
+
+class Icon(val dataIcon: String) extends LeafNodeComponent {
+
+  override def componentName: String = "Icon"
+
+  override def rawType: Option[RawType] = Some(
+    new IconType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  def validIcons: Seq[String] = Seq("research, download")
+
+}
+
+object Icon {
+
+  def parseNode(xmlNode: xml.Node): Icon = {
+
+    return new Icon(utils.getAttrib(xmlNode, "data-icon"))
+
+  }
+
+}

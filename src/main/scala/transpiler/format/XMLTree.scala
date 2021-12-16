@@ -77,6 +77,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Image" => Image.parseNode(xmlNode)
       case "FluidImage" =>
         FluidImage.parseNode(xmlNode)
+      case "Icon" => Icon.parseNode(xmlNode)
       case "Meta" => Meta.parseNode(xmlNode, innerText)
       case "Head" =>
         Head.parseNode(xmlNode, children, innerText)
@@ -84,6 +85,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         BulletedList.parseNode(xmlNode, children, innerText)
       case "BulletedListItem" =>
         BulletedListItem.parseNode(xmlNode, children, innerText)
+      case "IconCard" =>
+        IconCard.parseNode(xmlNode, children)
       case whoa =>
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"

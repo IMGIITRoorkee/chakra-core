@@ -43,3 +43,5 @@ class NumberedCardType(cssClasses: List[String]) extends RawType(cssClasses) {
   }
 
 }
+
+class IconCardType(cssClasses: List[String]) extends CardType(cssClasses) {}

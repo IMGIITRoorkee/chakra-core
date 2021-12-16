@@ -1,7 +1,7 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
-import transpiler.format.specs.{Component, ImageSpec}
+import transpiler.format.specs.{Component, ImageSpec, Icon}
 import transpiler.format.CustomException
 
 abstract class AbstractImageType(cssClasses: List[String])
@@ -9,7 +9,6 @@ abstract class AbstractImageType(cssClasses: List[String])
 
 class ImageType(cssClasses: List[String])
     extends AbstractImageType(cssClasses) {
-
   override def writeHeader(component: Component): Unit = {
 
     super.writeHeader(component)
@@ -19,5 +18,21 @@ class ImageType(cssClasses: List[String])
         ioWriter.puts(s"<img src=\"${imageSpec.src}\" />")
     }
     ioWriter.dec
+  }
+}
+
+class IconType(cssClasses: List[String]) extends RawType(cssClasses) {
+
+  override def htmlTag: String = "img"
+
+  override def writeHeader(component: Component) = {
+    component match {
+      case iconSpec: Icon =>
+        ioWriter.puts(
+          s"<$htmlTag data-icon=\"${iconSpec.dataIcon}\" class=\"${cssClasses
+            .filter(p => p != null && !p.equals(""))
+            .mkString(" ")}\" >"
+        )
+    }
   }
 }

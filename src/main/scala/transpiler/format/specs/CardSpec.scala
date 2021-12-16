@@ -8,9 +8,8 @@ import transpiler.format.CustomException
 
 abstract class CardSpec(
     children: Seq[Component],
-    innerText: String,
-    inverted: Boolean = false
-) extends ParentNodeComponent(children, innerText, inverted) {}
+    innerText: String
+) extends ParentNodeComponent(children, innerText) {}
 
 class NumberedCard(
     children: Seq[Component],
@@ -41,6 +40,28 @@ object NumberedCard {
       utils.getInverted(xmlNode),
       utils.getAttrib(xmlNode, "title")
     )
+
+  }
+
+}
+
+class IconCard(children: Seq[Component]) extends CardSpec(children, "") {
+
+  def componentName: String = "IconCard"
+
+  def rawType: Option[RawType] = Some(
+    new IconCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  def validChildren: Seq[String] = Seq("Icon", "TypographyText")
+
+}
+
+object IconCard {
+
+  def parseNode(xmlNode: xml.Node, children: Seq[Component]): IconCard = {
+
+    return new IconCard(children)
 
   }
 
