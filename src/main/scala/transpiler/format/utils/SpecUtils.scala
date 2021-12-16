@@ -21,8 +21,10 @@ object SpecUtils {
 
   def getAttrib(xmlNode: xml.Node, attrib: String): String = {
     xmlNode.attribute(attrib) match {
-      case Some(value) => value.text
-      case None        => ""
+      case Some(value) => {
+        value.text
+      }
+      case None => ""
     }
 
   }

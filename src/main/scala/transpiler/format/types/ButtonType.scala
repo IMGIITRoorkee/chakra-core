@@ -9,84 +9,62 @@ import transpiler.format.CustomException
 import transpiler.format.specs.TextLink
 import transpiler.format.specs.ButtonSpec
 import transpiler.format.specs.ParentNodeComponent
-import transpiler.format.specs.ArrowLink
-
-abstract class ButtonType(cssClasses: List[String])
-    extends RawType(cssClasses) {
-  def writeLink(component: ButtonSpec, buttonCSSClass: String) {
-    ioWriter.puts(s"<a href=\"${component.getLink}\">")
-    ioWriter.inc
-    ioWriter.puts(
-      s"<button class=\"${buttonCSSClass}\">${component.getInnerText}</button>"
-    )
-    ioWriter.dec
-    ioWriter.puts("</a>")
-  }
-}
+import transpiler.format.specs.{ArrowLink, Button}
 
 class FloatingButtonType(cssClasses: List[String])
     extends RawType(cssClasses) {}
 
-class BasicButtonType(cssClasses: List[String]) extends ButtonType(cssClasses) {
-  override def write(component: Component): Unit = {
-    writeHeader(component)
-    ioWriter.inc
-    component match {
-      case buttonSpec: ButtonSpec => {
-        writeLink(buttonSpec, "button-link")
-      }
-      case _ =>
-        throw CustomException("XML base didnt have a proper parent component")
-    }
-    ioWriter.dec
-    writeFooter()
-  }
-}
+class ButtonType(cssClasses: List[String]) extends RawType(cssClasses) {
 
-class InvertedButtonType(cssClasses: List[String])
-    extends ButtonType(cssClasses) {
-  override def write(component: Component): Unit = {
-    writeHeader(component)
-    ioWriter.inc
-    component match {
-      case buttonSpec: ButtonSpec => {
-        writeLink(buttonSpec, "inverted-button-link")
-      }
-      case _ =>
-        throw CustomException("XML base didnt have a proper parent component")
-    }
-    ioWriter.dec
-    writeFooter()
-  }
-}
+  override def htmlTag: String = "a"
 
-class TextLinkType(cssClasses: List[String]) extends ButtonType(cssClasses) {
-  override def write(component: Component): Unit = {
-    writeHeader(component)
-    ioWriter.inc
+  override def writeHeader(component: Component) = {
     component match {
-      case buttonSpec: TextLink => {
-        ioWriter.puts(s"<a class=\"text-link\" href=\"${buttonSpec.link}\">")
-        ioWriter.inc
+      case buttonSpec: Button =>
         ioWriter.puts(
-          s"<p>${buttonSpec.getInnerText}</p>"
+          s"<$htmlTag href=\"${buttonSpec.link}\" class=\"${cssClasses
+            .filter(p => p != null && !p.equals(""))
+            .mkString(" ")}\" >"
         )
-        ioWriter.dec
+    }
+  }
+}
+
+class SimpleLinkType(cssClasses: List[String]) extends RawType(cssClasses) {
+  override def writeBody(component: Component): Unit = {
+
+    component match {
+      case textLinkSpec: TextLink => {
+        ioWriter.puts(
+          s"<a href=\"${textLinkSpec.link}\" class=\"link-content\">"
+        )
+        ioWriter.puts(component.getInnerText)
         ioWriter.puts("</a>")
       }
+
+      case arrowLinkSpec: ArrowLink => {
+        ioWriter.puts(
+          s"<a href=\"${arrowLinkSpec.link}\" class=\"link-content\">"
+        )
+        ioWriter.puts(component.getInnerText)
+        ioWriter.puts("</a>")
+      }
+
       case _ =>
         throw CustomException(
-          "ButtonType write called from non-Button component!"
+          "TextLinkType write called by non-matching component"
         )
+
     }
-    ioWriter.dec
-    writeFooter()
+
   }
+
+  override def writeText(innerText: String): Unit = {}
 
 }
 
 // TBD
-class ArrowLinkType(cssClasses: List[String]) extends ButtonType(cssClasses) {
+class ArrowLinkType(cssClasses: List[String]) extends RawType(cssClasses) {
   override def write(component: Component): Unit = {
     writeHeader(component)
     ioWriter.inc
@@ -117,38 +95,4 @@ class ArrowLinkType(cssClasses: List[String]) extends ButtonType(cssClasses) {
   }
 }
 
-class MultiButtonType(cssClasses: List[String]) extends ButtonType(cssClasses) {
-  override def write(component: Component): Unit = {
-    writeHeader(component)
-    ioWriter.inc
-    component match {
-      case parentComponent: ParentNodeComponent => {
-        var child = parentComponent.getChildren(0)
-        child match {
-          case childButton: ButtonSpec => {
-            ioWriter.puts("<span>")
-            ioWriter.inc
-            writeLink(childButton, "light-group-button-link")
-            ioWriter.dec
-            ioWriter.puts("</span>")
-          }
-        }
-
-        child = parentComponent.getChildren(1)
-        child match {
-          case childButton: ButtonSpec => {
-            ioWriter.puts("<span>")
-            ioWriter.inc
-            writeLink(childButton, "dark-group-button-link")
-            ioWriter.dec
-            ioWriter.puts("</span>")
-          }
-        }
-      }
-      case _ =>
-        throw CustomException("MultiButton is a PrentNodeComponent!")
-    }
-    ioWriter.dec
-    writeFooter()
-  }
-}
+class MultiButtonType(cssClasses: List[String]) extends RawType(cssClasses) {}

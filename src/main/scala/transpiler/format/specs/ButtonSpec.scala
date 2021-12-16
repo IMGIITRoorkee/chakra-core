@@ -3,6 +3,7 @@ package transpiler.format.specs
 import transpiler.format.specs.LeafNodeComponent
 import transpiler.format.types._
 import transpiler.format.CustomException
+import transpiler.format.utils.{SpecUtils => utils}
 
 import transpiler.format.utils.{JSONConfig => config}
 
@@ -31,16 +32,19 @@ object FloatingButton {
 
 }
 
-abstract class ButtonSpec(innerText: String, link: String)
-    extends LeafNodeComponent(innerText) {
+abstract class ButtonSpec(
+    innerText: String,
+    inverted: Boolean = false,
+    val link: String
+) extends LeafNodeComponent(innerText, inverted) {
   def getLink: String = link
 }
 
-class Button(innerText: String, val link: String)
-    extends ButtonSpec(innerText, link) {
+class Button(innerText: String, inverted: Boolean = false, link: String)
+    extends ButtonSpec(innerText, inverted, link) {
   override def componentName = "Button"
   override def rawType: Option[RawType] = Some(
-    new BasicButtonType(getCSSClasses(config.getCSSClasses(componentName)))
+    new ButtonType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 
 }
@@ -51,20 +55,18 @@ object Button {
       xmlNode: xml.Node,
       innerText: String
   ): Button = {
-    var link = xmlNode.attribute("link") match {
-      case Some(value) => value.text
-      case None        => ""
-    }
-    return new Button(innerText, link)
+    var link = utils.getAttrib(xmlNode, "link")
+
+    return new Button(innerText, utils.getInverted(xmlNode), link)
   }
 
 }
 
-class TextLink(innerText: String, val link: String)
-    extends ButtonSpec(innerText, link) {
+class TextLink(innerText: String, inverted: Boolean = false, link: String)
+    extends ButtonSpec(innerText, inverted, link) {
   override def componentName = "TextLink"
   override def rawType: Option[RawType] = Some(
-    new TextLinkType(getCSSClasses(config.getCSSClasses(componentName)))
+    new SimpleLinkType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 }
 
@@ -74,20 +76,18 @@ object TextLink {
       xmlNode: xml.Node,
       innerText: String
   ): TextLink = {
-    var link = xmlNode.attribute("link") match {
-      case Some(value) => value.text
-      case None        => ""
-    }
-    return new TextLink(innerText, link)
+    var link = utils.getAttrib(xmlNode, "link")
+    return new TextLink(innerText, utils.getInverted(xmlNode), link)
   }
 
 }
 
-class ArrowLink(innerText: String, val link: String)
-    extends ButtonSpec(innerText, link) {
+class ArrowLink(innerText: String, inverted: Boolean = false, link: String)
+    extends ButtonSpec(innerText, inverted, link) {
+
   override def componentName = "ArrowLink"
   override def rawType: Option[RawType] = Some(
-    new ArrowLinkType(getCSSClasses(config.getCSSClasses(componentName)))
+    new SimpleLinkType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 }
 
@@ -97,40 +97,14 @@ object ArrowLink {
       xmlNode: xml.Node,
       innerText: String
   ): ArrowLink = {
-    var link = xmlNode.attribute("link") match {
-      case Some(value) => value.text
-      case None        => ""
-    }
-    return new ArrowLink(innerText, link)
+    var link = utils.getAttrib(xmlNode, "link")
+    return new ArrowLink(innerText, utils.getInverted(xmlNode), link)
   }
 
 }
 
-class InvertedButton(innerText: String, val link: String)
-    extends ButtonSpec(innerText, link) {
-  override def componentName = "InvertedButton"
-  override def rawType: Option[RawType] = Some(
-    new InvertedButtonType(getCSSClasses(config.getCSSClasses(componentName)))
-  )
-}
-
-object InvertedButton {
-
-  def parseNode(
-      xmlNode: xml.Node,
-      innerText: String
-  ): InvertedButton = {
-    var link = xmlNode.attribute("link") match {
-      case Some(value) => value.text
-      case None        => ""
-    }
-    return new InvertedButton(innerText, link)
-  }
-
-}
-
-class MultiButton(children: Seq[Component])
-    extends ParentNodeComponent(children) {
+class MultiButton(children: Seq[Component], inverted: Boolean = false)
+    extends ParentNodeComponent(children, "", inverted) {
 
   override def componentName = "MultiButton"
   override def rawType = Some(

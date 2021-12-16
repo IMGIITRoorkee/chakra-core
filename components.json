@@ -198,39 +198,29 @@
     "Button": {
         "css_classes": [
             "ui",
-            "link",
             "button"
         ]
     },
     "TextLink": {
         "css_classes": [
             "ui",
-            "link",
-            "text"
+            "link"
         ]
     },
     "ArrowLink": {
         "css_classes": [
             "ui",
-            "link"
+            "link",
+            "arrow-link"
         ]
     },
     "MultiButton": {
         "css_classes": [
             "ui",
-            "link",
             "group-button"
         ],
         "possible_children": [
             "Button"
-        ]
-    },
-    "InvertedButton": {
-        "css_classes": [
-            "ui",
-            "link",
-            "dark",
-            "inverted-button"
         ]
     },
     "TabsContainer": {
