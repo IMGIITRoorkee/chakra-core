@@ -56,7 +56,7 @@ class Icon(val dataIcon: String) extends LeafNodeComponent {
     new IconType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 
-  def validIcons: Seq[String] = Seq("research, download")
+  def validIcons: Seq[String] = Seq("research, download", "stats_students_dark")
 
 }
 

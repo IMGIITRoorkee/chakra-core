@@ -45,7 +45,10 @@ abstract class RawType(cssClasses: List[String]) {
           {
             child.rawType match {
               case Some(typObj) => typObj.write(child)
-              case None => throw CustomException("Type Object Not found")
+              case None =>
+                throw CustomException(
+                  s"Type Object Not found for ${child.componentName}"
+                )
             }
           }
 

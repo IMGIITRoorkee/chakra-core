@@ -311,5 +311,16 @@
             "ui",
             "icon"
         ]
+    },
+    "Info": {
+        "css_classes": [
+            "info"
+        ]
+    },
+    "StatsCard": {
+        "css_classes": [
+            "ui",
+            "stats-card"
+        ]
     }
 }

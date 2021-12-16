@@ -45,3 +45,10 @@ class NumberedCardType(cssClasses: List[String]) extends RawType(cssClasses) {
 }
 
 class IconCardType(cssClasses: List[String]) extends CardType(cssClasses) {}
+
+// This is the Type for InfoSpec, an intermediate Spec made for diferent cards such as Stats, Complete-info etc
+
+class InfoType(cssClasses: List[String]) extends RawType(cssClasses) {}
+
+// STATS CARD TYPE
+class StatsCardType(cssClasses: List[String]) extends CardType(cssClasses) {}

@@ -66,3 +66,53 @@ object IconCard {
   }
 
 }
+
+// Here we'll add an Info Spec which is used by multiple cards such as Stats Card,
+// Complete Info Card as well as the Quotes Card
+
+class Info(children: Seq[Component], inverted: Boolean = false)
+    extends ParentNodeComponent(children, "", inverted) {
+
+  def componentName: String = "Info"
+
+  def rawType: Option[RawType] = Some(
+    new InfoType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  def validChildren: Seq[String] = Seq("TypographyText")
+
+}
+
+object Info {
+
+  def parseNode(xmlNode: xml.Node, children: Seq[Component]): Info = {
+
+    return new Info(children, utils.getInverted(xmlNode))
+
+  }
+
+}
+
+// STATS CARD
+
+class StatsCard(children: Seq[Component]) extends CardSpec(children, "") {
+
+  override def componentName: String = "StatsCard"
+
+  override def rawType: Option[RawType] = Some(
+    new StatsCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq("Icon", "Info")
+
+}
+
+object StatsCard {
+
+  def parseNode(xmlNode: xml.Node, children: Seq[Component]): StatsCard = {
+
+    return new StatsCard(children)
+
+  }
+
+}
