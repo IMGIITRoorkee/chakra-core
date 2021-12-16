@@ -4,6 +4,7 @@ import scala.xml
 import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.types._
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
+import transpiler.format.CustomException
 
 abstract class ImageSpec(innerText: String, val src: String)
     extends LeafNodeComponent(innerText) {}
@@ -65,6 +66,46 @@ object Icon {
   def parseNode(xmlNode: xml.Node): Icon = {
 
     return new Icon(utils.getAttrib(xmlNode, "data-icon"))
+
+  }
+
+}
+
+class SocialIcon(val link: String, val socialIconType: String)
+    extends LeafNodeComponent {
+
+  override def componentName: String = "SocialIcon"
+
+  override def getCSSClasses(confCSSClasses: List[String]): List[String] = {
+    if (validSocialIcons.contains(socialIconType)) {
+      return super.getCSSClasses(confCSSClasses) ++ Seq(socialIconType)
+    } else {
+      throw CustomException(
+        s"Invalid typography type found - ${socialIconType}"
+      )
+    }
+  }
+
+  override def rawType: Option[RawType] = Some(
+    new SocialIconType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  def validSocialIcons: Seq[String] = Seq(
+    "facebook_icon",
+    "youtube_icon",
+    "instagram_icon",
+    "twitter_icon",
+    "linkedin_icon",
+    "web_icon"
+  )
+}
+
+object SocialIcon {
+
+  def parseNode(xmlNode: xml.Node): SocialIcon = {
+    var link = utils.getAttrib(xmlNode, "link")
+    var iconType = utils.getAttrib(xmlNode, "type")
+    return new SocialIcon(link, iconType)
 
   }
 

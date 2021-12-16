@@ -3,6 +3,7 @@ package transpiler.format.types
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.specs.{Component, ImageSpec, Icon}
 import transpiler.format.CustomException
+import transpiler.format.specs.SocialIcon
 
 abstract class AbstractImageType(cssClasses: List[String])
     extends RawType(cssClasses)
@@ -30,6 +31,20 @@ class IconType(cssClasses: List[String]) extends RawType(cssClasses) {
       case iconSpec: Icon =>
         ioWriter.puts(
           s"<$htmlTag data-icon=\"${iconSpec.dataIcon}\" class=\"${cssClasses
+            .filter(p => p != null && !p.equals(""))
+            .mkString(" ")}\" >"
+        )
+    }
+  }
+}
+
+class SocialIconType(cssClasses: List[String]) extends RawType(cssClasses) {
+  override def htmlTag: String = "a"
+  override def writeHeader(component: Component) = {
+    component match {
+      case iconSpec: SocialIcon =>
+        ioWriter.puts(
+          s"<$htmlTag href=\"${iconSpec.link}\" class=\"${cssClasses
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )

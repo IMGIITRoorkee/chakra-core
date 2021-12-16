@@ -87,8 +87,9 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Image" => Image.parseNode(xmlNode)
       case "FluidImage" =>
         FluidImage.parseNode(xmlNode)
-      case "Icon" => Icon.parseNode(xmlNode)
-      case "Meta" => Meta.parseNode(xmlNode, innerText)
+      case "Icon"       => Icon.parseNode(xmlNode)
+      case "SocialIcon" => SocialIcon.parseNode(xmlNode)
+      case "Meta"       => Meta.parseNode(xmlNode, innerText)
       case "Head" =>
         Head.parseNode(xmlNode, children, innerText)
       case "BulletedList" =>

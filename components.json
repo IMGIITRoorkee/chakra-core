@@ -370,5 +370,11 @@
             "ui",
             "contact-card"
         ]
+    },
+    "SocialIcon": {
+        "css_classes": [
+            "ui",
+            "social-icon"
+        ]
     }
 }
