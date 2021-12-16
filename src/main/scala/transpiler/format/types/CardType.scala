@@ -10,6 +10,8 @@ import transpiler.format.specs.{
 }
 import transpiler.format.CustomException
 import transpiler.format.specs.CompleteInfoCard
+import transpiler.format.specs.Info
+import transpiler.format.specs.FacultyCard
 
 abstract class CardType(cssClasses: List[String]) extends RawType(cssClasses) {}
 
@@ -130,5 +132,72 @@ class CompleteInfoCardType(cssClasses: List[String])
       }
       case _ =>
     }
+  }
+}
+
+// FACULTY CARD TYPE
+class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
+  override def writeBody(component: Component): Unit = {
+    ioWriter.inc
+    ioWriter.puts("<div class=\"flex\">")
+
+    component match {
+      case facultyCardComponent: FacultyCard => {
+        var child = facultyCardComponent.getChildren(0)
+        child.rawType match {
+          case Some(typObj) => typObj.write(child)
+          case None =>
+            throw CustomException(
+              s"Type Object Not found for ${child.componentName}"
+            )
+        }
+        child = facultyCardComponent.getChildren(1)
+        child match {
+          case infoSpec: Info => {
+            infoSpec.rawType match {
+              case Some(typObj) => {
+                typObj.writeHeader(infoSpec)
+
+                ioWriter.inc
+
+                var a = 0;
+                for (a <- 0 until 8) {
+                  var className = ""
+                  if (a == 0) {
+                    className = "name"
+                  } else if (a == 1) {
+                    className = "designation"
+                  } else {
+                    className = "info-content"
+                  }
+                  if (Seq(0, 1, 2, 4, 6).contains(a)) {
+                    ioWriter.puts(s"<div class=\"${className}\">")
+                    ioWriter.inc
+                  }
+                  infoSpec.getChildren(a).rawType match {
+                    case Some(childTypeObj) =>
+                      childTypeObj.write(infoSpec.getChildren(a))
+                    case _ =>
+                  }
+                  if (Seq(0, 1, 3, 5, 7).contains(a)) {
+                    ioWriter.dec
+                    ioWriter.puts("</div>")
+                  }
+                }
+
+                ioWriter.dec
+                typObj.writeFooter()
+              }
+              case None => CustomException("Type Matching returned None")
+            }
+          }
+          case _ =>
+        }
+      }
+      case _ =>
+    }
+
+    ioWriter.dec
+    ioWriter.puts("</div>")
   }
 }
