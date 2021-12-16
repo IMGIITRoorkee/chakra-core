@@ -9,6 +9,7 @@ import transpiler.format.specs.{
   MiniImageCard
 }
 import transpiler.format.CustomException
+import transpiler.format.specs.CompleteInfoCard
 
 abstract class CardType(cssClasses: List[String]) extends RawType(cssClasses) {}
 
@@ -84,6 +85,48 @@ class MiniImageCardType(cssClasses: List[String]) extends CardType(cssClasses) {
         ioWriter.puts(
           s"<div class=\"caption\">${miniImageCardComponent.caption}</div>"
         )
+      }
+      case _ =>
+    }
+  }
+}
+
+// COMPLETEINFO CARD TYPE
+class CompleteInfoCardType(cssClasses: List[String])
+    extends CardType(cssClasses) {
+  override def writeBody(component: Component): Unit = {
+    ioWriter.inc
+    component match {
+      case completeInfoCard: CompleteInfoCard => {
+
+        ioWriter.puts("<div class=\"flex\">")
+        ioWriter.inc
+        var child = completeInfoCard.getChildren(0)
+        child.rawType match {
+          case Some(typObj) => typObj.write(child)
+          case None =>
+            throw CustomException(
+              s"Type Object Not found for ${child.componentName}"
+            )
+        }
+        child = completeInfoCard.getChildren(1)
+        child.rawType match {
+          case Some(typObj) => typObj.write(child)
+          case None =>
+            throw CustomException(
+              s"Type Object Not found for ${child.componentName}"
+            )
+        }
+        ioWriter.dec
+        ioWriter.puts("</div>")
+        child = completeInfoCard.getChildren(2)
+        child.rawType match {
+          case Some(typObj) => typObj.write(child)
+          case None =>
+            throw CustomException(
+              s"Type Object Not found for ${child.componentName}"
+            )
+        }
       }
       case _ =>
     }

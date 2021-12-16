@@ -191,3 +191,28 @@ object MiniImageCard {
     return new MiniImageCard(children, caption)
   }
 }
+
+// CompleteInfoCard
+
+class CompleteInfoCard(children: Seq[Component])
+    extends CardSpec(children, "") {
+
+  override def componentName: String = "CompleteInfoCard"
+
+  override def rawType: Option[RawType] = Some(
+    new CompleteInfoCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] =
+    Seq("Image", "Info", "TypographyText")
+
+}
+
+object CompleteInfoCard {
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): CompleteInfoCard = {
+    return new CompleteInfoCard(children)
+  }
+}
