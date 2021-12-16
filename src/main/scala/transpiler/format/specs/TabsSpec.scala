@@ -106,7 +106,7 @@ class Content(
   override def rawType = Some(
     new ContentType(getCSSClasses(config.getCSSClasses(componentName)))
   )
-  override def validChildren: Seq[String] = Seq("")
+  override def validChildren: Seq[String] = Seq("Typography", "Button")
 
 }
 

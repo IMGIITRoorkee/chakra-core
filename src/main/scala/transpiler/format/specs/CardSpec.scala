@@ -116,3 +116,28 @@ object StatsCard {
   }
 
 }
+
+// IMAGE CARD
+// This card has ContentSpec from the Tabs Spec file as a valid child
+
+class ImageCard(children: Seq[Component]) extends CardSpec(children, "") {
+
+  override def componentName: String = "ImageCard"
+
+  override def rawType: Option[RawType] = Some(
+    new ImageCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq("Image", "Content")
+
+}
+
+object ImageCard {
+
+  def parseNode(xmlNode: xml.Node, children: Seq[Component]): ImageCard = {
+
+    return new ImageCard(children)
+
+  }
+
+}

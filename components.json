@@ -322,5 +322,11 @@
             "ui",
             "stats-card"
         ]
+    },
+    "ImageCard": {
+        "css_classes": [
+            "ui",
+            "image-card"
+        ]
     }
 }

@@ -53,7 +53,6 @@ class HeadType(cssClasses: List[String]) extends RawType(cssClasses) {
     ioWriter.inc
     writeBody(component)
     utils.importCSS(utils.css)
-    println(utils.css)
     component match {
       case headComponent: Head => {
         ioWriter.puts(s"<title>${headComponent.title}</title>")
