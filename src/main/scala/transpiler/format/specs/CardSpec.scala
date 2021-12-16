@@ -141,3 +141,31 @@ object ImageCard {
   }
 
 }
+
+// DESCRIPTION CARD
+
+class DescriptionCard(children: Seq[Component], inverted: Boolean)
+    extends CardSpec(children, "") {
+
+  override def componentName: String = "DescriptionCard"
+
+  override def rawType: Option[RawType] = Some(
+    new DescriptionCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq("Image", "Content")
+
+}
+
+object DescriptionCard {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): DescriptionCard = {
+
+    return new DescriptionCard(children, utils.getInverted(xmlNode))
+
+  }
+
+}

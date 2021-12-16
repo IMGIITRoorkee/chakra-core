@@ -317,3 +317,32 @@ object NumberedCardContainer {
   }
 
 }
+
+class DescriptionCardContainer(
+    children: Seq[Component]
+) extends ParentNodeComponent(children, "") {
+
+  override def componentName = "DescriptionCardContainer"
+
+  override def rawType = Some(
+    new DescriptionCardContainerType(
+      getCSSClasses(config.getCSSClasses(componentName))
+    )
+  )
+
+  override def validChildren = Seq("DescriptionCard")
+
+}
+
+object DescriptionCardContainer {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): DescriptionCardContainer = {
+
+    return new DescriptionCardContainer(children)
+
+  }
+
+}

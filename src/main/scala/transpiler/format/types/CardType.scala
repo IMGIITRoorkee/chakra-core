@@ -55,3 +55,7 @@ class StatsCardType(cssClasses: List[String]) extends CardType(cssClasses) {}
 
 // IMAGE CARD TYPE
 class ImageCardType(cssClasses: List[String]) extends CardType(cssClasses) {}
+
+// DEDSCRIPTION CARD TYPE
+class DescriptionCardType(cssClasses: List[String])
+    extends CardType(cssClasses) {}

@@ -328,5 +328,17 @@
             "ui",
             "image-card"
         ]
+    },
+    "DescriptionCard": {
+        "css_classes": [
+            "ui",
+            "description-card"
+        ]
+    },
+    "DescriptionCardContainer": {
+        "css_classes": [
+            "ui",
+            "description-card-container"
+        ]
     }
 }
