@@ -16,7 +16,9 @@ class ImageType(cssClasses: List[String])
     ioWriter.inc
     component match {
       case imageSpec: ImageSpec =>
-        ioWriter.puts(s"<img src=\"${imageSpec.src}\" />")
+        ioWriter.puts(
+          s"<img src=\"${imageSpec.src}\" alt=\"${imageSpec.alt}\" />"
+        )
     }
     ioWriter.dec
   }

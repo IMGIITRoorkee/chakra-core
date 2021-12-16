@@ -6,10 +6,11 @@ import transpiler.format.types._
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 import transpiler.format.CustomException
 
-abstract class ImageSpec(innerText: String, val src: String)
+abstract class ImageSpec(innerText: String, val src: String, val alt: String)
     extends LeafNodeComponent(innerText) {}
 
-class Image(innerText: String, src: String) extends ImageSpec(innerText, src) {
+class Image(innerText: String, src: String, alt: String)
+    extends ImageSpec(innerText, src, alt) {
 
   override def componentName: String = "Image"
 
@@ -23,13 +24,17 @@ object Image {
 
   def parseNode(xmlNode: xml.Node): Image = {
 
-    return new Image("", utils.getAttrib(xmlNode, "src"))
+    return new Image(
+      "",
+      utils.getAttrib(xmlNode, "src"),
+      utils.getAttrib(xmlNode, "alt", "There is an image here")
+    )
 
   }
 }
 
-class FluidImage(innerText: String, src: String)
-    extends ImageSpec(innerText, src) {
+class FluidImage(innerText: String, src: String, alt: String)
+    extends ImageSpec(innerText, src, alt) {
 
   override def componentName: String = "FluidImage"
 
@@ -43,7 +48,11 @@ object FluidImage {
 
   def parseNode(xmlNode: xml.Node): FluidImage = {
 
-    return new FluidImage("", utils.getAttrib(xmlNode, "src"))
+    return new FluidImage(
+      "",
+      utils.getAttrib(xmlNode, "src"),
+      utils.getAttrib(xmlNode, "alt", "There is an image here")
+    )
 
   }
 
