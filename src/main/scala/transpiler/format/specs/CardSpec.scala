@@ -240,3 +240,25 @@ object FacultyCard {
     return new FacultyCard(children)
   }
 }
+
+class QuoteCard(children: Seq[Component]) extends CardSpec(children, "") {
+
+  override def componentName: String = "QuoteCard"
+
+  override def rawType: Option[RawType] = Some(
+    new QuoteCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq("Icon", "Info", "Image", "Link")
+
+}
+
+object QuoteCard {
+
+  def parseNode(xmlNode: xml.Node, children: Seq[Component]): QuoteCard = {
+
+    return new QuoteCard(children)
+
+  }
+
+}
