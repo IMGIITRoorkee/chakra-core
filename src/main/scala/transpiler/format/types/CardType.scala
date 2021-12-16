@@ -13,6 +13,7 @@ import transpiler.format.specs.CompleteInfoCard
 import transpiler.format.specs.Info
 import transpiler.format.specs.FacultyCard
 import transpiler.format.specs.QuoteCard
+import transpiler.format.specs.ContactCard
 
 abstract class CardType(cssClasses: List[String]) extends RawType(cssClasses) {}
 
@@ -239,5 +240,46 @@ class QuoteCardType(cssClasses: List[String]) extends CardType(cssClasses) {
       }
       case _ =>
     }
+    ioWriter.dec
+  }
+}
+
+// Contact CARD TYPE
+class ContactCardType(cssClasses: List[String]) extends CardType(cssClasses) {
+  override def writeBody(component: Component): Unit = {
+    ioWriter.inc
+    ioWriter.inc
+    component match {
+      case contactCard: ContactCard => {
+        var i = 0
+        for (i <- 0 until 8) {
+          if (i == 3) {
+            ioWriter.puts("<br/>")
+            ioWriter.puts("<div class=\"contact-info\">")
+            ioWriter.inc
+          } else if (i == 5) {
+            ioWriter.dec
+            ioWriter.puts("</div>")
+            ioWriter.puts("<br/>")
+            ioWriter.puts("<div class=\"contact-info\">")
+            ioWriter.inc
+          } else if (i == 7) {
+            ioWriter.dec
+            ioWriter.puts("</div>")
+            ioWriter.puts("<br/>")
+          }
+          var child = contactCard.getChildren(i)
+          child.rawType match {
+            case Some(typObj) => typObj.write(child)
+            case None =>
+              throw CustomException(
+                s"Type Object Not found for ${child.componentName}"
+              )
+          }
+        }
+      }
+      case _ =>
+    }
+    ioWriter.dec
   }
 }

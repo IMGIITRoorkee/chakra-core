@@ -346,3 +346,33 @@ object DescriptionCardContainer {
   }
 
 }
+
+// Used in contact card as well as footer
+class SocialIconContainer(
+    children: Seq[Component]
+) extends ParentNodeComponent(children, "") {
+
+  override def componentName = "SocialIconContainer"
+
+  override def rawType = Some(
+    new SocialIconContainerType(
+      getCSSClasses(config.getCSSClasses(componentName))
+    )
+  )
+
+  override def validChildren = Seq("SocialIcon")
+
+}
+
+object SocialIconContainer {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): SocialIconContainer = {
+
+    return new SocialIconContainer(children)
+
+  }
+
+}

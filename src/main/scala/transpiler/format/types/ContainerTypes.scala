@@ -77,3 +77,6 @@ class NumberedCardContainerType(cssClasses: List[String])
 
 class DescriptionCardContainerType(cssClasses: List[String])
     extends ContainerType(cssClasses) {}
+
+class SocialIconContainerType(cssClasses: List[String])
+    extends ContainerType(cssClasses) {}

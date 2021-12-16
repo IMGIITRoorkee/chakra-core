@@ -262,3 +262,26 @@ object QuoteCard {
   }
 
 }
+
+// Contact Card
+class ContactCard(children: Seq[Component]) extends CardSpec(children, "") {
+
+  override def componentName: String = "ContactCard"
+
+  override def rawType: Option[RawType] = Some(
+    new ContactCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] =
+    Seq("SocialIcon", "Info", "TypographyText")
+
+}
+
+object ContactCard {
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): ContactCard = {
+    return new ContactCard(children)
+  }
+}

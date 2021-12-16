@@ -376,5 +376,11 @@
             "ui",
             "social-icon"
         ]
+    },
+    "SocialIconContainer": {
+        "css_classes": [
+            "ui",
+            "social"
+        ]
     }
 }
