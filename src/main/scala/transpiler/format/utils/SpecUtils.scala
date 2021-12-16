@@ -19,12 +19,16 @@ object SpecUtils {
     )
   }
 
-  def getAttrib(xmlNode: xml.Node, attrib: String): String = {
+  def getAttrib(
+      xmlNode: xml.Node,
+      attrib: String,
+      default: String = ""
+  ): String = {
     xmlNode.attribute(attrib) match {
       case Some(value) => {
         value.text
       }
-      case None => ""
+      case None => default
     }
 
   }
