@@ -96,6 +96,27 @@
         ],
         "possible_children": []
     },
+    "BulletedList": {
+        "css_classes": [
+            "ui",
+            "bulleted-list"
+        ],
+        "css_files": [
+            "library\\css\\index.css"
+        ],
+        "js_files": [
+            "library/javascript/components/icon-library.js",
+            "library/javascript/components/bulleted-list.js"
+        ]
+    },
+    "BulletedListItem": {
+        "css_classes": [
+            "bulletedItem"
+        ],
+        "possible_children": [
+            "DescriptionNonUI"
+        ]
+    },
     "FlexBox": {
         "css_classes": [
             "ui",

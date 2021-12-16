@@ -14,10 +14,9 @@ abstract class CardSpec(
 
 class NumberedCard(
     children: Seq[Component],
-    innerText: String,
     inverted: Boolean = false,
     val title: String
-) extends ParentNodeComponent(children, innerText, inverted) {
+) extends ParentNodeComponent(children, "", inverted) {
 
   override def componentName = "NumberedCard"
 
@@ -34,13 +33,11 @@ object NumberedCard {
   def parseNode(
       xmlNode: xml.Node,
       children: Seq[Component],
-      innerText: String,
       inverted: Boolean = false
   ): NumberedCard = {
 
     return new NumberedCard(
       children,
-      innerText,
       utils.getInverted(xmlNode),
       utils.getAttrib(xmlNode, "title")
     )

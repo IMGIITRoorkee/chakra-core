@@ -1,7 +1,12 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
-import transpiler.format.specs.{ParentNodeComponent, Component}
+import transpiler.format.specs.{
+  ParentNodeComponent,
+  Component,
+  BulletedList,
+  BulletedListItem
+}
 import transpiler.format.CustomException
 
 abstract class ListItemType(cssClasses: List[String])
@@ -57,3 +62,21 @@ class BasicListType(cssClasses: List[String]) extends ListType(cssClasses) {}
 
 class BlueBasicListType(cssClasses: List[String])
     extends ListType(cssClasses) {}
+
+class BulletedListType(cssClasses: List[String]) extends ListType(cssClasses) {
+
+  override def writeHeader(component: Component): Unit = {
+
+    component match {
+      case bulletedListSpec: BulletedList =>
+        ioWriter.puts(s"<$htmlTag class=\"${cssClasses
+          .filter(p => p != null && !p.equals(""))
+          .mkString(" ")}\" data-icon=\"${bulletedListSpec.dataIcon}\"  >")
+    }
+
+  }
+
+}
+
+class BulletedListItemType(cssClasses: List[String])
+    extends RawType(cssClasses) {}

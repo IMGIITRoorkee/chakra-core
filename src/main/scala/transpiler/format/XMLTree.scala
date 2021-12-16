@@ -62,7 +62,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "InvertedButton" => InvertedButton.parseNode(xmlNode, innerText)
       case "MultiButton"    => MultiButton.parseNode(xmlNode, children)
       case "NumberedCard" =>
-        NumberedCard.parseNode(xmlNode, children, innerText)
+        NumberedCard.parseNode(xmlNode, children)
       case "NumberedCardContainer" =>
         NumberedCardContainer.parseNode(xmlNode, children, innerText)
       case "TabsContainer" =>
@@ -81,6 +81,10 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Meta" => Meta.parseNode(xmlNode, innerText)
       case "Head" =>
         Head.parseNode(xmlNode, children, innerText)
+      case "BulletedList" =>
+        BulletedList.parseNode(xmlNode, children, innerText)
+      case "BulletedListItem" =>
+        BulletedListItem.parseNode(xmlNode, children, innerText)
       case whoa =>
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"
