@@ -1,0 +1,17 @@
+<BulletedList data-icon="arrow">
+    <ListItem>
+        <TypographyText type="one-liner-captions">
+            Alpha
+        </TypographyText>
+    </ListItem>
+    <ListItem>
+        <TypographyText type="one-liner-captions">
+            Alpha
+        </TypographyText>
+    </ListItem>
+    <ListItem>
+        <TypographyText type="one-liner-captions">
+            Alpha
+        </TypographyText>
+    </ListItem>
+</BulletedList>

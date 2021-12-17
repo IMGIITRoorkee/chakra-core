@@ -7,17 +7,16 @@ import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 import transpiler.format.CustomException
 
 class ListItem(
-    children: Seq[Component],
-    innerText: String
-) extends ParentNodeComponent(children, innerText) {
+    children: Seq[Component]
+) extends ParentNodeComponent(children) {
 
   override def componentName = "ListItem"
 
   override def rawType = Some(
-    new BasicListItemType(config.getCSSClasses(componentName))
+    new ListItemType(config.getCSSClasses(componentName))
   )
 
-  override def validChildren = Seq("Description", "Icon")
+  override def validChildren = config.getPossibleChildren(componentName)
 
 }
 
@@ -25,11 +24,10 @@ object ListItem {
 
   def parseNode(
       xmlNode: xml.Node,
-      children: Seq[Component],
-      innerText: String
+      children: Seq[Component]
   ): ListItem = {
 
-    return new ListItem(children, innerText)
+    return new ListItem(children)
 
   }
 
@@ -142,35 +140,6 @@ object BulletedList {
     utils.css = utils.css ++ config.getCSSFiles(bulletedList.componentName)
 
     bulletedList
-
-  }
-
-}
-
-class BulletedListItem(
-    children: Seq[Component],
-    innerText: String
-) extends ParentNodeComponent(children, innerText) {
-
-  override def componentName = "BulletedListItem"
-
-  override def rawType = Some(
-    new BulletedListItemType(config.getCSSClasses(componentName))
-  )
-
-  override def validChildren = Seq("Description")
-
-}
-
-object BulletedListItem {
-
-  def parseNode(
-      xmlNode: xml.Node,
-      children: Seq[Component],
-      innerText: String
-  ): BulletedListItem = {
-
-    return new BulletedListItem(children, innerText)
 
   }
 

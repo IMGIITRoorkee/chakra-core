@@ -79,14 +79,18 @@
         "css_classes": [
             "listItem"
         ],
-        "possible_children": []
+        "possible_children": [
+            "TypographyText"
+        ]
     },
     "BasicList": {
         "css_classes": [
             "ui",
             "list"
         ],
-        "possible_children": []
+        "possible_children": [
+            "ListItem"
+        ]
     },
     "BlueBasicList": {
         "css_classes": [
@@ -94,7 +98,9 @@
             "list",
             "list-bluebg"
         ],
-        "possible_children": []
+        "possible_children": [
+            "ListItem"
+        ]
     },
     "BulletedList": {
         "css_classes": [
@@ -107,14 +113,9 @@
         "js_files": [
             "library/javascript/components/icon-library.js",
             "library/javascript/components/bulleted-list.js"
-        ]
-    },
-    "BulletedListItem": {
-        "css_classes": [
-            "bulletedItem"
         ],
         "possible_children": [
-            "DescriptionNonUI"
+            "ListItem"
         ]
     },
     "FlexBox": {

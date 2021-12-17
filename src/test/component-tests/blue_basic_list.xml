@@ -1,0 +1,26 @@
+<BlueBasicList>
+    <ListItem>
+        <TypographyText type="sub-heading">
+            Alpha
+        </TypographyText>
+        <TypographyText type="intro-text">
+            Bravo
+        </TypographyText>
+    </ListItem>
+    <ListItem>
+        <TypographyText type="sub-heading">
+            Alpha
+        </TypographyText>
+        <TypographyText type="intro-text">
+            Bravo
+        </TypographyText>
+    </ListItem>
+    <ListItem>
+        <TypographyText type="sub-heading">
+            Alpha
+        </TypographyText>
+        <TypographyText type="intro-text">
+            Bravo
+        </TypographyText>
+    </ListItem>
+</BlueBasicList>
