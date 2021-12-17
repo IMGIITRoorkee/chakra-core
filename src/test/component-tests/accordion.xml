@@ -1,0 +1,60 @@
+<Accordion>
+    <Category>
+        <TypographyText type="section-heading">
+            Alpha
+        </TypographyText>
+        <Item>
+            <TypographyText type="sub-heading">
+                Bravo
+            </TypographyText>
+            <TypographyText type="one-liner-captions">
+                Charlie
+            </TypographyText>
+        </Item>
+        <Item>
+            <TypographyText type="sub-heading">
+                Bravo
+            </TypographyText>
+            <TypographyText type="one-liner-captions">
+                Charlie
+            </TypographyText>
+        </Item>
+        <Item>
+            <TypographyText type="sub-heading">
+                Bravo
+            </TypographyText>
+            <TypographyText type="one-liner-captions">
+                Charlie
+            </TypographyText>
+        </Item>
+    </Category>
+    <Category>
+        <TypographyText type="section-heading">
+            Alpha
+        </TypographyText>
+        <Item>
+            <TypographyText type="sub-heading">
+                Bravo
+            </TypographyText>
+            <TypographyText type="one-liner-captions">
+                Charlie
+            </TypographyText>
+        </Item>
+        <Item>
+            <TypographyText type="sub-heading">
+                Bravo
+            </TypographyText>
+            <TypographyText type="one-liner-captions">
+                Charlie
+            </TypographyText>
+        </Item>
+        <Item>
+            <TypographyText type="sub-heading">
+                Bravo
+            </TypographyText>
+            <TypographyText type="one-liner-captions">
+                Charlie
+            </TypographyText>
+        </Item>
+    </Category>
+</Accordion>

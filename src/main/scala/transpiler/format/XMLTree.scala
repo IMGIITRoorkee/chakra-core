@@ -101,6 +101,12 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         BulletedListItem.parseNode(xmlNode, children, innerText)
       case "IconCard" =>
         IconCard.parseNode(xmlNode, children)
+
+      case "Accordion"  => Accordion.parseNode(xmlNode, children)
+      case "Category"   => Category.parseNode(xmlNode, children)
+      case "Item"       => Item.parseNode(xmlNode, children)
+      case "ImageAccordion"       => ImageAccordion.parseNode(xmlNode, children)
+
       case whoa =>
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"

@@ -382,5 +382,42 @@
             "ui",
             "social"
         ]
+    },
+    "Accordion": {
+        "css_classes": [
+            "ui",
+            "accordion"
+        ],
+        "possible_children": [
+            "Category"
+        ]
+    },
+    "Category": {
+        "css_classes": [
+            "category"
+        ],
+        "possible_children": [
+            "TypographyText",
+            "Item"
+        ]
+    },
+    "Item": {
+        "css_classes": [
+            "item"
+        ],
+        "possible_children": [
+            "TypographyText",
+            "FluidImage",
+            "Content"
+        ]
+    },
+    "ImageAccordion": {
+        "css_classes": [
+            "ui",
+            "image-accordion"
+        ],
+        "possible_children": [
+            "Item"
+        ]
     }
 }

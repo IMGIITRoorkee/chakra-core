@@ -1,0 +1,33 @@
+<ImageAccordion>
+    <TypographyText type="section-heading">
+        Alpha
+    </TypographyText>
+    <Item>
+        <FluidImage src="Bravo" alt="Charlie">
+        </FluidImage>
+        <Content>
+            <TypographyText type="sub-heading">
+                Delta
+            </TypographyText>
+            <FullWidthContainer>
+                <TypographyText type="intro-text">
+                    Echo
+                </TypographyText>
+            </FullWidthContainer>
+        </Content>
+    </Item>
+    <Item>
+        <FluidImage src="Bravo" alt="Charlie">
+        </FluidImage>
+        <Content>
+            <TypographyText type="sub-heading">
+                Delta
+            </TypographyText>
+            <FullWidthContainer>
+                <TypographyText type="intro-text">
+                    Echo
+                </TypographyText>
+            </FullWidthContainer>
+        </Content>
+    </Item>
+</ImageAccordion>
