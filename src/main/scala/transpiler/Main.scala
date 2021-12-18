@@ -29,7 +29,8 @@ object Main {
       outFilename: String = "",
       xmlHeaderSpec: String = "",
       xmlFooterSpec: String = "",
-      configFile: String = ""
+      configFile: String = "",
+      writeToStdout: Boolean = false
   )
 
   val builder = OParser.builder[ExecConfig]
@@ -61,7 +62,11 @@ object Main {
         opt[String]('c', "config-file")
           .required()
           .action((x, c) => c.copy(configFile = x))
-          .text("YAML config for the component library required")
+          .text("YAML config for the component library required"),
+        opt[Unit]("write-stdout")
+          .optional()
+          .action((_, c) => c.copy(writeToStdout = true))
+          .text("Write transpiled HTML to stdout")
       )
     }
 
@@ -83,9 +88,17 @@ object Main {
           case None         =>
         }
 
+        if (config.writeToStdout == true) {
+          System.out.println(ioWriter.result)
+          System.exit(0)
+        }
         val writer = new PrintWriter(new File(config.outFilename))
         writer.write(ioWriter.result)
         writer.close
+        println(
+          s"Your XML has been transpiled and saved at ${config.outFilename}"
+        )
+        System.exit(0)
 
       }
       case None => System.exit(1)
