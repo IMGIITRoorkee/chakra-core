@@ -70,7 +70,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "StatsCard"        => StatsCard.parseNode(xmlNode, children)
       case "ImageCard"        => ImageCard.parseNode(xmlNode, children)
       case "DescriptionCard"  => DescriptionCard.parseNode(xmlNode, children)
-      case "MiniImageCard"    => MiniImageCard.parseNode(xmlNode, children)
+      case "SpotlightCard"    => SpotlightCard.parseNode(xmlNode, children)
       case "CompleteInfoCard" => CompleteInfoCard.parseNode(xmlNode, children)
       case "FacultyCard"      => FacultyCard.parseNode(xmlNode, children)
       case "QuoteCard"        => QuoteCard.parseNode(xmlNode, children)
@@ -100,10 +100,10 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "IconCard" =>
         IconCard.parseNode(xmlNode, children)
 
-      case "Accordion"  => Accordion.parseNode(xmlNode, children)
-      case "Category"   => Category.parseNode(xmlNode, children)
-      case "Item"       => Item.parseNode(xmlNode, children)
-      case "ImageAccordion"       => ImageAccordion.parseNode(xmlNode, children)
+      case "Accordion"      => Accordion.parseNode(xmlNode, children)
+      case "Category"       => Category.parseNode(xmlNode, children)
+      case "Item"           => Item.parseNode(xmlNode, children)
+      case "ImageAccordion" => ImageAccordion.parseNode(xmlNode, children)
 
       case whoa =>
         throw CustomException(

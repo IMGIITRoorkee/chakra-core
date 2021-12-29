@@ -6,7 +6,7 @@ import transpiler.format.specs.{
   Component,
   NumberedCard,
   LeafNodeComponent,
-  MiniImageCard
+  SpotlightCard
 }
 import transpiler.format.CustomException
 import transpiler.format.specs.CompleteInfoCard
@@ -72,11 +72,22 @@ class DescriptionCardType(cssClasses: List[String])
     extends CardType(cssClasses) {}
 
 // MINI IMAGE CARD TYPE (SPOTLIGHT)
-class MiniImageCardType(cssClasses: List[String]) extends CardType(cssClasses) {
+class SpotlightCardType(cssClasses: List[String]) extends CardType(cssClasses) {
+
+  override def writeHeader(component: Component): Unit = {
+
+    component match {
+      case spotlightSpec: SpotlightCard =>
+        ioWriter.puts(
+          s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" onclick=\"{window.location = '${spotlightSpec.link}'}\" >"
+        )
+    }
+
+  }
   override def writeBody(component: Component): Unit = {
 
     component match {
-      case miniImageCardComponent: MiniImageCard => {
+      case miniImageCardComponent: SpotlightCard => {
         var child = miniImageCardComponent.getChildren(0)
         child.rawType match {
           case Some(typObj) => typObj.write(child)
