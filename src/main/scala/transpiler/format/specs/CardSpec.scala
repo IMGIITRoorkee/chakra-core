@@ -232,7 +232,7 @@ class FacultyCard(children: Seq[Component]) extends CardSpec(children, "") {
   )
 
   override def validChildren: Seq[String] =
-    Seq("Image", "Info")
+    Seq("Image", "Info", "Description", "TextLink")
 
 }
 

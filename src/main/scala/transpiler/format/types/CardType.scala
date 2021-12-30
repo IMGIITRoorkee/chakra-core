@@ -206,6 +206,28 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
           }
           case _ =>
         }
+        if (facultyCardComponent.getChildren.length == 4) {
+          ioWriter.puts("<div class=\"body\">")
+          ioWriter.inc
+          child = facultyCardComponent.getChildren(2)
+          child.rawType match {
+            case Some(typObj) => typObj.write(child)
+            case None =>
+              throw CustomException(
+                s"Type Object Not found for ${child.componentName}"
+              )
+          }
+          child = facultyCardComponent.getChildren(3)
+          child.rawType match {
+            case Some(typObj) => typObj.write(child)
+            case None =>
+              throw CustomException(
+                s"Type Object Not found for ${child.componentName}"
+              )
+          }
+          ioWriter.dec
+          ioWriter.puts("</div>")
+        }
       }
       case _ =>
     }
