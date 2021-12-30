@@ -1,7 +1,13 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
-import transpiler.format.specs.{ParentNodeComponent, Component}
+import transpiler.format.specs.{
+  ParentNodeComponent,
+  Component,
+  Content,
+  TabContainer,
+  Tab
+}
 import transpiler.format.CustomException
 
 abstract class ContainerType(cssClasses: List[String])
@@ -69,8 +75,52 @@ class EightyTwentyContainerType(cssClasses: List[String])
 class TwentyEightyContainerType(cssClasses: List[String])
     extends DividedContainerType(cssClasses) {}
 
-class TabsContainerType(cssClasses: List[String])
-    extends ContainerType(cssClasses) {}
+class TabContainerType(cssClasses: List[String])
+    extends ContainerType(cssClasses) {
+
+  // Making Tabs is somewhat of a pain since TabTitles are supposed to be linear (all tabs finish, then followed by contents) in HTML
+  // but make more sense to group one tab title and content in XML. Overriding TabsContainer to deal with this.
+  override def writeBody(component: Component): Unit = {
+    ioWriter.puts(s"<div class=\"tabs\">")
+    ioWriter.inc
+    var contentList: List[Component] = List()
+
+    component match {
+      case tabsContainerSpec: TabContainer => {
+        tabsContainerSpec.getChildren.foreach { child =>
+          {
+            child match {
+              case tabsSpec: Tab => {
+                tabsSpec.rawType match {
+                  case Some(value) => value.write(tabsSpec)
+                  case _ => throw CustomException("Tabs Type Not found!")
+                }
+                contentList = contentList ++ List(tabsSpec.getChildren(0))
+              }
+            }
+          }
+        }
+        ioWriter.dec
+        ioWriter.puts(s"</div>")
+        ioWriter.puts(s"<div class=\"contents\">")
+        ioWriter.inc
+        contentList.foreach { child =>
+          {
+            child.rawType match {
+              case Some(value) => value.write(child)
+              case _ => throw CustomException("Contents Type Not found!")
+            }
+          }
+        }
+        ioWriter.dec
+        ioWriter.puts(s"</div>")
+
+      }
+    }
+
+  }
+
+}
 
 class NumberedCardContainerType(cssClasses: List[String])
     extends ContainerType(cssClasses) {}

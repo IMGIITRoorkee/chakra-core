@@ -75,12 +75,10 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "FacultyCard"      => FacultyCard.parseNode(xmlNode, children)
       case "QuoteCard"        => QuoteCard.parseNode(xmlNode, children)
       case "ContactCard"      => ContactCard.parseNode(xmlNode, children)
-      case "TabsContainer" =>
-        TabsContainer.parseNode(xmlNode, children, innerText)
-      case "Tabs"           => Tabs.parseNode(xmlNode, children, innerText)
-      case "Contents"       => Contents.parseNode(xmlNode, children, innerText)
+      case "TabContainer" =>
+        TabContainer.parseNode(xmlNode, children, innerText)
       case "Content"        => Content.parseNode(xmlNode, children, innerText)
-      case "Tab"            => Tab.parseNode(xmlNode, innerText)
+      case "Tab"            => Tab.parseNode(xmlNode, children, innerText)
       case "TypographyText" => TypographyText.parseNode(xmlNode, innerText)
       case "TypographyLink" => TypographyLink.parseNode(xmlNode, innerText)
       case "Body" =>

@@ -224,7 +224,7 @@
             "Button"
         ]
     },
-    "TabsContainer": {
+    "TabContainer": {
         "css_classes": [
             "ui",
             "tabs-container"
@@ -234,27 +234,15 @@
             "Contents"
         ]
     },
-    "Tabs": {
+    "Tab": {
         "css_classes": [
-            "tabs"
-        ],
-        "possible_children": [
-            "Tab"
-        ]
-    },
-    "Contents": {
-        "css_classes": [
-            "contents"
+            "tab"
         ],
         "possible_children": [
             "Content"
         ]
     },
-    "Tab": {
-        "css_classes": [
-            "tab"
-        ]
-    },
+
     "Content": {
         "css_classes": [
             "content"
