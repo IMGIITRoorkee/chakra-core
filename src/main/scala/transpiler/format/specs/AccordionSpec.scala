@@ -29,33 +29,6 @@ object Accordion {
   }
 }
 
-class Category(
-    children: Seq[Component]
-) extends ParentNodeComponent(children) {
-
-  override def componentName = "Category"
-
-  override def rawType = Some(
-    new CategoryType(
-      getCSSClasses(config.getCSSClasses(componentName))
-    )
-  )
-
-  override def validChildren: Seq[String] =
-    config.getPossibleChildren(componentName)
-
-}
-
-object Category {
-  def parseNode(
-      xmlNode: xml.Node,
-      children: Seq[Component]
-  ): Category = {
-
-    return new Category(children)
-  }
-}
-
 class Item(
     children: Seq[Component]
 ) extends ParentNodeComponent(children) {
