@@ -408,5 +408,17 @@
         "possible_children": [
             "Item"
         ]
+    },
+    "Carousel": {
+        "css_classes": [
+            "ui",
+            "carousel"
+        ],
+        "possible_children": [
+            "FluidImage"
+        ],
+        "js_files": [
+            "library/javascript/components/carousel.js"
+        ]
     }
 }
