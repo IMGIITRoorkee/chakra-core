@@ -62,11 +62,19 @@ object Button {
 
 }
 
-class TextLink(innerText: String, inverted: Boolean = false, link: String)
-    extends ButtonSpec(innerText, inverted, link) {
+class TextLink(
+    innerText: String,
+    inverted: Boolean = false,
+    link: String,
+    isBlue: Boolean = false
+) extends ButtonSpec(innerText, inverted, link) {
   override def componentName = "TextLink"
   override def rawType: Option[RawType] = Some(
-    new SimpleLinkType(getCSSClasses(config.getCSSClasses(componentName)))
+    new SimpleLinkType(
+      getCSSClasses(
+        config.getCSSClasses(componentName)
+      ) ++ (if (isBlue) List("blue") else List())
+    )
   )
 }
 
@@ -77,17 +85,30 @@ object TextLink {
       innerText: String
   ): TextLink = {
     var link = utils.getAttrib(xmlNode, "link")
-    return new TextLink(innerText, utils.getInverted(xmlNode), link)
+    return new TextLink(
+      innerText,
+      utils.getInverted(xmlNode),
+      link,
+      utils.getBooleanAttrib(xmlNode, "blue")
+    )
   }
 
 }
 
-class ArrowLink(innerText: String, inverted: Boolean = false, link: String)
-    extends ButtonSpec(innerText, inverted, link) {
+class ArrowLink(
+    innerText: String,
+    inverted: Boolean = false,
+    link: String,
+    isBlue: Boolean = false
+) extends ButtonSpec(innerText, inverted, link) {
 
   override def componentName = "ArrowLink"
   override def rawType: Option[RawType] = Some(
-    new SimpleLinkType(getCSSClasses(config.getCSSClasses(componentName)))
+    new SimpleLinkType(
+      getCSSClasses(
+        config.getCSSClasses(componentName)
+      ) ++ (if (isBlue) List("blue") else List())
+    )
   )
 }
 
@@ -98,7 +119,12 @@ object ArrowLink {
       innerText: String
   ): ArrowLink = {
     var link = utils.getAttrib(xmlNode, "link")
-    return new ArrowLink(innerText, utils.getInverted(xmlNode), link)
+    return new ArrowLink(
+      innerText,
+      utils.getInverted(xmlNode),
+      link,
+      utils.getBooleanAttrib(xmlNode, "blue")
+    )
   }
 
 }
