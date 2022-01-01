@@ -97,6 +97,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         BulletedList.parseNode(xmlNode, children, innerText)
       case "IconCard" =>
         IconCard.parseNode(xmlNode, children)
+      case "TextCard" =>
+        TextCard.parseNode(xmlNode, children)
 
       case "Accordion"      => Accordion.parseNode(xmlNode, children)
       case "Item"           => Item.parseNode(xmlNode, children)

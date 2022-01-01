@@ -11,6 +11,31 @@ abstract class CardSpec(
     innerText: String
 ) extends ParentNodeComponent(children, innerText) {}
 
+class TextCard(children: Seq[Component]) extends CardSpec(children, "") {
+  override def componentName: String = "TextCard"
+
+  override def rawType: Option[RawType] = Some(
+    new TextCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq("Typography", "ArrowLink")
+}
+
+object TextCard {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      inverted: Boolean = false
+  ): TextCard = {
+
+    return new TextCard(
+      children
+    )
+
+  }
+
+}
 class NumberedCard(
     children: Seq[Component],
     inverted: Boolean = false,

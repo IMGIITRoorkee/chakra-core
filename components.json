@@ -360,6 +360,12 @@
             "contact-card"
         ]
     },
+    "TextCard": {
+        "css_classes": [
+            "ui",
+            "text-card"
+        ]
+    },
     "SocialIcon": {
         "css_classes": [
             "ui",
