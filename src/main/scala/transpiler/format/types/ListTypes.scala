@@ -9,7 +9,6 @@ class NoticeItemType(cssClasses: List[String]) extends RawType(cssClasses) {
 
   override def writeHeader(component: Component): Unit = {
     super.writeHeader(component)
-    ioWriter.inc
     component match {
       case noticeItemSpec: NoticeItem => {
         ioWriter.inc

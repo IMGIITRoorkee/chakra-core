@@ -83,6 +83,15 @@
             "TypographyText"
         ]
     },
+    "NoticeItem": {
+        "css_classes": [
+            "listItem"
+        ],
+        "possible_children": [
+            "TypographyText",
+            "TitleBar"
+        ]
+    },
     "BasicList": {
         "css_classes": [
             "ui",
@@ -425,6 +434,15 @@
         ],
         "js_files": [
             "library/javascript/components/carousel.js"
+        ]
+    },
+    "TitleBar": {
+        "css_classes": [
+            "ui",
+            "title-bar"
+        ],
+        "possible_children": [
+            "TypographyText"
         ]
     }
 }

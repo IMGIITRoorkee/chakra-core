@@ -49,6 +49,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "BasicList"  => BasicList.parseNode(xmlNode, children, innerText)
       case "BlueBasicList" =>
         BlueBasicList.parseNode(xmlNode, children, innerText)
+      case "BulletedList" =>
+        BulletedList.parseNode(xmlNode, children, innerText)
       case "FlexBox" => FlexBox.parseNode(xmlNode, children, innerText)
       case "HTML"    => HTML.parseNode(xmlNode, children, innerText)
       case "FloatingButton" =>
@@ -76,6 +78,11 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "FacultyCard"      => FacultyCard.parseNode(xmlNode, children)
       case "QuoteCard"        => QuoteCard.parseNode(xmlNode, children)
       case "ContactCard"      => ContactCard.parseNode(xmlNode, children)
+      case "IconCard" =>
+        IconCard.parseNode(xmlNode, children)
+      case "TextCard" =>
+        TextCard.parseNode(xmlNode, children)
+
       case "TabContainer" =>
         TabContainer.parseNode(xmlNode, children, innerText)
       case "Content"        => Content.parseNode(xmlNode, children, innerText)
@@ -94,17 +101,11 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Meta" => Meta.parseNode(xmlNode, innerText)
       case "Head" =>
         Head.parseNode(xmlNode, children, innerText)
-      case "BulletedList" =>
-        BulletedList.parseNode(xmlNode, children, innerText)
-      case "IconCard" =>
-        IconCard.parseNode(xmlNode, children)
-      case "TextCard" =>
-        TextCard.parseNode(xmlNode, children)
-
       case "Accordion"      => Accordion.parseNode(xmlNode, children)
       case "Item"           => Item.parseNode(xmlNode, children)
       case "ImageAccordion" => ImageAccordion.parseNode(xmlNode, children)
       case "Carousel"       => Carousel.parseNode(xmlNode, children)
+      case "TitleBar"       => TitleBar.parseNode(xmlNode, children)
 
       case whoa =>
         throw CustomException(
