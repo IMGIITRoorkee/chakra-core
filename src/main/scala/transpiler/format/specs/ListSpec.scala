@@ -33,6 +33,30 @@ object ListItem {
 
 }
 
+class NoticeItem(children: Seq[Component], val link: String)
+    extends ParentNodeComponent(children) {
+  override def componentName = "NoticeItem"
+
+  override def rawType = Some(
+    new NoticeItemType(config.getCSSClasses(componentName))
+  )
+
+  override def validChildren = config.getPossibleChildren(componentName)
+
+}
+object NoticeItem {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): NoticeItem = {
+
+    return new NoticeItem(children, utils.getAttrib(xmlNode, "link"))
+
+  }
+
+}
+
 abstract class ListSpec(
     children: Seq[Component],
     innerText: String,

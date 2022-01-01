@@ -44,8 +44,9 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         TwentyEightyContainer.parseNode(xmlNode, children, innerText)
       case "DescriptionCardContainer" =>
         DescriptionCardContainer.parseNode(xmlNode, children)
-      case "ListItem"  => ListItem.parseNode(xmlNode, children)
-      case "BasicList" => BasicList.parseNode(xmlNode, children, innerText)
+      case "ListItem"   => ListItem.parseNode(xmlNode, children)
+      case "NoticeItem" => NoticeItem.parseNode(xmlNode, children)
+      case "BasicList"  => BasicList.parseNode(xmlNode, children, innerText)
       case "BlueBasicList" =>
         BlueBasicList.parseNode(xmlNode, children, innerText)
       case "FlexBox" => FlexBox.parseNode(xmlNode, children, innerText)
