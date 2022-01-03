@@ -139,4 +139,11 @@ object XMLTree {
     var xmlNode = xml.Utility.trim(xmlFile)
     return new XMLTree(xmlNode, xmlNode.child.length)
   }
+  def fromString(xmlString: String): XMLTree = {
+
+    var xmlFile = xml.XML.loadString(xmlString)
+    // Scala XML treats every newline as a Text Node So we trim it
+    var xmlNode = xml.Utility.trim(xmlFile)
+    return new XMLTree(xmlNode, xmlNode.child.length)
+  }
 }

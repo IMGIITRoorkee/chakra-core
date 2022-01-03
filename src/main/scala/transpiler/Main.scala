@@ -30,7 +30,8 @@ object Main {
       xmlHeaderSpec: String = "",
       xmlFooterSpec: String = "",
       configFile: String = "",
-      writeToStdout: Boolean = false
+      writeToStdout: Boolean = false,
+      readFromStdin: Boolean = false
   )
 
   val builder = OParser.builder[ExecConfig]
@@ -66,7 +67,11 @@ object Main {
         opt[Unit]("write-stdout")
           .optional()
           .action((_, c) => c.copy(writeToStdout = true))
-          .text("Write transpiled HTML to stdout")
+          .text("Write transpiled HTML to stdout"),
+        opt[Unit]("stdin-input")
+          .optional()
+          .action((_, c) => c.copy(readFromStdin = true))
+          .text("Read input String as XML rather than filename")
       )
     }
 
@@ -77,7 +82,10 @@ object Main {
     var execConfig = parseCommandLine(args) match {
       case Some(config) => {
 
-        var xmlTree: XMLTree = XMLTree.fromFile(config.xmlFilename)
+        var xmlTree: XMLTree = config.readFromStdin match {
+          case true  => XMLTree.fromString(config.xmlFilename)
+          case false => XMLTree.fromFile(config.xmlFilename)
+        }
 
         JSONConfig.createConfig(config.configFile)
 
