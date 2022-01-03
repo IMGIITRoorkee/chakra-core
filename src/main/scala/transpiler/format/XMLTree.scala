@@ -102,11 +102,11 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Meta" => Meta.parseNode(xmlNode, innerText)
       case "Head" =>
         Head.parseNode(xmlNode, children, innerText)
-      case "Accordion"      => Accordion.parseNode(xmlNode, children)
-      case "Item"           => Item.parseNode(xmlNode, children)
-      case "ImageAccordion" => ImageAccordion.parseNode(xmlNode, children)
-      case "Carousel"       => Carousel.parseNode(xmlNode, children)
-      case "TitleBar"       => TitleBar.parseNode(xmlNode, children)
+      case "NormalAccordion" => NormalAccordion.parseNode(xmlNode, children)
+      case "Item"            => Item.parseNode(xmlNode, children)
+      case "ImageAccordion"  => ImageAccordion.parseNode(xmlNode, children)
+      case "Carousel"        => Carousel.parseNode(xmlNode, children)
+      case "TitleBar"        => TitleBar.parseNode(xmlNode, children)
 
       case whoa =>
         throw CustomException(

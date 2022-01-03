@@ -204,7 +204,7 @@
   "SocialIconContainer": {
     "css_classes": ["ui", "social"]
   },
-  "Accordion": {
+  "NormalAccordion": {
     "css_classes": ["ui", "accordion"],
     "possible_children": ["Category"],
     "js_files": ["accordion.js"]

@@ -5,14 +5,14 @@ import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.types._
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 
-class Accordion(
+class NormalAccordion(
     children: Seq[Component]
 ) extends ParentNodeComponent(children) {
 
-  override def componentName = "Accordion"
+  override def componentName = "NormalAccordion"
 
   override def rawType = Some(
-    new AccordionType(getCSSClasses(config.getCSSClasses(componentName)))
+    new NormalAccordionType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 
   override def validChildren: Seq[String] =
@@ -20,12 +20,12 @@ class Accordion(
 
 }
 
-object Accordion {
+object NormalAccordion {
   def parseNode(
       xmlNode: xml.Node,
       children: Seq[Component]
-  ): Accordion = {
-    return new Accordion(children)
+  ): NormalAccordion = {
+    return new NormalAccordion(children)
   }
 }
 
