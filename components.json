@@ -1,448 +1,234 @@
 {
-    "Body": {
-        "css_classes": [
-            "light"
-        ]
-    },
-    "FullWidthContainer": {
-        "css_classes": [
-            "ui",
-            "full-width-container"
-        ],
-        "possible_children": [
-            "Description",
-            "Slider",
-            "Typography",
-            "FlexBox",
-            "Link",
-            "List",
-            "Table",
-            "Carousel",
-            "Tabs",
-            "Divider"
-        ]
-    },
-    "SixtyFortyContainer": {
-        "css_classes": [
-            "ui",
-            "sixty-forty-container"
-        ],
-        "possible_children": [
-            "Slider",
-            "IFrame"
-        ]
-    },
-    "FortySixtyContainer": {
-        "css_classes": [
-            "ui",
-            "forty-sixty-container"
-        ],
-        "possible_children": [
-            "Slider",
-            "IFrame"
-        ]
-    },
-    "HalfWidthContainer": {
-        "css_classes": [
-            "ui",
-            "half-width-container"
-        ],
-        "possible_children": [
-            "List",
-            "FlexBox",
-            "IFrame"
-        ]
-    },
-    "EightyTwentyContainer": {
-        "css_classes": [
-            "ui",
-            "eighty-twenty-container"
-        ],
-        "possible_children": [
-            "ContactCard",
-            "Description",
-            "Slider"
-        ]
-    },
-    "TwentyEightyContainer": {
-        "css_classes": [
-            "ui",
-            "eighty-twenty-container"
-        ],
-        "possible_children": [
-            "ContactCard",
-            "Description",
-            "Slider"
-        ]
-    },
-    "ListItem": {
-        "css_classes": [
-            "listItem"
-        ],
-        "possible_children": [
-            "TypographyText"
-        ]
-    },
-    "NoticeItem": {
-        "css_classes": [
-            "listItem"
-        ],
-        "possible_children": [
-            "TypographyText",
-            "TitleBar"
-        ]
-    },
-    "BasicList": {
-        "css_classes": [
-            "ui",
-            "list"
-        ],
-        "possible_children": [
-            "ListItem"
-        ]
-    },
-    "BlueBasicList": {
-        "css_classes": [
-            "ui",
-            "list",
-            "list-bluebg"
-        ],
-        "possible_children": [
-            "ListItem"
-        ]
-    },
-    "BulletedList": {
-        "css_classes": [
-            "ui",
-            "bulleted-list"
-        ],
-        "css_files": [
-            "library\\css\\index.css"
-        ],
-        "js_files": [
-            "library/javascript/components/icon-library.js",
-            "library/javascript/components/bulleted-list.js"
-        ],
-        "possible_children": [
-            "ListItem"
-        ]
-    },
-    "FlexBox": {
-        "css_classes": [
-            "ui",
-            "flexbox"
-        ],
-        "possible_children": []
-    },
-    "HTML": {
-        "css_classes": []
-    },
-    "Meta": {
-        "css_classes": []
-    },
-    "Head": {
-        "css_classes": []
-    },
-    "FloatingButton": {
-        "css_classes": [
-            "ui",
-            "floating-btn"
-        ],
-        "possible_children": [
-            "Image"
-        ]
-    },
-    "Table": {
-        "css_classes": [
-            "ui",
-            "table"
-        ],
-        "possible_children": [
-            "TableRow"
-        ],
-        "js_files": [
-            "library\\javascript\\components\\table.js"
-        ],
-        "css_files": [
-            "library\\css\\components\\table.css",
-            "library\\css\\index.css"
-        ]
-    },
-    "TableRow": {
-        "css_classes": [
-            "ui",
-            "table-row"
-        ],
-        "possible_children": [
-            "TableHeadCell",
-            "TableValueCell"
-        ]
-    },
-    "TableHeadCell": {
-        "css_classes": [
-            "ui",
-            "table-head"
-        ]
-    },
-    "TableValueCell": {
-        "css_classes": [
-            "ui",
-            "table-value"
-        ]
-    },
-    "Description": {
-        "css_classes": [
-            "ui",
-            "description"
-        ]
-    },
-    "Slider": {
-        "css_classes": [
-            "ui",
-            "slider"
-        ],
-        "possible_children": [
-            "Card"
-        ]
-    },
-    "Button": {
-        "css_classes": [
-            "ui",
-            "button"
-        ]
-    },
-    "TextLink": {
-        "css_classes": [
-            "ui",
-            "link"
-        ]
-    },
-    "ArrowLink": {
-        "css_classes": [
-            "ui",
-            "link",
-            "arrow-link"
-        ]
-    },
-    "MultiButton": {
-        "css_classes": [
-            "ui",
-            "group-button"
-        ],
-        "possible_children": [
-            "Button"
-        ]
-    },
-    "TabContainer": {
-        "css_classes": [
-            "ui",
-            "tabs-container"
-        ],
-        "possible_children": [
-            "Tabs",
-            "Contents"
-        ]
-    },
-    "Tab": {
-        "css_classes": [
-            "tab"
-        ],
-        "possible_children": [
-            "Content"
-        ]
-    },
+  "LibraryConfig": {
+    "css_host": "http://cmslibrary.channeli.in/css/",
+    "js_host": "http://cmslibrary.channeli.in/javascript/components/"
+  },
+  "Body": {
+    "css_classes": ["light"]
+  },
+  "FullWidthContainer": {
+    "css_classes": ["ui", "full-width-container"],
+    "possible_children": [
+      "Description",
+      "Slider",
+      "Typography",
+      "FlexBox",
+      "Link",
+      "List",
+      "Table",
+      "Carousel",
+      "Tabs",
+      "Divider"
+    ]
+  },
+  "SixtyFortyContainer": {
+    "css_classes": ["ui", "sixty-forty-container"],
+    "possible_children": ["Slider", "IFrame"]
+  },
+  "FortySixtyContainer": {
+    "css_classes": ["ui", "forty-sixty-container"],
+    "possible_children": ["Slider", "IFrame"]
+  },
+  "HalfWidthContainer": {
+    "css_classes": ["ui", "half-width-container"],
+    "possible_children": ["List", "FlexBox", "IFrame"]
+  },
+  "EightyTwentyContainer": {
+    "css_classes": ["ui", "eighty-twenty-container"],
+    "possible_children": ["ContactCard", "Description", "Slider"]
+  },
+  "TwentyEightyContainer": {
+    "css_classes": ["ui", "eighty-twenty-container"],
+    "possible_children": ["ContactCard", "Description", "Slider"]
+  },
+  "ListItem": {
+    "css_classes": ["listItem"],
+    "possible_children": ["TypographyText"]
+  },
+  "NoticeItem": {
+    "css_classes": ["listItem"],
+    "possible_children": ["TypographyText", "TitleBar"]
+  },
+  "BasicList": {
+    "css_classes": ["ui", "list"],
+    "possible_children": ["ListItem"],
+    "js_files": ["list.js"]
+  },
+  "BlueBasicList": {
+    "css_classes": ["ui", "list", "list-bluebg"],
+    "possible_children": ["ListItem"],
+    "js_files": ["list.js"]
+  },
+  "BulletedList": {
+    "css_classes": ["ui", "bulleted-list"],
+    "css_files": ["index.css"],
+    "js_files": ["icon-library.js", "bulleted-list.js"],
+    "possible_children": ["ListItem"]
+  },
+  "FlexBox": {
+    "css_classes": ["ui", "flexbox"],
+    "possible_children": []
+  },
+  "HTML": {
+    "css_classes": []
+  },
+  "Meta": {
+    "css_classes": []
+  },
+  "Head": {
+    "css_classes": []
+  },
+  "FloatingButton": {
+    "css_classes": ["ui", "floating-btn"],
+    "possible_children": ["Image"],
+    "js_files": ["icon-library.js", "floating-button.js"]
+  },
+  "Table": {
+    "css_classes": ["ui", "table"],
+    "possible_children": ["TableRow"],
+    "js_files": ["table.js"]
+  },
+  "TableRow": {
+    "css_classes": ["ui", "table-row"],
+    "possible_children": ["TableHeadCell", "TableValueCell"]
+  },
+  "TableHeadCell": {
+    "css_classes": ["ui", "table-head"]
+  },
+  "TableValueCell": {
+    "css_classes": ["ui", "table-value"]
+  },
+  "Description": {
+    "css_classes": ["ui", "description"]
+  },
+  "Slider": {
+    "css_classes": ["ui", "slider"],
+    "possible_children": ["Card"],
+    "js_files": ["slider.js"]
+  },
+  "Button": {
+    "css_classes": ["ui", "button"]
+  },
+  "TextLink": {
+    "css_classes": ["ui", "link"]
+  },
+  "ArrowLink": {
+    "css_classes": ["ui", "link", "arrow-link"],
+    "js_files": ["link.js"]
+  },
+  "MultiButton": {
+    "css_classes": ["ui", "group-button"],
+    "possible_children": ["Button"]
+  },
+  "TabContainer": {
+    "css_classes": ["ui", "tabs-container"],
+    "possible_children": ["Tabs", "Contents"],
+    "js_files": ["tabs.js"]
+  },
+  "Tab": {
+    "css_classes": ["tab"],
+    "possible_children": ["Content"]
+  },
 
-    "Content": {
-        "css_classes": [
-            "content"
-        ]
-    },
-    "TypographyText": {
-        "css_classes": [
-            "ui"
-        ]
-    },
-    "TypographyLink": {
-        "css_classes": [
-            "ui"
-        ]
-    },
-    "NumberedCardContainer": {
-        "css_classes": [
-            "ui",
-            "numbered-card-container"
-        ],
-        "possible_children": [
-            "NumberedCard"
-        ]
-    },
-    "NumberedCard": {
-        "css_classes": [
-            "ui",
-            "numbered-card"
-        ],
-        "possible_children": [
-            "Description"
-        ]
-    },
-    "IconCard": {
-        "css_classes": [
-            "ui",
-            "icon-card"
-        ]
-    },
-    "Image": {
-        "css_classes": [
-            "ui",
-            "image"
-        ]
-    },
-    "FluidImage": {
-        "css_classes": [
-            "ui",
-            "image",
-            "fluid"
-        ]
-    },
-    "Icon": {
-        "css_classes": [
-            "ui",
-            "icon"
-        ]
-    },
-    "Info": {
-        "css_classes": [
-            "info"
-        ]
-    },
-    "StatsCard": {
-        "css_classes": [
-            "ui",
-            "stats-card"
-        ]
-    },
-    "ImageCard": {
-        "css_classes": [
-            "ui",
-            "image-card"
-        ]
-    },
-    "DescriptionCard": {
-        "css_classes": [
-            "ui",
-            "description-card"
-        ]
-    },
-    "DescriptionCardContainer": {
-        "css_classes": [
-            "ui",
-            "description-card-container"
-        ]
-    },
-    "MiniImageCard": {
-        "css_classes": [
-            "ui",
-            "mini-image-card"
-        ]
-    },
-    "CompleteInfoCard": {
-        "css_classes": [
-            "ui",
-            "complete-info-card"
-        ]
-    },
-    "FacultyCard": {
-        "css_classes": [
-            "ui",
-            "faculty-card"
-        ]
-    },
-    "QuoteCard": {
-        "css_classes": [
-            "ui",
-            "quote-card"
-        ]
-    },
-    "ContactCard": {
-        "css_classes": [
-            "ui",
-            "contact-card"
-        ]
-    },
-    "TextCard": {
-        "css_classes": [
-            "ui",
-            "text-card"
-        ]
-    },
-    "SocialIcon": {
-        "css_classes": [
-            "ui",
-            "social-icon"
-        ]
-    },
-    "SocialIconContainer": {
-        "css_classes": [
-            "ui",
-            "social"
-        ]
-    },
-    "Accordion": {
-        "css_classes": [
-            "ui",
-            "accordion"
-        ],
-        "possible_children": [
-            "Category"
-        ]
-    },
-    "Category": {
-        "css_classes": [
-            "category"
-        ],
-        "possible_children": [
-            "TypographyText",
-            "Item"
-        ]
-    },
-    "Item": {
-        "css_classes": [
-            "item"
-        ],
-        "possible_children": [
-            "TypographyText",
-            "FluidImage",
-            "Content"
-        ]
-    },
-    "ImageAccordion": {
-        "css_classes": [
-            "ui",
-            "image-accordion"
-        ],
-        "possible_children": [
-            "Item"
-        ]
-    },
-    "Carousel": {
-        "css_classes": [
-            "ui",
-            "carousel"
-        ],
-        "possible_children": [
-            "FluidImage"
-        ],
-        "js_files": [
-            "library/javascript/components/carousel.js"
-        ]
-    },
-    "TitleBar": {
-        "css_classes": [
-            "ui",
-            "title-bar"
-        ],
-        "possible_children": [
-            "TypographyText"
-        ]
-    }
+  "Content": {
+    "css_classes": ["content"]
+  },
+  "TypographyText": {
+    "css_classes": ["ui"]
+  },
+  "TypographyLink": {
+    "css_classes": ["ui"]
+  },
+  "NumberedCardContainer": {
+    "css_classes": ["ui", "numbered-card-container"],
+    "possible_children": ["NumberedCard"],
+    "js_files": ["numbered-card.js"]
+  },
+  "NumberedCard": {
+    "css_classes": ["ui", "numbered-card"],
+    "possible_children": ["Description"]
+  },
+  "IconCard": {
+    "css_classes": ["ui", "icon-card"],
+    "js_files": ["icon-library.js"]
+  },
+  "Image": {
+    "css_classes": ["ui", "image"]
+  },
+  "FluidImage": {
+    "css_classes": ["ui", "image", "fluid"]
+  },
+  "Icon": {
+    "css_classes": ["ui", "icon"],
+    "js_files": ["icon-library.js"]
+  },
+  "Info": {
+    "css_classes": ["info"]
+  },
+  "StatsCard": {
+    "css_classes": ["ui", "stats-card"]
+  },
+  "ImageCard": {
+    "css_classes": ["ui", "image-card"]
+  },
+  "DescriptionCard": {
+    "css_classes": ["ui", "description-card"]
+  },
+  "DescriptionCardContainer": {
+    "css_classes": ["ui", "description-card-container"],
+    "js_files": ["description-card.js"]
+  },
+  "MiniImageCard": {
+    "css_classes": ["ui", "mini-image-card"]
+  },
+  "CompleteInfoCard": {
+    "css_classes": ["ui", "complete-info-card"]
+  },
+  "FacultyCard": {
+    "css_classes": ["ui", "faculty-card"],
+    "js_files": ["faculty-card.js"]
+  },
+  "QuoteCard": {
+    "css_classes": ["ui", "quote-card"]
+  },
+  "ContactCard": {
+    "css_classes": ["ui", "contact-card"]
+  },
+  "TextCard": {
+    "css_classes": ["ui", "text-card"]
+  },
+  "SocialIcon": {
+    "css_classes": ["ui", "social-icon"],
+    "js_files": ["social-icon.js"]
+  },
+  "SocialIconContainer": {
+    "css_classes": ["ui", "social"]
+  },
+  "Accordion": {
+    "css_classes": ["ui", "accordion"],
+    "possible_children": ["Category"],
+    "js_files": ["accordion.js"]
+  },
+  "Category": {
+    "css_classes": ["category"],
+    "possible_children": ["TypographyText", "Item"]
+  },
+  "Item": {
+    "css_classes": ["item"],
+    "possible_children": ["TypographyText", "FluidImage", "Content"]
+  },
+  "ImageAccordion": {
+    "css_classes": ["ui", "image-accordion"],
+    "possible_children": ["Item"],
+    "js_files": ["accordion.js"]
+  },
+  "Carousel": {
+    "css_classes": ["ui", "carousel"],
+    "possible_children": ["FluidImage"],
+    "js_files": ["carousel.js"]
+  },
+  "TitleBar": {
+    "css_classes": ["ui", "title-bar"],
+    "possible_children": ["TypographyText"]
+  }
 }

@@ -1,5 +1,6 @@
 package transpiler.format.utils
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.JSONConfig
 
 object SpecUtils {
 
@@ -7,15 +8,19 @@ object SpecUtils {
 
   def importJS(jsFiles: Set[String]): Unit = {
     jsFiles.foreach(jsFile =>
-      ioWriter.puts(s"<script src=\"${jsFile}\"> </script>")
+      ioWriter.puts(
+        s"<script src=\"${JSONConfig.getLibraryJSConfig()}${jsFile}\"> </script>"
+      )
     )
   }
 
-  var css: Set[String] = Set()
+  var css: Set[String] = Set("index.css")
 
   def importCSS(cssFiles: Set[String]): Unit = {
     cssFiles.foreach(cssFile =>
-      ioWriter.puts(s"<link rel=\"stylesheet\" href=\"${cssFile}\">")
+      ioWriter.puts(
+        s"<link rel=\"stylesheet\" href=\"${JSONConfig.getLibraryCSSConfig()}${cssFile}\">"
+      )
     )
   }
 

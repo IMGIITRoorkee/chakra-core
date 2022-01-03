@@ -1,6 +1,7 @@
 package transpiler.format
 
 import transpiler.format.specs._
+import transpiler.format.utils.{SpecUtils, JSONConfig}
 
 final case class CustomException(
     private val message: String = "",
@@ -29,7 +30,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
     }
 
     // Big Switch Coming up!!
-    xmlNode.label match {
+    var component: Component = xmlNode.label match {
       case "FullWidthContainer" =>
         FullWidthContainer.parseNode(xmlNode, children, innerText)
       case "HalfWidthContainer" =>
@@ -112,6 +113,12 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
           s"Component Not implemented in the transpiler! ${whoa}"
         )
     }
+    SpecUtils.js =
+      SpecUtils.js ++ JSONConfig.getJsFiles(component.componentName)
+    SpecUtils.css =
+      SpecUtils.css ++ JSONConfig.getCSSFiles(component.componentName)
+
+    component
 
   }
 

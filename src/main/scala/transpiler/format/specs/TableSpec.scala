@@ -19,8 +19,6 @@ object Table {
   def parseNode(xmlNode: xml.Node, children: Seq[Component]): Table = {
 
     var table: Table = new Table(children)
-    utils.js = utils.js ++ config.getJsFiles(table.componentName)
-    utils.css = utils.css ++ config.getCSSFiles(table.componentName)
     table
   }
 
