@@ -250,5 +250,9 @@
   },
   "Iframe": {
     "css_classes": ["ui", "iframe"]
+  },
+  "ProfilePlaceholder": {
+    "css_classes": ["ui", "profile-placeholder"],
+    "possible_children": ["Icon", "Info"]
   }
 }

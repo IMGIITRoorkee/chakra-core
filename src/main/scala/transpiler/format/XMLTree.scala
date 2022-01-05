@@ -113,6 +113,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Carousel"        => Carousel.parseNode(xmlNode, children)
       case "TitleBar"        => TitleBar.parseNode(xmlNode, children)
       case "Iframe"          => Iframe.parseNode(xmlNode)
+      case "ProfilePlaceholder" =>
+        ProfilePlaceholder.parseNode(xmlNode, children)
 
       case whoa =>
         throw CustomException(
