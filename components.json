@@ -46,7 +46,7 @@
     "possible_children": ["TypographyText"]
   },
   "NoticeItem": {
-    "css_classes": ["listItem"],
+    "css_classes": ["listItem", "notice-item"],
     "possible_children": ["TypographyText", "TitleBar"]
   },
   "BasicList": {

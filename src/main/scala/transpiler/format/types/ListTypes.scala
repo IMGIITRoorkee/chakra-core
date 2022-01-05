@@ -8,22 +8,14 @@ class ListItemType(cssClasses: List[String]) extends RawType(cssClasses) {}
 class NoticeItemType(cssClasses: List[String]) extends RawType(cssClasses) {
 
   override def writeHeader(component: Component): Unit = {
-    super.writeHeader(component)
     component match {
       case noticeItemSpec: NoticeItem => {
-        ioWriter.inc
         ioWriter.puts(
-          s"<a class=\"notice-item\" href=\"${noticeItemSpec.link}\" >"
+          s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" onclick=\"window.location('${noticeItemSpec.link}')\">"
         )
       }
     }
 
-  }
-
-  override def writeFooter(): Unit = {
-    ioWriter.puts("</a>")
-    ioWriter.dec
-    super.writeFooter()
   }
 
 }
