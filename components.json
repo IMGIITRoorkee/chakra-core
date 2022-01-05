@@ -244,5 +244,8 @@
   "TitleBar": {
     "css_classes": ["ui", "title-bar"],
     "possible_children": ["TypographyText"]
+  },
+  "Iframe": {
+    "css_classes": ["ui", "iframe"]
   }
 }
