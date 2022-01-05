@@ -49,3 +49,5 @@ class BulletedListType(cssClasses: List[String]) extends ListType(cssClasses) {
   }
 
 }
+
+class NumberedListType(cssClasses: List[String]) extends ListType(cssClasses) {}

@@ -1,7 +1,7 @@
 {
   "LibraryConfig": {
-    "css_host": "http://cmslibrary.channeli.in/css/",
-    "js_host": "http://cmslibrary.channeli.in/javascript/components/"
+    "css_host": "http://cmsredesign.channeli.in/library/css/",
+    "js_host": "http://cmsredesign.channeli.in/library/javascript/components/"
   },
   "Body": {
     "css_classes": ["light"]
@@ -53,6 +53,11 @@
     "css_classes": ["ui", "list"],
     "possible_children": ["ListItem"],
     "js_files": ["list.js"]
+  },
+  "NumberedList": {
+    "css_classes": ["ui", "numbered-list"],
+    "possible_children": ["ListItem"],
+    "js_files": ["numbered-list.js"]
   },
   "BlueBasicList": {
     "css_classes": ["ui", "list", "list-bluebg"],

@@ -59,9 +59,8 @@ object NoticeItem {
 
 abstract class ListSpec(
     children: Seq[Component],
-    innerText: String,
     inverted: Boolean = false
-) extends ParentNodeComponent(children, innerText, inverted) {
+) extends ParentNodeComponent(children, "", inverted) {
 
   override def validChildren = Seq("ListItem")
 
@@ -72,7 +71,7 @@ class BasicList(
     children: Seq[Component],
     innerText: String,
     inverted: Boolean = false
-) extends ListSpec(children, innerText, inverted) {
+) extends ListSpec(children, inverted) {
 
   override def componentName = "BasicList"
 
@@ -100,7 +99,7 @@ class BlueBasicList(
     children: Seq[Component],
     innerText: String,
     inverted: Boolean = false
-) extends ListSpec(children, innerText, inverted) {
+) extends ListSpec(children, inverted) {
 
   override def componentName: String = "BlueBasicList"
 
@@ -129,7 +128,7 @@ class BulletedList(
     innerText: String,
     inverted: Boolean = false,
     var dataIcon: String = "download"
-) extends ListSpec(children, innerText, inverted) {
+) extends ListSpec(children, inverted) {
 
   override def componentName: String = "BulletedList"
 
@@ -164,6 +163,30 @@ object BulletedList {
     utils.css = utils.css ++ config.getCSSFiles(bulletedList.componentName)
 
     bulletedList
+
+  }
+
+}
+
+class NumberedList(children: Seq[Component], inverted: Boolean)
+    extends ListSpec(children, inverted) {
+
+  override def componentName: String = "NumberedList"
+
+  override def rawType: Option[RawType] = Some(
+    new NumberedListType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+}
+
+object NumberedList {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): NumberedList = {
+
+    return new NumberedList(children, utils.getInverted(xmlNode))
 
   }
 
