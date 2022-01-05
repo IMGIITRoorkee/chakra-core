@@ -314,3 +314,25 @@ object ContactCard {
     return new ContactCard(children)
   }
 }
+
+class ImageDescCard(children: Seq[Component]) extends CardSpec(children, "") {
+
+  override def componentName: String = "ImageDescCard"
+
+  override def rawType: Option[RawType] = Some(
+    new ImageDescCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] =
+    Seq("Image", "Info")
+
+}
+
+object ImageDescCard {
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): ImageDescCard = {
+    return new ImageDescCard(children)
+  }
+}

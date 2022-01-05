@@ -211,6 +211,9 @@
   "TextCard": {
     "css_classes": ["ui", "text-card"]
   },
+  "ImageDescCard": {
+    "css_classes": ["ui", "image-description-card"]
+  },
   "SocialIcon": {
     "css_classes": ["ui", "social-icon"],
     "js_files": ["social-icon.js"]

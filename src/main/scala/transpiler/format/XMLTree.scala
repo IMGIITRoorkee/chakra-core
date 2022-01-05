@@ -88,7 +88,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         IconCard.parseNode(xmlNode, children)
       case "TextCard" =>
         TextCard.parseNode(xmlNode, children)
-
+      case "ImageDescCard" => ImageDescCard.parseNode(xmlNode, children)
       case "TabContainer" =>
         TabContainer.parseNode(xmlNode, children, innerText)
       case "Content"        => Content.parseNode(xmlNode, children, innerText)
