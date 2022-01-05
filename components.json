@@ -49,6 +49,10 @@
     "css_classes": ["listItem", "notice-item"],
     "possible_children": ["TypographyText", "TitleBar"]
   },
+  "EventItem": {
+    "css_classes": ["listItem"],
+    "possible_children": ["Info"]
+  },
   "BasicList": {
     "css_classes": ["ui", "list"],
     "possible_children": ["ListItem"],

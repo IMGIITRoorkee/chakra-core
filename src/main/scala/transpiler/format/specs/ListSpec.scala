@@ -57,6 +57,39 @@ object NoticeItem {
 
 }
 
+class EventItem(
+    children: Seq[Component],
+    val link: String,
+    val day: String,
+    val month: String
+) extends ParentNodeComponent(children) {
+  override def componentName = "EventItem"
+
+  override def rawType = Some(
+    new EventItemType(config.getCSSClasses(componentName))
+  )
+
+  override def validChildren = config.getPossibleChildren(componentName)
+
+}
+object EventItem {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): EventItem = {
+
+    return new EventItem(
+      children,
+      utils.getAttrib(xmlNode, "link"),
+      utils.getAttrib(xmlNode, "day"),
+      utils.getAttrib(xmlNode, "month")
+    )
+
+  }
+
+}
+
 abstract class ListSpec(
     children: Seq[Component],
     inverted: Boolean = false

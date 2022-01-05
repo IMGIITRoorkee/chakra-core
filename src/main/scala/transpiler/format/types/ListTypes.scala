@@ -1,7 +1,7 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
-import transpiler.format.specs.{Component, BulletedList, NoticeItem}
+import transpiler.format.specs.{Component, BulletedList, NoticeItem, EventItem}
 
 class ListItemType(cssClasses: List[String]) extends RawType(cssClasses) {}
 
@@ -16,6 +16,45 @@ class NoticeItemType(cssClasses: List[String]) extends RawType(cssClasses) {
       }
     }
 
+  }
+
+}
+
+class EventItemType(cssClasses: List[String]) extends RawType(cssClasses) {
+
+  override def writeHeader(component: Component): Unit = {
+    super.writeHeader(component)
+
+    component match {
+      case eventItemSpec: EventItem => {
+        ioWriter.inc
+        ioWriter.puts(
+          s"<div class=\"event-item\" onclick=\"window.location('${eventItemSpec.link}')\">"
+        )
+        ioWriter.inc
+
+        ioWriter.puts("<div class=\"date\">")
+        ioWriter.inc
+        ioWriter.puts(
+          s"<div class=\"ui section-heading\">${eventItemSpec.day}</div>"
+        )
+        ioWriter.puts(
+          s"<div class=\"ui sub-heading\">${eventItemSpec.month}</div>"
+        )
+        ioWriter.dec
+        ioWriter.puts("</div>")
+
+        ioWriter.dec
+
+      }
+    }
+
+  }
+
+  override def writeFooter(): Unit = {
+    ioWriter.puts("</div>")
+    ioWriter.dec
+    super.writeFooter()
   }
 
 }
