@@ -59,6 +59,11 @@
     "possible_children": ["ListItem"],
     "js_files": ["numbered-list.js"]
   },
+  "PublicationList": {
+    "css_classes": ["ui", "publication-list"],
+    "possible_children": ["ListItem"],
+    "js_files": ["publication-list.js"]
+  },
   "BlueBasicList": {
     "css_classes": ["ui", "list", "list-bluebg"],
     "possible_children": ["ListItem"],

@@ -54,6 +54,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         BulletedList.parseNode(xmlNode, children, innerText)
       case "NumberedList" =>
         NumberedList.parseNode(xmlNode, children)
+      case "PublicationList" =>
+        PublicationList.parseNode(xmlNode, children)
       case "FlexBox" => FlexBox.parseNode(xmlNode, children, innerText)
       case "HTML"    => HTML.parseNode(xmlNode, children, innerText)
       case "FloatingButton" =>

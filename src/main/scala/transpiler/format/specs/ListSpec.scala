@@ -191,3 +191,27 @@ object NumberedList {
   }
 
 }
+
+class PublicationList(children: Seq[Component], inverted: Boolean)
+    extends ListSpec(children, inverted) {
+
+  override def componentName: String = "PublicationList"
+
+  override def rawType: Option[RawType] = Some(
+    new PublicationListType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+}
+
+object PublicationList {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): PublicationList = {
+
+    return new PublicationList(children, utils.getInverted(xmlNode))
+
+  }
+
+}
