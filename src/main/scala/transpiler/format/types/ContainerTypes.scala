@@ -6,7 +6,8 @@ import transpiler.format.specs.{
   Component,
   Content,
   TabContainer,
-  Tab
+  Tab,
+  DividedContainerSpec
 }
 import transpiler.format.CustomException
 
@@ -21,13 +22,16 @@ abstract class DividedContainerType(cssClasses: List[String])
 
     writeHeader(component)
 
-    ioWriter.inc
-
-    ioWriter.puts(s"<div class=\"first\">")
-    ioWriter.inc
     component match {
-      case parentComponent: ParentNodeComponent => {
-        var child = parentComponent.getChildren(0)
+      case dividedContainerSpec: DividedContainerSpec => {
+
+        ioWriter.inc
+
+        ioWriter.puts(
+          s"<div class=\"first ${dividedContainerSpec.firstBackgroundColor}\">"
+        )
+        ioWriter.inc
+        var child = dividedContainerSpec.getChildren(0)
         child.rawType match {
           case Some(typObj) => typObj.write(child)
           case None         => throw CustomException("Type Object Not found")
@@ -35,10 +39,12 @@ abstract class DividedContainerType(cssClasses: List[String])
 
         ioWriter.dec
         ioWriter.puts("</div>")
-        ioWriter.puts(s"<div class=\"second\">")
+        ioWriter.puts(
+          s"<div class=\"second ${dividedContainerSpec.secondBackgroundColor}\">"
+        )
         ioWriter.inc
 
-        child = parentComponent.getChildren(1)
+        child = dividedContainerSpec.getChildren(1)
         child.rawType match {
           case Some(typObj) => typObj.write(child)
           case None         => throw CustomException("Type Object Not found")
