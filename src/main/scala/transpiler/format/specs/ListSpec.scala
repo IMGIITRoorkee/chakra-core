@@ -33,6 +33,33 @@ object ListItem {
 
 }
 
+class PublicationListItem(
+    children: Seq[Component]
+) extends ParentNodeComponent(children) {
+
+  override def componentName = "PublicationListItem"
+
+  override def rawType = Some(
+    new PublicationListItemType(config.getCSSClasses(componentName))
+  )
+
+  override def validChildren = config.getPossibleChildren(componentName)
+
+}
+
+object PublicationListItem {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): PublicationListItem = {
+
+    return new PublicationListItem(children)
+
+  }
+
+}
+
 class NoticeItem(children: Seq[Component], val link: String)
     extends ParentNodeComponent(children) {
   override def componentName = "NoticeItem"

@@ -5,6 +5,9 @@ import transpiler.format.specs.{Component, BulletedList, NoticeItem, EventItem}
 
 class ListItemType(cssClasses: List[String]) extends RawType(cssClasses) {}
 
+class PublicationListItemType(cssClasses: List[String])
+    extends RawType(cssClasses) {}
+
 class NoticeItemType(cssClasses: List[String]) extends RawType(cssClasses) {
 
   override def writeHeader(component: Component): Unit = {

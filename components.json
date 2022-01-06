@@ -63,6 +63,10 @@
     "css_classes": ["listItem"],
     "possible_children": ["Info"]
   },
+  "PublicationListItem": {
+    "css_classes": ["publicationListItem"],
+    "possible_children": ["TypographyText"]
+  },
   "BasicList": {
     "css_classes": ["ui", "list"],
     "possible_children": ["ListItem"],
