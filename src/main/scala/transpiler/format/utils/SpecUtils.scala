@@ -4,7 +4,7 @@ import transpiler.format.utils.JSONConfig
 
 object SpecUtils {
 
-  var js: Set[String] = Set()
+  var js: Set[String] = Set("color_change.js", "icon_library.js")
 
   def importJS(jsFiles: Set[String]): Unit = {
     jsFiles.foreach(jsFile =>

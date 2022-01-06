@@ -68,12 +68,35 @@ class HeadType(cssClasses: List[String]) extends RawType(cssClasses) {
 class MetaType(cssClasses: List[String]) extends RawType(cssClasses) {
   override def htmlTag: String = "meta"
 
+  def makeAttribString(metaSpec: Meta): String = {
+    var attribString = StringBuilder.newBuilder
+
+    if (metaSpec.charset.equals("") == false) {
+      attribString.append(s"charset=\"${metaSpec.charset}\"")
+    }
+
+    if (metaSpec.name.equals("") == false) {
+      attribString.append(s"name=\"${metaSpec.name}\"")
+    }
+
+    if (metaSpec.content.equals("") == false) {
+      attribString.append(s"content=\"${metaSpec.content}\"")
+    }
+
+    if (metaSpec.httpEquiv.equals("") == false) {
+      attribString.append(s"httpEquiv=\"${metaSpec.httpEquiv}\"")
+    }
+
+    attribString.toString()
+
+  }
+
   override def writeHeader(component: Component): Unit = {
 
     component match {
       case metaSpec: Meta =>
         ioWriter.puts(
-          s"<$htmlTag charset=\"${metaSpec.charset}\" content=\"${metaSpec.content}\" http-equiv=\"${metaSpec.httpEquiv}\" name=\"${metaSpec.name}\" >"
+          s"<$htmlTag ${makeAttribString(metaSpec)} />"
         )
     }
 

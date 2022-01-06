@@ -1,10 +1,19 @@
 {
   "LibraryConfig": {
     "css_host": "http://cmsredesign.channeli.in/library/css/",
-    "js_host": "http://cmsredesign.channeli.in/library/javascript/components/"
+    "js_host": "http://cmsredesign.channeli.in/library/javascript/components/",
+    "footer": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
+    "header_main": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
+    "header_dept": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/bulleted-list.html"
   },
   "Body": {
     "css_classes": ["light"]
+  },
+  "Footer": {
+    "css_classes": []
+  },
+  "Header": {
+    "css_classes": []
   },
   "FullWidthContainer": {
     "css_classes": ["ui", "full-width-container"],
@@ -199,8 +208,7 @@
     "css_classes": ["ui", "complete-info-card"]
   },
   "FacultyCard": {
-    "css_classes": ["ui", "faculty-card"],
-    "js_files": ["faculty-card.js"]
+    "css_classes": ["ui", "faculty-card"]
   },
   "QuoteCard": {
     "css_classes": ["ui", "quote-card"]

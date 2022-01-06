@@ -115,14 +115,17 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Iframe"          => Iframe.parseNode(xmlNode)
       case "ProfilePlaceholder" =>
         ProfilePlaceholder.parseNode(xmlNode, children)
-
+      case "Footer" => Footer.parseNode(xmlNode)
+      case "Header" => Header.parseNode(xmlNode)
       case whoa =>
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"
         )
     }
+    // We append js files to the start of the set, because fixed JS Files (color change)
+    // etc have to be added last
     SpecUtils.js =
-      SpecUtils.js ++ JSONConfig.getJsFiles(component.componentName)
+      JSONConfig.getJsFiles(component.componentName) ++ SpecUtils.js
     SpecUtils.css =
       SpecUtils.css ++ JSONConfig.getCSSFiles(component.componentName)
 

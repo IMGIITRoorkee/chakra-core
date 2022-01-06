@@ -59,33 +59,6 @@ object Body {
 
 }
 
-class Head(children: Seq[Component], innerText: String, val title: String)
-    extends ParentNodeComponent(children, innerText) {
-
-  override def componentName: String = "Head"
-
-  override def rawType: Option[RawType] = Some(
-    new HeadType(getCSSClasses(config.getCSSClasses(componentName)))
-  )
-
-  override def validChildren: Seq[String] = Seq("Meta")
-
-}
-
-object Head {
-
-  def parseNode(
-      xmlNode: xml.Node,
-      children: Seq[Component],
-      innerText: String
-  ): Head = {
-
-    return new Head(children, innerText, utils.getAttrib(xmlNode, "title"))
-
-  }
-
-}
-
 class Meta(
     innerText: String,
     val charset: String,
@@ -117,6 +90,40 @@ object Meta {
       utils.getAttrib(xmlNode, "name")
     )
 
+  }
+
+}
+
+class Head(children: Seq[Component], innerText: String, val title: String)
+    extends ParentNodeComponent(children, innerText) {
+
+  override def componentName: String = "Head"
+
+  override def rawType: Option[RawType] = Some(
+    new HeadType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq("Meta")
+
+}
+
+object Head {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      innerText: String
+  ): Head = {
+
+    // Let's manually add a meta viewport child here. To override viewport settings!!
+
+    val viewportMeta =
+      new Meta("", "", "width=device-width, initial-scale=1.0", "", "viewport")
+    return new Head(
+      children ++ Seq(viewportMeta),
+      innerText,
+      utils.getAttrib(xmlNode, "title")
+    )
   }
 
 }

@@ -38,6 +38,16 @@ object JSONConfig {
 
   }
 
+  def getLibraryConfig(key: String): String = {
+    var componentConfig = configMap("LibraryConfig")
+
+    var componentMap = asMapStr(componentConfig)
+
+    var config = getListStr(componentMap, key)
+    config(0)
+
+  }
+
   def getLibraryJSConfig(): String = {
     var componentConfig = configMap("LibraryConfig")
 
@@ -56,7 +66,7 @@ object JSONConfig {
     cssHost(0)
   }
 
-  def getJsFiles(component: String): List[String] = {
+  def getJsFiles(component: String): Set[String] = {
     var componentConfig = configMap(component)
 
     var componentMap = asMapStr(componentConfig)
@@ -64,8 +74,8 @@ object JSONConfig {
     var cssClasses = getListStr(componentMap, "js_files")
 
     cssClasses match {
-      case cssList: List[String] => cssList
-      case _                     => List()
+      case cssList: List[String] => cssList.toSet
+      case _                     => Set()
     }
 
   }
