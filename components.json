@@ -3,6 +3,7 @@
     "css_host": "http://cmsredesign.channeli.in/library/css/",
     "js_host": "http://cmsredesign.channeli.in/library/javascript/components/",
     "footer": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
+    "menu": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
     "header_main": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
     "header_dept": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/bulleted-list.html"
   },
