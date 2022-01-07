@@ -5,7 +5,9 @@
     "footer": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
     "menu": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
     "header_main": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
-    "header_dept": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/bulleted-list.html"
+    "header_dept": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/bulleted-list.html",
+    "assets_host": "http://localhost:6969",
+    "dummy_assets_host": "./assets"
   },
   "Body": {
     "css_classes": ["light"]

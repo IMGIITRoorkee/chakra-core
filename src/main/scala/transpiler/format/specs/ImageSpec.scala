@@ -24,9 +24,15 @@ object Image {
 
   def parseNode(xmlNode: xml.Node): Image = {
 
+    var src = utils.getAttrib(xmlNode, "src")
+    src = src.replace(
+      config.getLibraryConfig("dummy_assets_host"),
+      config.getLibraryConfig("assets_host")
+    )
+
     return new Image(
       "",
-      utils.getAttrib(xmlNode, "src"),
+      src,
       utils.getAttrib(xmlNode, "alt", "There is an image here")
     )
 
@@ -48,9 +54,11 @@ object FluidImage {
 
   def parseNode(xmlNode: xml.Node): FluidImage = {
 
+    var src = utils.getAttrib(xmlNode, "src")
+    src = src.replace("./assets", config.getLibraryConfig("assets_host"))
     return new FluidImage(
       "",
-      utils.getAttrib(xmlNode, "src"),
+      src,
       utils.getAttrib(xmlNode, "alt", "There is an image here")
     )
 
