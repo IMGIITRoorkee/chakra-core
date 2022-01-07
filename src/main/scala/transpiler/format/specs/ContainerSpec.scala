@@ -59,10 +59,74 @@ object FullWidthContainer {
 }
 
 abstract class DividedContainerSpec(
+    children: Seq[Component]
+) extends ContainerSpec(children) {
+  override def validChildren = Seq("FirstContainer", "SecondContainer")
+}
+
+class FirstContainer(
     children: Seq[Component],
-    val firstBackgroundColor: String = "",
-    val secondBackgroundColor: String = ""
-) extends ContainerSpec(children)
+    backgroundColor: String = ""
+) extends ParentNodeComponent(children, "") {
+  override def componentName = "FirstContainer"
+
+  override def rawType = Some(
+    new FirstContainerType(
+      getCSSClasses(config.getCSSClasses(componentName) ++ Seq(backgroundColor))
+    )
+  )
+
+  override def validChildren = Seq("Header", "Footer", "Container")
+
+}
+
+object FirstContainer {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      innerText: String
+  ): FirstContainer = {
+    return new FirstContainer(
+      children,
+      utils.getAttrib(xmlNode, "background-color")
+    )
+
+  }
+
+}
+
+class SecondContainer(
+    children: Seq[Component],
+    backgroundColor: String = ""
+) extends ParentNodeComponent(children, "") {
+  override def componentName = "SecondContainer"
+
+  override def rawType = Some(
+    new SecondContainerType(
+      getCSSClasses(config.getCSSClasses(componentName) ++ Seq(backgroundColor))
+    )
+  )
+
+  override def validChildren = Seq("Header", "Footer", "Container")
+
+}
+
+object SecondContainer {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      innerText: String
+  ): SecondContainer = {
+    return new SecondContainer(
+      children,
+      utils.getAttrib(xmlNode, "background-color")
+    )
+
+  }
+
+}
 
 class HalfWidthContainer(
     children: Seq[Component],
@@ -70,9 +134,7 @@ class HalfWidthContainer(
     firstBackgroundColor: String = "",
     secondBackgroundColor: String = ""
 ) extends DividedContainerSpec(
-      children,
-      firstBackgroundColor,
-      secondBackgroundColor
+      children
     ) {
   override def componentName = "HalfWidthContainer"
 
@@ -111,9 +173,7 @@ class SixtyFortyContainer(
     firstBackgroundColor: String = "",
     secondBackgroundColor: String = ""
 ) extends DividedContainerSpec(
-      children,
-      firstBackgroundColor,
-      secondBackgroundColor
+      children
     ) {
   override def componentName = "SixtyFortyContainer"
 
@@ -153,9 +213,7 @@ class FortySixtyContainer(
     firstBackgroundColor: String = "",
     secondBackgroundColor: String = ""
 ) extends DividedContainerSpec(
-      children,
-      firstBackgroundColor,
-      secondBackgroundColor
+      children
     ) {
   override def componentName = "FortySixtyContainer"
 
@@ -195,9 +253,7 @@ class EightyTwentyContainer(
     firstBackgroundColor: String = "",
     secondBackgroundColor: String = ""
 ) extends DividedContainerSpec(
-      children,
-      firstBackgroundColor,
-      secondBackgroundColor
+      children
     ) {
   override def componentName = "EightyTwentyContainer"
 
@@ -237,9 +293,7 @@ class TwentyEightyContainer(
     firstBackgroundColor: String = "",
     secondBackgroundColor: String = ""
 ) extends DividedContainerSpec(
-      children,
-      firstBackgroundColor,
-      secondBackgroundColor
+      children
     ) {
   override def componentName = "TwentyEightyContainer"
 
@@ -302,7 +356,7 @@ object TabContainer {
       children: Seq[Component],
       innerText: String
   ): TabContainer = {
-    var tabType = utils.getAttrib(xmlNode, "tab-type") match {
+    var tabType = utils.getAttrib(xmlNode, "type") match {
       case "primary"   => "primary"
       case "secondary" => "secondary"
       case _           => "primary"

@@ -30,7 +30,7 @@ class NumberedCardType(cssClasses: List[String]) extends RawType(cssClasses) {
     ioWriter.inc
     ioWriter.puts(s"<div class=\"number\">")
     ioWriter.puts("</div>")
-    ioWriter.puts(s"<div class=\"ui numbered-card-title\">")
+    ioWriter.puts(s"<div class=\"ui title\">")
 
     component match {
       case numberCardSpec: NumberedCard => {

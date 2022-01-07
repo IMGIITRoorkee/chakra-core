@@ -31,6 +31,12 @@
       "Divider"
     ]
   },
+  "FirstContainer": {
+    "css_classes": ["first"]
+  },
+  "SecondContainer": {
+    "css_classes": ["second"]
+  },
   "SixtyFortyContainer": {
     "css_classes": ["ui", "sixty-forty-container"],
     "possible_children": ["Slider", "IFrame"]
@@ -90,7 +96,7 @@
   "BulletedList": {
     "css_classes": ["ui", "bulleted-list"],
     "css_files": ["index.css"],
-    "js_files": ["icon-library.js", "bulleted-list.js"],
+    "js_files": ["bulleted-list.js"],
     "possible_children": ["ListItem"]
   },
   "FlexBox": {
@@ -109,7 +115,7 @@
   "FloatingButton": {
     "css_classes": ["ui", "floating-btn"],
     "possible_children": ["Image"],
-    "js_files": ["icon-library.js", "floating-button.js"]
+    "js_files": ["floating-button.js"]
   },
   "Table": {
     "css_classes": ["ui", "table"],
@@ -178,7 +184,7 @@
   },
   "IconCard": {
     "css_classes": ["ui", "icon-card"],
-    "js_files": ["icon-library.js"]
+    "js_files": []
   },
   "Image": {
     "css_classes": ["ui", "image"]
@@ -188,7 +194,7 @@
   },
   "Icon": {
     "css_classes": ["ui", "icon"],
-    "js_files": ["icon-library.js"]
+    "js_files": []
   },
   "Info": {
     "css_classes": ["info"]
@@ -200,7 +206,8 @@
     "css_classes": ["ui", "image-card"]
   },
   "DescriptionCard": {
-    "css_classes": ["ui", "description-card"]
+    "css_classes": ["ui", "description-card"],
+    "js_files": ["description-card.js", "link.js"]
   },
   "DescriptionCardContainer": {
     "css_classes": ["ui", "description-card-container"],

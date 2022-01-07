@@ -27,22 +27,11 @@ abstract class DividedContainerType(cssClasses: List[String])
 
         ioWriter.inc
 
-        ioWriter.puts(
-          s"<div class=\"first ${dividedContainerSpec.firstBackgroundColor}\">"
-        )
-        ioWriter.inc
         var child = dividedContainerSpec.getChildren(0)
         child.rawType match {
           case Some(typObj) => typObj.write(child)
           case None         => throw CustomException("Type Object Not found")
         }
-
-        ioWriter.dec
-        ioWriter.puts("</div>")
-        ioWriter.puts(
-          s"<div class=\"second ${dividedContainerSpec.secondBackgroundColor}\">"
-        )
-        ioWriter.inc
 
         child = dividedContainerSpec.getChildren(1)
         child.rawType match {
@@ -50,7 +39,6 @@ abstract class DividedContainerType(cssClasses: List[String])
           case None         => throw CustomException("Type Object Not found")
         }
         ioWriter.dec
-        ioWriter.puts("</div>")
 
       }
     }
@@ -62,6 +50,12 @@ abstract class DividedContainerType(cssClasses: List[String])
   }
 
 }
+
+class FirstContainerType(cssClasses: List[String])
+    extends ContainerType(cssClasses) {}
+
+class SecondContainerType(cssClasses: List[String])
+    extends ContainerType(cssClasses) {}
 
 class FullWidthContainerType(cssClasses: List[String])
     extends ContainerType(cssClasses) {}

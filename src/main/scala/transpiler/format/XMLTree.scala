@@ -35,6 +35,10 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         FullWidthContainer.parseNode(xmlNode, children, innerText)
       case "HalfWidthContainer" =>
         HalfWidthContainer.parseNode(xmlNode, children, innerText)
+      case "FirstContainer" =>
+        FirstContainer.parseNode(xmlNode, children, innerText)
+      case "SecondContainer" =>
+        SecondContainer.parseNode(xmlNode, children, innerText)
       case "SixtyFortyContainer" =>
         SixtyFortyContainer.parseNode(xmlNode, children, innerText)
       case "FortySixtyContainer" =>
