@@ -121,8 +121,9 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Iframe"          => Iframe.parseNode(xmlNode)
       case "ProfilePlaceholder" =>
         ProfilePlaceholder.parseNode(xmlNode, children)
-      case "Footer" => Footer.parseNode(xmlNode)
-      case "Header" => Header.parseNode(xmlNode)
+      case "Footer"     => Footer.parseNode(xmlNode)
+      case "Header"     => Header.parseNode(xmlNode)
+      case "Breadcrumb" => Breadcrumb.parseNode(xmlNode, children)
       case whoa =>
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"

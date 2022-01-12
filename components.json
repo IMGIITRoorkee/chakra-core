@@ -18,6 +18,10 @@
   "Header": {
     "css_classes": []
   },
+  "Breadcrumb": {
+    "css_classes": ["ui", "breadcrumb"],
+    "js_files": ["breadcrumb.js"]
+  },
   "FullWidthContainer": {
     "css_classes": ["ui", "full-width-container"],
     "possible_children": [
