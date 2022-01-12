@@ -22,6 +22,9 @@
     "css_classes": ["ui", "breadcrumb"],
     "js_files": ["breadcrumb.js"]
   },
+  "TitleBox": {
+    "css_classes": ["ui", "title-box"]
+  },
   "FullWidthContainer": {
     "css_classes": ["ui", "full-width-container"],
     "possible_children": [
