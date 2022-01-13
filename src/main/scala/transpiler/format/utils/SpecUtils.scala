@@ -1,16 +1,22 @@
 package transpiler.format.utils
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.utils.JSONConfig
+import scala.collection.immutable.ListSet
 
 object SpecUtils {
 
-  var js: Set[String] =
-    Set("social-icon.js", "color_change.js", "icon-library.js")
+  // Pre Populate this ListSet only with the JS files you have to compulsarily load and that too
+  // only if In a fixed order. And write it in the reverse order in which they are loaded.
+  var js: ListSet[String] =
+    ListSet("icon-library.js", "social-icon.js", "color_change.js")
 
-  def importJS(jsFiles: Set[String]): Unit = {
-    jsFiles.foreach(jsFile =>
+  def importJS(jsFiles: ListSet[String]): Unit = {
+
+    // We insert the script tags in reverse order of the ListSet, do NOT meddle too much with this
+    // Order in which the JS Files are loaded is VERY Important
+    jsFiles.foldRight()((a, b) =>
       ioWriter.puts(
-        s"<script src=\"${JSONConfig.getLibraryJSConfig()}${jsFile}\"> </script>"
+        s"<script src=\"${JSONConfig.getLibraryJSConfig()}${a}\"> </script>"
       )
     )
   }

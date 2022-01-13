@@ -132,10 +132,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
     }
     // We append js files to the start of the set, because fixed JS Files (color change)
     // etc have to be added last
-    SpecUtils.js =
-      JSONConfig.getJsFiles(component.componentName) ++ SpecUtils.js
-    SpecUtils.css =
-      SpecUtils.css ++ JSONConfig.getCSSFiles(component.componentName)
+    SpecUtils.js ++= JSONConfig.getJsFiles(component.componentName)
 
     component
 
