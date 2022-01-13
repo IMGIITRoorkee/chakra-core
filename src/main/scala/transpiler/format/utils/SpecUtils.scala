@@ -2,9 +2,12 @@ package transpiler.format.utils
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.utils.JSONConfig
 import scala.collection.immutable.ListSet
+import scala.util.Random
+import scala.language.postfixOps
 
 object SpecUtils {
 
+  val rand = Random.alphanumeric
   // Pre Populate this ListSet only with the JS files you have to compulsarily load and that too
   // only if In a fixed order. And write it in the reverse order in which they are loaded.
   var js: ListSet[String] =
@@ -16,7 +19,7 @@ object SpecUtils {
     // Order in which the JS Files are loaded is VERY Important
     jsFiles.foldRight()((a, b) =>
       ioWriter.puts(
-        s"<script src=\"${JSONConfig.getLibraryJSConfig()}${a}\"> </script>"
+        s"<script src=\"${JSONConfig.getLibraryJSConfig()}${a}?rndstr='${rand take 10 mkString}'\"> </script>"
       )
     )
   }
