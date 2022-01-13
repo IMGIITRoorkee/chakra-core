@@ -110,7 +110,10 @@ class Icon(val dataIcon: String) extends LeafNodeComponent {
     "visitors",
     "web_logo",
     "wellness",
-    "youtube_logo"
+    "youtube_logo",
+    "lecturer",
+    "ledger",
+    "id-card"
   )
 
 }
