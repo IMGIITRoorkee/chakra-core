@@ -14,7 +14,7 @@ object SpecUtils {
     ListSet("icon-library.js", "social-icon.js", "color_change.js")
 
   def importJS(jsFiles: ListSet[String]): Unit = {
-
+    // TODO: Remove this randstr once we're stable with the Library in production
     // We insert the script tags in reverse order of the ListSet, do NOT meddle too much with this
     // Order in which the JS Files are loaded is VERY Important
     jsFiles.foldRight()((a, b) =>
@@ -27,9 +27,12 @@ object SpecUtils {
   var css: Set[String] = Set("index.css")
 
   def importCSS(cssFiles: Set[String]): Unit = {
+    {
+    // TODO: Remove this random id once we're stable with the Library in production
     cssFiles.foreach(cssFile =>
       ioWriter.puts(
-        s"<link rel=\"stylesheet\" href=\"${JSONConfig.getLibraryCSSConfig()}${cssFile}\">"
+        s"<link rel=\"stylesheet\" href=\"${JSONConfig
+          .getLibraryCSSConfig()}${cssFile}?id='${rand take 10 mkString}'\">"
       )
     )
   }
