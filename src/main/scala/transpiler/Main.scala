@@ -27,8 +27,6 @@ object Main {
   case class ExecConfig(
       xmlFilename: String = "", // XML Filename input
       outFilename: String = "",
-      xmlHeaderSpec: String = "",
-      xmlFooterSpec: String = "",
       configFile: String = "",
       writeToStdout: Boolean = false,
       readFromStdin: Boolean = false
@@ -52,14 +50,6 @@ object Main {
           .required()
           .action((x, c) => c.copy(outFilename = x))
           .text("Output HTML File required"),
-        opt[String]('h', "header-spec")
-          .required()
-          .action((x, c) => c.copy(xmlHeaderSpec = x))
-          .text("Header Spec for the page required"),
-        opt[String]('f', "footer-spec")
-          .required()
-          .action((x, c) => c.copy(xmlFooterSpec = x))
-          .text("Footer Spec for the page required"),
         opt[String]('c', "config-file")
           .required()
           .action((x, c) => c.copy(configFile = x))
