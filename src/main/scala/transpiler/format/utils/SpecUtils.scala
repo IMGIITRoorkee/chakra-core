@@ -28,13 +28,14 @@ object SpecUtils {
 
   def importCSS(cssFiles: Set[String]): Unit = {
     {
-    // TODO: Remove this random id once we're stable with the Library in production
-    cssFiles.foreach(cssFile =>
-      ioWriter.puts(
-        s"<link rel=\"stylesheet\" href=\"${JSONConfig
-          .getLibraryCSSConfig()}${cssFile}?id='${rand take 10 mkString}'\">"
+      // TODO: Remove this random id once we're stable with the Library in production
+      cssFiles.foreach(cssFile =>
+        ioWriter.puts(
+          s"<link rel=\"stylesheet\" href=\"${JSONConfig
+            .getLibraryCSSConfig()}${cssFile}?id='${rand take 10 mkString}'\">"
+        )
       )
-    )
+    }
   }
 
   def getAttrib(
