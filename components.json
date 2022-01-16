@@ -1,11 +1,11 @@
 {
   "LibraryConfig": {
-    "css_host": "http://cmsredesign.channeli.in/library/css/",
-    "js_host": "http://cmsredesign.channeli.in/library/javascript/components/",
-    "footer": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
-    "menu": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
-    "header_main": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/footer.html",
-    "header_dept": "/home/jack_0f_spades/projects/cms/cms-component-library/test/components/bulleted-list.html",
+    "css_host": "https://cmsredesign.channeli.in/library/css/",
+    "js_host": "https://cmsredesign.channeli.in/library/javascript/components/",
+    "footer": "/home/jack_0f_spades/projects/cms/cms-component-library/library/html/footer.html",
+    "menu": "/home/jack_0f_spades/projects/cms/cms-component-library/library/html/menu.html",
+    "header_main": "/home/jack_0f_spades/projects/cms/cms-component-library/library/html/header.html",
+    "header_dept": "/home/jack_0f_spades/projects/cms/cms-component-library/library/html/header_dept.html",
     "assets_host": "http://localhost:6969",
     "dummy_assets_host": "./assets"
   },
@@ -16,7 +16,7 @@
     "css_classes": []
   },
   "Header": {
-    "css_classes": []
+    "css_classes": ["ui", "header"]
   },
   "Breadcrumb": {
     "css_classes": ["ui", "breadcrumb"],

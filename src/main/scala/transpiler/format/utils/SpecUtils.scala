@@ -11,7 +11,13 @@ object SpecUtils {
   // Pre Populate this ListSet only with the JS files you have to compulsarily load and that too
   // only if In a fixed order. And write it in the reverse order in which they are loaded.
   var js: ListSet[String] =
-    ListSet("icon-library.js", "social-icon.js", "color_change.js")
+    ListSet(
+      "icon-library.js",
+      "social-icon.js",
+      "color_change.js",
+      "header.js",
+      "menu_test.js"
+    )
 
   def importJS(jsFiles: ListSet[String]): Unit = {
     // TODO: Remove this randstr once we're stable with the Library in production

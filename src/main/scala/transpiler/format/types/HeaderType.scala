@@ -14,8 +14,6 @@ class HeaderType(cssClasses: List[String]) extends RawType(cssClasses) {
 
   // Headers are fixed components, and difficult to make.
   // So we simply copy the HTML Content given in a file and paste it here
-  override def writeHeader(component: Component): Unit = {}
-  override def writeFooter(): Unit = {}
 
   override def writeBody(component: Component): Unit = {
 
