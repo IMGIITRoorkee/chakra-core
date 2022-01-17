@@ -1,14 +1,14 @@
 import Dependencies._
 
 ThisBuild / scalaVersion := "2.13.6"
-ThisBuild / version := "0.1.0-SNAPSHOT"
+ThisBuild / version := "0.2.0-SNAPSHOT"
 ThisBuild / organization := "in.channeli.img"
 ThisBuild / organizationName := "Information Management Group"
 
 lazy val root = (project in file("."))
   .enablePlugins(JavaAppPackaging)
   .settings(
-    name := "cms-transpiler",
+    name := "chakra-core",
     libraryDependencies += scalaTest % Test,
     libraryDependencies += scopt,
     libraryDependencies += scalaXml,

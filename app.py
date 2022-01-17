@@ -33,7 +33,7 @@ def transpiler_view():
         stdoutdata, stderrdata = _process.communicate()
 
         if _process.returncode != 0:
-            raise "Error in generating html"
+            raise f"Error in generating html, {stderrdata}"
 
         return stdoutdata.decode('utf-8')
 
