@@ -1,9 +1,17 @@
 package transpiler.format.utils
-import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
-import transpiler.format.utils.JSONConfig
+
 import scala.collection.immutable.ListSet
 import scala.util.Random
 import scala.language.postfixOps
+
+import org.apache.http.client.methods.HttpGet
+import org.apache.http.impl.client.DefaultHttpClient
+import org.json4s._
+import org.json4s.jackson.JsonMethods._
+
+import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.JSONConfig
+import transpiler.format.CustomException
 
 object SpecUtils {
 
@@ -73,4 +81,124 @@ object SpecUtils {
       case ""     => false
     }
   }
+
+  /* Below are helper methods for dynamic components, which use requests and responses
+   */
+
+  // This method assumes that the base of the API call(till the app path) is in the components.json file, so you only need to give
+  // data post that.
+  def getDataFromApi(
+      apiName: String,
+      queryParams: Map[String, String]
+  ): Map[String, Any] = {
+
+    val baseUrl = JSONConfig.getLibraryConfig("base_url")
+    val url = new StringBuilder
+
+    // First we build the base URL string
+    url.append(s"$baseUrl/$apiName")
+    var first = true;
+    // Iterate over the map to add all the qeury params to the url
+    queryParams.foreach {
+      case (k, v) => {
+        url.append(s"${first match {
+          case true => {
+            // If this is first query param, we need a ? else we need a &. Functional goes brrr
+            first = false
+            "?"
+          }
+          case false => "&"
+        }}$k=$v")
+      }
+    }
+
+    val httpGet = new HttpGet(url.result())
+
+    // We add the Auth header required by our omniport API here!
+    httpGet.addHeader(
+      "Authorization",
+      JSONConfig.getLibraryConfig("secret_token")
+    )
+
+    val client = new DefaultHttpClient
+    val response = client.execute(httpGet)
+    // Check if the request returned a 200 Status or not, else throw an error
+    if (response.getStatusLine().toString().contains("200") == false) {
+      throw CustomException(
+        s"Error Making the request to $url, Status line is ${response.getStatusLine().toString()}"
+      )
+
+    }
+    val entity = response.getEntity
+    var data = ""
+    if (entity != null) {
+      val inputStream = entity.getContent
+      data = io.Source.fromInputStream(inputStream).getLines.mkString
+      inputStream.close
+    }
+    client.getConnectionManager.shutdown
+
+    implicit val formats = org.json4s.DefaultFormats
+
+    parse(data).extract[Map[String, Any]]
+
+  }
+
+  // Helper methods to get data from parsed JSON Response.
+
+  // This method returns a string value from the JSON
+  def getStringFromResponse(
+      jsonResponse: Map[String, Any],
+      field: String
+  ): String = {
+    jsonResponse.get(field) match {
+      case Some(value) => {
+        value match {
+          case str: String =>
+            str
+          case n: Int =>
+            n.toString
+          case n: Long =>
+            n.toString
+          case n: Double =>
+            n.toString
+          case n: Boolean =>
+            n.toString
+          case _ =>
+            throw CustomException("Error Parsing key in Config")
+        }
+      }
+      case None => ""
+    }
+  }
+
+  // This method returns a List field from Response
+  def getListFromResponse(
+      jsonResponse: Map[String, Any],
+      field: String
+  ): List[Any] = {
+    jsonResponse.get(field) match {
+      case Some(srcList: List[Any]) =>
+        srcList
+      case Some(singleObject: String) =>
+        List(singleObject)
+      case None =>
+        List()
+      case unknown =>
+        throw CustomException("Unable to get List From response")
+    }
+  }
+
+  // This method returns a Map field from Response
+  def getMapFromResponse(
+      jsonResponse: Map[String, Any],
+      field: String
+  ): Map[Any, Any] = {
+    jsonResponse.get(field) match {
+      case Some(map: Map[Any, Any] @unchecked) => map
+      case None                                => Map()
+      case unknown => throw CustomException("Unable to get Map from response")
+    }
+  }
+
 }
