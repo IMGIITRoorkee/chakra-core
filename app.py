@@ -22,7 +22,7 @@ def transpiler_view():
         raise "Invalid token"
 
     if params['write_stdout'] == "True":
-        _process = subprocess.Popen(f"./cms-transpiler \
+        _process = subprocess.Popen(f"./chakra-core \
             --write-stdout \
             -i \'{params['input_path']}\' \
             -o \'{params['output_path']}\' \
@@ -33,12 +33,12 @@ def transpiler_view():
         stdoutdata, stderrdata = _process.communicate()
 
         if _process.returncode != 0:
-            raise f"Error in generating html, {stderrdata}"
+            raise Exception(f"Error in generating html, {stderrdata}")
 
         return stdoutdata.decode('utf-8')
 
     else:
-        _process = subprocess.Popen(f"./cms-transpiler \
+        _process = subprocess.Popen(f"./chakra-core \
             -i \'{params['input_path']}\' \
             -o \'{params['output_path']}\' \
             -c \'{params['transpiler_components_path']}\'",
@@ -48,5 +48,5 @@ def transpiler_view():
 
         _process.communicate()
         if _process.returncode != 0:
-            raise "Error in generating html"
+            raise Exception("Error in generating html")
         return "published"
