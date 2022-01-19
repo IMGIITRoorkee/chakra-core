@@ -10,7 +10,7 @@ app = FlaskAPI(__name__)
 load_dotenv()
 
 SECRET_FLASK = os.environ.get("SECRET_FLASK", None)
-
+CODEBASE_PATH = os.environ.get("CODEBASE_PATH", None)
 
 @app.route("/", methods=["GET"])
 def transpiler_view():
@@ -24,8 +24,8 @@ def transpiler_view():
     if params['write_stdout'] == "True":
         _process = subprocess.Popen(f"./chakra-core \
             --write-stdout \
-            -i \'{params['input_path']}\' \
-            -o \'{params['output_path']}\' \
+            -i \'{CODEBASE_PATH}{params['input_path']}\' \
+            -o \'{CODEBASE_PATH}{params['output_path']}\' \
             -c \'{params['transpiler_components_path']}\'",
                                     stdout=subprocess.PIPE, shell=True,
                                     cwd=params['transpiler_path']
@@ -39,8 +39,8 @@ def transpiler_view():
 
     else:
         _process = subprocess.Popen(f"./chakra-core \
-            -i \'{params['input_path']}\' \
-            -o \'{params['output_path']}\' \
+            -i \'{CODEBASE_PATH}{params['input_path']}\' \
+            -o \'{CODEBASE_PATH}{params['output_path']}\' \
             -c \'{params['transpiler_components_path']}\'",
                                     stdout=subprocess.PIPE, shell=True,
                                     cwd=params['transpiler_path']

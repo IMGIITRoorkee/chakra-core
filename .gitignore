@@ -9,3 +9,4 @@ samples/
 .scalafmt.conf
 sample/
 __pycache__/
+.env
