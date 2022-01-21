@@ -8,7 +8,7 @@
     "header_dept": "/home/jack_0f_spades/projects/chakra-docker/codebase/chakra-library/library/html/header_dept.html",
     "assets_host": "http://localhost:60000/media/preview",
     "dummy_assets_host": "./assets",
-    "base_url": "https://stage.channeli.in/api/omniport_app_cms",
+    "base_url": "https://stage.channeli.in/api/omniport_cms",
     "secret_token": "***REMOVED***"
   },
   "Body": {
@@ -285,5 +285,8 @@
   "ProfilePlaceholder": {
     "css_classes": ["ui", "profile-placeholder"],
     "possible_children": ["Icon", "Info"]
+  },
+  "NoticeList": {
+    "css_classes": []
   }
 }

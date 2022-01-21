@@ -23,6 +23,13 @@ class NoticeItemType(cssClasses: List[String]) extends RawType(cssClasses) {
 
 }
 
+class NoticeListType(cssClasses: List[String]) extends RawType(cssClasses) {
+
+  override def writeHeader(component: Component): Unit = {}
+  override def writeFooter(): Unit = {}
+
+}
+
 class EventItemType(cssClasses: List[String]) extends RawType(cssClasses) {
 
   override def writeHeader(component: Component): Unit = {

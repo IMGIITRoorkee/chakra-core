@@ -9,6 +9,8 @@ import org.apache.http.impl.client.DefaultHttpClient
 import org.json4s._
 import org.json4s.jackson.JsonMethods._
 
+import java.net.URLEncoder
+
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.utils.JSONConfig
 import transpiler.format.CustomException
@@ -96,19 +98,19 @@ object SpecUtils {
     val url = new StringBuilder
 
     // First we build the base URL string
-    url.append(s"$baseUrl/$apiName")
+    url.append(s"$baseUrl/${URLEncoder.encode(apiName, "UTF-8").replace("+", "%20")}")
     var first = true;
     // Iterate over the map to add all the qeury params to the url
     queryParams.foreach {
       case (k, v) => {
-        url.append(s"${first match {
+        url.append(URLEncoder.encode(s"${first match {
           case true => {
             // If this is first query param, we need a ? else we need a &. Functional goes brrr
             first = false
             "?"
           }
           case false => "&"
-        }}$k=$v")
+        }}$k=$v", "UTF-8").replace("+", "%20"))
       }
     }
 

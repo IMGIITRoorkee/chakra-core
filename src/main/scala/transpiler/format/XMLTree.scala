@@ -2,6 +2,7 @@ package transpiler.format
 
 import transpiler.format.specs._
 import transpiler.format.utils.{SpecUtils, JSONConfig}
+import transpiler.format.specs.dynamicComponents._
 
 final case class CustomException(
     private val message: String = "",
@@ -57,6 +58,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "BasicList"  => BasicList.parseNode(xmlNode, children, innerText)
       case "BlueBasicList" =>
         BlueBasicList.parseNode(xmlNode, children, innerText)
+      case "NoticeList" => NoticeList.parseNode(xmlNode)
       case "BulletedList" =>
         BulletedList.parseNode(xmlNode, children, innerText)
       case "NumberedList" =>
