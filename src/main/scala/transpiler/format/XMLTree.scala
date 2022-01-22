@@ -1,6 +1,8 @@
 package transpiler.format
 
 import transpiler.format.specs._
+import transpiler.format.specs.dynamicComponents._
+
 import transpiler.format.utils.{SpecUtils, JSONConfig}
 import transpiler.format.specs.dynamicComponents._
 
@@ -69,6 +71,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       //Dynamic Lists
       case "FacultyList" =>
         FacultyList.parseNode(xmlNode)
+      case "FacultyProfile" =>
+        FacultyProfile.parseNode(xmlNode)
       case "FlexBox" => FlexBox.parseNode(xmlNode, children, innerText)
       case "HTML"    => HTML.parseNode(xmlNode, children, innerText)
       case "FloatingButton" =>
@@ -107,6 +111,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Tab"            => Tab.parseNode(xmlNode, children, innerText)
       case "TypographyText" => TypographyText.parseNode(xmlNode, innerText)
       case "TypographyLink" => TypographyLink.parseNode(xmlNode, innerText)
+      case "IconTypography" => IconTypography.parseNode(xmlNode, children)
       case "Body" =>
         Body.parseNode(xmlNode, children, innerText)
       case "Image" => Image.parseNode(xmlNode)

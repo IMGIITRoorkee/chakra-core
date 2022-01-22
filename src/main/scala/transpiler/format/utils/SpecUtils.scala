@@ -157,7 +157,7 @@ object SpecUtils {
       jsonResponse: Map[String, Any],
       field: String
   ): String = {
-    jsonResponse.get(field) match {
+    var x : String = jsonResponse.get(field) match {
       case Some(value) => {
         value match {
           case str: String =>
@@ -170,13 +170,17 @@ object SpecUtils {
             n.toString
           case n: Boolean =>
             n.toString
+          case n: BigInt =>
+            n.toString
           case null => ""
           case _ =>
-            throw CustomException("Error Parsing key in Config")
+            throw CustomException(s"Error Parsing key in Config $field")
         }
       }
       case None => ""
     }
+    x.replaceAll("&", "&amp;") //TODO: A substitute for this if Miscellaneous needs to be there?
+    
   }
 
   // This method returns a List field from Response

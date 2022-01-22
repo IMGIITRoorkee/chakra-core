@@ -296,5 +296,11 @@
   },
   "AlumniList": {
     "css_classes": []
+  },
+  "FacultyProfile": {
+    "css_classes": []
+  },
+  "IconTypography": {
+    "css_classes": ["ui icon-typography"]
   }
 }

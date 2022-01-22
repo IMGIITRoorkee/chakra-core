@@ -16,7 +16,9 @@ class TypographyTextType(cssClasses: List[String])
           super.writeHeader(component)
         } else {
           ioWriter.puts(
-            s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" onclick=\"window.location('${typographySpec.link}')\">"
+            s"<$htmlTag class=\"${cssClasses
+              .filter(p => p != null && !p.equals(""))
+              .mkString(" ")}\" onclick=\"window.open('${typographySpec.link}')\">"
           )
         }
 
@@ -43,3 +45,6 @@ class TypographyLinkType(cssClasses: List[String])
   }
 
 }
+
+class IconTypographyType(cssClasses: List[String])
+    extends RawType(cssClasses) {}

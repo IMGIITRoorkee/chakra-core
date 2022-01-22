@@ -11,7 +11,7 @@ class ProfilePlaceholderType(cssClasses: List[String])
     component match {
       case profilePlaceholderSpec: ProfilePlaceholder => {
         ioWriter.puts(
-          s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" onclick=\"window.location('${profilePlaceholderSpec.link}')\">"
+          s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" onclick=\"window.open('${profilePlaceholderSpec.link}')\">"
         )
       }
     }

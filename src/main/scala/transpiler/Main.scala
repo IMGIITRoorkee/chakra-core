@@ -78,7 +78,6 @@ object Main {
           case false => XMLTree.fromFile(config.xmlFilename)
         }
         JSONConfig.createConfig(config.configFile)
-
         var componentSpec = xmlTree.generateCompleteSpec()
         componentSpec.rawType match {
           case Some(typObj) => typObj.write(componentSpec)

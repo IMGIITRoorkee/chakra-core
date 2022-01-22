@@ -103,3 +103,30 @@ object TypographyLink {
   }
 
 }
+
+class IconTypography(
+    children: Seq[Component]
+) extends ParentNodeComponent(children, "") {
+
+  override def componentName = "IconTypography"
+
+  override def rawType = Some(
+    new IconTypographyType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren = Seq("Icon", "TypographyText")
+
+}
+
+object IconTypography {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): IconTypography = {
+
+    return new IconTypography(children)
+
+  }
+
+}

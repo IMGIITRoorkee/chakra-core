@@ -15,7 +15,9 @@ class NoticeItemType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case noticeItemSpec: NoticeItem => {
         ioWriter.puts(
-          s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" onclick=\"window.location('${noticeItemSpec.link}')\">"
+          s"<$htmlTag class=\"${cssClasses
+            .filter(p => p != null && !p.equals(""))
+            .mkString(" ")}\" onclick=\"window.open('${noticeItemSpec.link}')\">"
         )
       }
     }
@@ -61,7 +63,7 @@ class EventItemType(cssClasses: List[String]) extends RawType(cssClasses) {
       case eventItemSpec: EventItem => {
         ioWriter.inc
         ioWriter.puts(
-          s"<div class=\"event-item\" onclick=\"window.location('${eventItemSpec.link}')\">"
+          s"<div class=\"event-item\" onclick=\"window.open('${eventItemSpec.link}')\">"
         )
         ioWriter.inc
 
