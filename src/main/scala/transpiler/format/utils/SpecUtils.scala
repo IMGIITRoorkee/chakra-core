@@ -98,19 +98,22 @@ object SpecUtils {
     val url = new StringBuilder
 
     // First we build the base URL string
-    url.append(s"$baseUrl/${URLEncoder.encode(apiName, "UTF-8").replace("+", "%20")}")
+    // TODO: Use URIBuilder here
+    url.append(
+      s"$baseUrl/${URLEncoder.encode(apiName, "UTF-8").replace("+", "%20")}"
+    )
     var first = true;
     // Iterate over the map to add all the qeury params to the url
     queryParams.foreach {
       case (k, v) => {
-        url.append(URLEncoder.encode(s"${first match {
+        url.append(s"${first match {
           case true => {
             // If this is first query param, we need a ? else we need a &. Functional goes brrr
             first = false
             "?"
           }
           case false => "&"
-        }}$k=$v", "UTF-8").replace("+", "%20"))
+        }}$k=${URLEncoder.encode(v, "UTF-8").replace("+", "%20")}")
       }
     }
 

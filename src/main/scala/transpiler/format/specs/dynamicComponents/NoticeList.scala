@@ -11,7 +11,7 @@ class NoticeList(children: List[Component])
     extends ParentNodeComponent(children) {
   override def componentName: String = "NoticeList"
 
-  override def rawType: Option[RawType]  = Some(
+  override def rawType: Option[RawType] = Some(
     new NoticeListType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 
@@ -65,7 +65,9 @@ object NoticeList {
     }
 
     val response = utils.getDataFromApi(s"notice/${bannerName}", Map())
-    val xmlString = getNoticeListXML(utils.getListFromResponse(response, "results"))
+    val xmlString = getNoticeListXML(
+      utils.getListFromResponse(response, "results")
+    )
     val xmlTree = XMLTree.fromString(xmlString)
 
     val childrenSpec = xmlTree.generateCompleteSpec()

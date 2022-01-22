@@ -1,0 +1,103 @@
+package transpiler.format.specs.dynamicComponents
+
+import transpiler.format.XMLTree
+import transpiler.format.specs.{ParentNodeComponent, Component}
+import transpiler.format.utils.{SpecUtils => utils, JSONConfig => config}
+import transpiler.format.types.{StudentListType, RawType}
+import transpiler.format.CustomException
+import transpiler.format.types.NoticeListType
+
+class StudentList(children: List[Component])
+    extends ParentNodeComponent(children) {
+  override def componentName: String = "StudentList"
+
+  override def rawType: Option[RawType] = Some(
+    new StudentListType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+  override def validChildren: Seq[String] = Seq("Table")
+
+}
+
+object StudentList {
+
+  def getStudentXML(json: Map[String, Any], branchName: String): String = {
+    val xmlString = new StringBuilder
+
+    xmlString.append(s"""
+        <TableRow>
+        <TableValueCell>${utils
+      .getStringFromResponse(json, "enrolmentNumber")}</TableValueCell>
+        <TableValueCell>${utils
+      .getStringFromResponse(json, "fullName")}</TableValueCell>
+      <TableValueCell>${branchName}</TableValueCell>
+        </TableRow>
+        """)
+    xmlString.result()
+
+  }
+
+  def getStudentListXML(students: List[Any], branchName: String): String = {
+
+    val xmlString = new StringBuilder
+
+    xmlString.append("<Table>")
+
+    // Adding all the column names
+    xmlString.append(s"""
+    <TableRow>
+    <TableHeadCell>ENROLMENT NO.</TableHeadCell>
+    <TableHeadCell>NAME</TableHeadCell>
+    <TableHeadCell>PROGRAM</TableHeadCell>
+    </TableRow>
+    """)
+
+    students.foreach { student =>
+      student match {
+        case s: Map[String, Any] =>
+          xmlString.append(getStudentXML(s, branchName))
+        case _ =>
+      }
+
+    }
+
+    xmlString.append("</Table>")
+
+    xmlString.result()
+
+  }
+
+  def parseNode(xmlNode: xml.Node): StudentList = {
+    val branchName = utils.getAttrib(xmlNode, "branch")
+    branchName match {
+      case "" => CustomException("Branch Name empty in Notice List")
+      case _  =>
+    }
+    val queryParams = Seq(("branch_name" -> branchName)) ++ {
+      utils.getAttrib(
+        xmlNode,
+        "year"
+      ) match {
+        case ""    => Nil
+        case value => Seq(("year" -> value))
+      }
+    }
+
+    val response = utils.getDataFromApi(
+      s"student/",
+      Map(queryParams: _*) // Some funky type ascription scala magic :p
+    )
+
+    val xmlTree = XMLTree.fromString(
+      getStudentListXML(
+        utils.getListFromResponse(response, "students"),
+        branchName
+      )
+    )
+
+    val childrenSpec = xmlTree.generateCompleteSpec()
+
+    new StudentList(List(childrenSpec))
+  }
+
+}

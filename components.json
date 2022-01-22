@@ -288,5 +288,11 @@
   },
   "NoticeList": {
     "css_classes": []
+  },
+  "StudentList": {
+    "css_classes": []
+  },
+  "AlumniList": {
+    "css_classes": []
   }
 }

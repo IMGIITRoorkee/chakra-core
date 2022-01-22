@@ -58,7 +58,9 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "BasicList"  => BasicList.parseNode(xmlNode, children, innerText)
       case "BlueBasicList" =>
         BlueBasicList.parseNode(xmlNode, children, innerText)
-      case "NoticeList" => NoticeList.parseNode(xmlNode)
+      case "NoticeList"  => NoticeList.parseNode(xmlNode)
+      case "StudentList" => StudentList.parseNode(xmlNode)
+      case "AlumniList"  => AlumniList.parseNode(xmlNode)
       case "BulletedList" =>
         BulletedList.parseNode(xmlNode, children, innerText)
       case "NumberedList" =>
