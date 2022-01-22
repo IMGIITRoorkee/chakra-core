@@ -27,7 +27,7 @@ object FacultyList {
       xmlNode: xml.Node
   ): FacultyList = {
 
-    val deptCode: String = utils.getAttrib(xmlNode, "dept_code") match {
+    val deptCode: String = utils.getAttrib(xmlNode, "department_code") match {
       case ""   => throw CustomException("Dept code missing in Faculty List")
       case code => code
     }
