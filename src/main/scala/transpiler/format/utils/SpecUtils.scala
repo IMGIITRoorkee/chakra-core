@@ -15,6 +15,7 @@ import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.utils.JSONConfig
 import transpiler.format.CustomException
 
+
 object SpecUtils {
 
   val rand = Random.alphanumeric
@@ -28,7 +29,7 @@ object SpecUtils {
       "header.js",
       "menu_test.js"
     )
-
+  
   def importJS(jsFiles: ListSet[String]): Unit = {
     // TODO: Remove this randstr once we're stable with the Library in production
     // We insert the script tags in reverse order of the ListSet, do NOT meddle too much with this
@@ -169,6 +170,7 @@ object SpecUtils {
             n.toString
           case n: Boolean =>
             n.toString
+          case null => ""
           case _ =>
             throw CustomException("Error Parsing key in Config")
         }
@@ -203,6 +205,16 @@ object SpecUtils {
       case Some(map: Map[Any, Any] @unchecked) => map
       case None                                => Map()
       case unknown => throw CustomException("Unable to get Map from response")
+    }
+  }
+
+  def getMapFromAny(
+    instance: Any
+  ): Map[String, Any] ={ 
+    instance match{
+      case map: Map[String, Any] @unchecked => map
+      case None => Map()
+      case unknown => throw CustomException("Can't parse to map")
     }
   }
 

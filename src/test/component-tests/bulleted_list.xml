@@ -1,4 +1,4 @@
-<BulletedList data-icon="arrow">
+<BulletedList data-icon="blue_arrow">
     <ListItem>
         <TypographyText type="one-liner-captions">
             Alpha
@@ -6,12 +6,12 @@
     </ListItem>
     <ListItem>
         <TypographyText type="one-liner-captions">
-            Alpha
+            Beta
         </TypographyText>
     </ListItem>
     <ListItem>
         <TypographyText type="one-liner-captions">
-            Alpha
+            Gamma
         </TypographyText>
     </ListItem>
 </BulletedList>

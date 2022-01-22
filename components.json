@@ -2,14 +2,14 @@
   "LibraryConfig": {
     "css_host": "https://cmsredesign.channeli.in/library/css/",
     "js_host": "https://cmsredesign.channeli.in/library/javascript/components/",
-    "footer": "/home/jack_0f_spades/projects/chakra-docker/codebase/chakra-library/library/html/footer.html",
-    "menu": "/home/jack_0f_spades/projects/chakra-docker/codebase/chakra-library/library/html/menu.html",
-    "header_main": "/home/jack_0f_spades/projects/chakra-docker/codebase/chakra-library/library/html/header.html",
-    "header_dept": "/home/jack_0f_spades/projects/chakra-docker/codebase/chakra-library/library/html/header_dept.html",
-    "assets_host": "http://localhost:60000/media/preview",
+    "footer": "<Path to your component library footer.html>",
+    "menu": "<Path to your component library menu.html>",
+    "header_main": "<Path to your component library header.html>",
+    "header_dept": "<Path to your component library header_dept.html>",
+    "assets_host": "http://localhost:6969",
     "dummy_assets_host": "./assets",
     "base_url": "https://stage.channeli.in/api/omniport_cms",
-    "secret_token": "***REMOVED***"
+    "secret_token": "SECRET"
   },
   "Body": {
     "css_classes": ["light"]
@@ -110,6 +110,9 @@
     "js_files": ["bulleted-list.js"],
     "possible_children": ["ListItem"]
   },
+  "FacultyList": {
+    "css_classes": []
+  },
   "FlexBox": {
     "css_classes": ["ui", "flexbox"],
     "possible_children": []
@@ -174,7 +177,6 @@
     "css_classes": ["tab"],
     "possible_children": ["Content"]
   },
-
   "Content": {
     "css_classes": ["content"]
   },

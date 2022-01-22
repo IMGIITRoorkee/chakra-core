@@ -5,6 +5,8 @@ import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.types._
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 import transpiler.format.CustomException
+import transpiler.format.XMLTree
+import transpiler.format.specs.FlexBox
 
 class ListItem(
     children: Seq[Component]
@@ -290,3 +292,4 @@ object PublicationList {
   }
 
 }
+

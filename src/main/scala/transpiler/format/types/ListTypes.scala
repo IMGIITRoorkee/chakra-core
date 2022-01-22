@@ -2,6 +2,7 @@ package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.specs.{Component, BulletedList, NoticeItem, EventItem}
+import transpiler.format.XMLTree
 
 class ListItemType(cssClasses: List[String]) extends RawType(cssClasses) {}
 
@@ -42,6 +43,13 @@ class AlumniListType(cssClasses: List[String]) extends RawType(cssClasses) {
   override def writeHeader(component: Component): Unit = {}
   override def writeFooter(): Unit = {}
 
+}
+
+class FacultyListType(cssClasses: List[String]) extends RawType(cssClasses) {
+
+  override def writeHeader(component: Component): Unit = {}
+
+  override def writeFooter(): Unit = {}
 }
 
 class EventItemType(cssClasses: List[String]) extends RawType(cssClasses) {
