@@ -213,6 +213,8 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
           }
           case _ =>
         }
+        ioWriter.dec
+        ioWriter.puts("</div>")
         if (facultyCardComponent.getChildren.length == 4) {
           ioWriter.puts("<div class=\"body\">")
           ioWriter.inc
@@ -239,8 +241,6 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
       case _ =>
     }
 
-    ioWriter.dec
-    ioWriter.puts("</div>")
   }
 }
 
