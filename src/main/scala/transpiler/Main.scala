@@ -13,7 +13,8 @@ import transpiler.format.specs.LeafNodeComponent
 
 import transpiler.format.utils.{
   StringLanguageOutputWriter => ioWriter,
-  JSONConfig
+  JSONConfig,
+  SpecUtils => utils
 }
 /* This is the main object which is run. We parse command line options to get
 the filename to transpile into HTML/CSS here. Magic begins!!
@@ -76,11 +77,9 @@ object Main {
           case true  => XMLTree.fromString(config.xmlFilename)
           case false => XMLTree.fromFile(config.xmlFilename)
         }
-
         JSONConfig.createConfig(config.configFile)
 
         var componentSpec = xmlTree.generateCompleteSpec()
-
         componentSpec.rawType match {
           case Some(typObj) => typObj.write(componentSpec)
           case None         =>
@@ -103,5 +102,4 @@ object Main {
 
     }
   }
-
 }

@@ -1,0 +1,15 @@
+<FacultyCard>
+    <Image src="some_src"></Image>
+    <Info>
+        <TypographyText type='intro-text'>Name</TypographyText>
+        <TypographyText type='intro-text'>Email</TypographyText>
+        <Icon data-icon="email"></Icon>
+        <TypographyText type='intro-text'>Blah</TypographyText>
+        <Icon data-icon="location">Blah</Icon>
+        <TypographyText type='intro-text'>Blah</TypographyText>
+        <Icon data-icon="phone"></Icon>
+        <TypographyText type='intro-text'>Blah</TypographyText>
+    </Info>
+    <Description>Description</Description>
+    <TextLink link="#">READ MORE</TextLink>
+</FacultyCard>

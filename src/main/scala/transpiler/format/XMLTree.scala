@@ -29,7 +29,6 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 
       }
     }
-
     // Big Switch Coming up!!
     var component: Component = xmlNode.label match {
       case "FullWidthContainer" =>
@@ -67,6 +66,9 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         NumberedList.parseNode(xmlNode, children)
       case "PublicationList" =>
         PublicationList.parseNode(xmlNode, children)
+      //Dynamic Lists
+      case "FacultyList" =>
+        FacultyList.parseNode(xmlNode)
       case "FlexBox" => FlexBox.parseNode(xmlNode, children, innerText)
       case "HTML"    => HTML.parseNode(xmlNode, children, innerText)
       case "FloatingButton" =>
@@ -137,7 +139,6 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
     // We append js files to the start of the set, because fixed JS Files (color change)
     // etc have to be added last
     SpecUtils.js ++= JSONConfig.getJsFiles(component.componentName)
-
     component
 
   }
