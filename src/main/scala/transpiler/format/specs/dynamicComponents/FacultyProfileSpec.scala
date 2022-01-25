@@ -562,7 +562,6 @@ object FacultyProfile {
       )
       xmlStringOfConferences += xmlListItem
     }
-    println(xmlStringOfConferences)
     for (eventGuestLectures <- eventGuestLecturesList) {
 
       val guestMap = utils.getMapFromAny(eventGuestLectures)
