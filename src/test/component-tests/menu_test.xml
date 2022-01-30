@@ -1,0 +1,44 @@
+<Menu>
+	<MenuList>
+		<MenuSpecialNode>
+			<NodeListItemText link="hello">
+				<IconTypography>
+					<TypographyText type="one-liner-captions">
+						About The Institute
+					</TypographyText>
+					<Icon data-icon="blue_arrow">
+					</Icon>
+				</IconTypography>
+			</NodeListItemText>
+		</MenuSpecialNode>
+		<MenuInnerContainer>
+			<MenuList>
+				<MenuItem>
+					<NodeListItemText link="#">
+						<IconTypography>
+							<TypographyText type="one-liner-captions">
+								About The Institute
+							</TypographyText>
+							<Icon data-icon="blue_arrow">
+							</Icon>
+						</IconTypography>
+					</NodeListItemText>
+					<ParentNodeList>
+						<TextLink link="">
+							Institute Time Capsule
+						</TextLink>
+						<TextLink link="">
+							Institute Time Capsule
+						</TextLink>
+						<TextLink link="">
+							Institute Time Capsule
+						</TextLink>
+					</ParentNodeList>
+				</MenuItem>
+				<TextLink link="#">
+					Outside Campus
+				</TextLink>
+			</MenuList>
+		</MenuInnerContainer>
+	</MenuList>
+</Menu>

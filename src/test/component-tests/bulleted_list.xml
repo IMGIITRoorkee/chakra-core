@@ -1,17 +1,17 @@
 <BulletedList data-icon="blue_arrow">
-    <ListItem>
-        <TypographyText type="one-liner-captions">
-            Alpha
-        </TypographyText>
-    </ListItem>
-    <ListItem>
-        <TypographyText type="one-liner-captions">
-            Beta
-        </TypographyText>
-    </ListItem>
-    <ListItem>
-        <TypographyText type="one-liner-captions">
-            Gamma
-        </TypographyText>
-    </ListItem>
+	<ListItem>
+		<TypographyText type="one-liner-captions">
+			Alpha
+		</TypographyText>
+	</ListItem>
+	<ListItem>
+		<TypographyText type="one-liner-captions">
+			Beta
+		</TypographyText>
+	</ListItem>
+	<ListItem>
+		<TypographyText type="one-liner-captions">
+			Gamma
+		</TypographyText>
+	</ListItem>
 </BulletedList>
