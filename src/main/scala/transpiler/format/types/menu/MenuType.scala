@@ -1,10 +1,12 @@
 package transplier.format.types.menu
 
-import transpiler.format.types.{RawType, SimpleLinkType}
+import transpiler.format.types.{RawType, FlexBoxType}
 import transpiler.format.specs.{
   Component,
   ParentNodeComponent,
-  LeafNodeComponent
+  LeafNodeComponent,
+  IconTypography,
+  TypographyText
 }
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.CustomException
@@ -13,8 +15,31 @@ import transpiler.format.specs.menu._
 class MenuType(
     cssClasses: List[String]
 ) extends RawType(cssClasses) {
+<<<<<<< HEAD:src/main/scala/transpiler/format/types/menu/MenuTypes.scala
   override def htmlTag = "nav"
   // Best way to embed accessibility and contact?
+=======
+
+  def writeHamburger(): Unit = {
+    ioWriter.puts(s"""
+        <div id="hamBurger">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32px"
+                height="21px" viewBox="0 0 32 21" version="1.1">
+                <g id="surface1">
+                    <path style="
+                stroke: none;
+                fill-rule: nonzero;
+                fill: rgb(0%, 0%, 0%);
+                fill-opacity: 1;
+              " d="M 0 16.960938 L 0 20.191406 L 32 20.191406 L 32 16.960938 Z M 0 8.882812 L 0 12.117188 L 32 12.117188 L 32 8.882812 Z M 0 0.808594 L 0 4.039062 L 32 4.039062 L 32 0.808594 Z M 0 0.808594 ">
+                    </path>
+                </g>
+            </svg>
+        </div>""")
+    ioWriter.inc
+  }
+
+>>>>>>> 4e5dd97 (Fix Menu Structure):src/main/scala/transpiler/format/types/menu/MenuType.scala
   def writeAccessibility(): Unit = {
     return ioWriter.puts(s"""
       <ul class="accessibility-hamburger">
@@ -73,28 +98,10 @@ class MenuType(
        </ul>
       """)
   }
-
-  override def writeFooter(): Unit = {
-
-    writeAccessibility()
-    ioWriter.inc
-    writeContact()
-    ioWriter.inc
-    super.writeFooter()
+  override def writeHeader(component: Component): Unit = {
+    super.writeHeader(component)
+    writeHamburger()
   }
-}
-class MenuItemType(
-    cssClasses: List[String] = List()
-) extends RawType(cssClasses) {
-  override def htmlTag = "li"
-}
-
-class MenuListType(
-    cssClasses: List[String] = List()
-) extends RawType(cssClasses) {
-  override def htmlTag = "ul"
-  def linkTag = "li"
-
   override def writeBody(component: Component): Unit = {
 
     component match {
@@ -102,10 +109,14 @@ class MenuListType(
         parentNode.getChildren.foreach { child =>
           {
             child.rawType match {
-              case Some(textLinkType: SimpleLinkType) => {
-                ioWriter.puts(s"<$linkTag>")
-                textLinkType.writeBody(child)
-                ioWriter.puts(s"</$linkTag>")
+              case Some(flexBoxType: FlexBoxType) => {
+                flexBoxType.writeHeader(child)
+                flexBoxType.writeBody(child)
+                writeAccessibility()
+                ioWriter.inc
+                writeContact()
+                ioWriter.inc
+                flexBoxType.writeFooter()
               }
               case Some(typObj) => typObj.write(child)
               case None =>
@@ -124,28 +135,51 @@ class MenuListType(
 
   }
 }
-class ParentNodeListType(
+class MenuItemType(
     cssClasses: List[String]
-) extends MenuListType(cssClasses) {}
-
-class MenuSpecialNodeType(
-    cssClasses: List[String]
-) extends RawType(cssClasses) {}
-
-class MenuInnerContainerType(
-    cssClasses: List[String]
-) extends RawType(cssClasses) {}
-
-class NodeListItemTextType(
-    cssClasses: List[String] = List()
 ) extends RawType(cssClasses) {
-  override def htmlTag = "a"
-  override def writeHeader(component: Component) = {
+  def ulTag = "ul"
+
+  def getLink(component: Component): String = {
     component match {
-      case linkSpec: NodeListItemText =>
-        ioWriter.puts(
-          s"<$htmlTag href=\"${linkSpec.link}\">"
-        )
+      case menuItem: MenuItem => menuItem.link
+      case _ => throw new CustomException("Error parsing link for MenuItem")
+    }
+  }
+
+  override def writeBody(component: Component): Unit = {
+    val menuItem = component match {
+      case menuItemSpec: MenuItem => menuItemSpec
+      case _ => throw new CustomException("Invalid spec for MenuItem")
+    }
+    var menuItems: Seq[Component] =
+      for ((x, i) <- menuItem.getChildren.zipWithIndex if i >= 1) yield x
+
+    val menuLink = menuItem.getChildren(0);
+    menuLink match {
+      case linkSpec @ (_: TypographyText | _: IconTypography) => {
+        ioWriter.puts(s"<a href=\"${getLink(menuItem)}\">")
+        ioWriter.inc
+        linkSpec.rawType.get.write(menuLink)
+        ioWriter.puts(s"</a>")
+      }
+    }
+
+    if (!menuItems.isEmpty) {
+      ioWriter.puts(s"<$ulTag>")
+      ioWriter.inc
+      menuItems.foreach { item =>
+        {
+          item.rawType match {
+            case Some(menuItemType: MenuItemType) => {
+              menuItemType.write(item)
+            }
+            case _ => throw new CustomException("Invalid child for MenuItem")
+          }
+        }
+      }
+      ioWriter.puts(s"</$ulTag>")
+      ioWriter.inc
     }
   }
 }

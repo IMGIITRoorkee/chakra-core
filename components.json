@@ -304,7 +304,24 @@
   "FacultyProfile": {
     "css_classes": []
   },
+<<<<<<< HEAD
   "IconTypography": {
     "css_classes": ["ui icon-typography"]
+=======
+  "MenuItem": {
+    "css_classes": [
+      "menuItem"
+    ]
+  },
+  "IconTypography": {
+    "css_classes": [
+      "ui icon-typography"
+    ]
+  },
+  "Menu": {
+    "css_classes": [
+      "menuContainer"
+    ]
+>>>>>>> 4e5dd97 (Fix Menu Structure)
   }
 }

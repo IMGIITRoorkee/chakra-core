@@ -17,7 +17,8 @@ class FlexBox(
     new FlexBoxType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 
-  override def validChildren = Seq("Description", "Icon", "FullWidthContainer")
+  override def validChildren =
+    Seq("Description", "Icon", "FullWidthContainer", "MenuItem")
 
 }
 

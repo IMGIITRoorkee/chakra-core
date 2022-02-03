@@ -1,0 +1,57 @@
+<Menu>
+	<FlexBox>
+		<MenuItem link="#">
+			<IconTypography>
+				<TypographyText type="intro-text">
+					Institute
+				</TypographyText>
+				<Icon data-icon="dropdown">
+				</Icon>
+			</IconTypography>
+			<MenuItem link="#">
+				<IconTypography>
+					<TypographyText type="intro-text">
+						About The Institute
+					</TypographyText>
+					<Icon data-icon="dropdown">
+					</Icon>
+				</IconTypography>
+				<MenuItem link="https://iitr.ac.in/institute/newsroom.html">
+					<TypographyText type="intro-text">
+						Newsroom
+					</TypographyText>
+				</MenuItem>
+				<MenuItem link="https://iitr.ac.in/institute/newsroom.html">
+					<TypographyText type="intro-text">
+						IITR By Numbers
+					</TypographyText>
+				</MenuItem>
+			</MenuItem>
+			<MenuItem link="/institute/pages/newsroom.html">
+				<TypographyText type="intro-text">
+					Newsroom
+				</TypographyText>
+			</MenuItem>
+			<MenuItem link="/institute/pages/International_Relations.html">
+				<TypographyText type="intro-text">
+					International Relations
+				</TypographyText>
+			</MenuItem>
+			<MenuItem link="/institute/pages/Alumini_Relations.html">
+				<TypographyText type="intro-text">
+					Alumini Relations
+				</TypographyText>
+			</MenuItem>
+			<MenuItem link="/institute/pages/Convocation.html">
+				<TypographyText type="intro-text">
+					Convocation
+				</TypographyText>
+			</MenuItem>
+			<MenuItem link="/institute/pages/Gallery.html">
+				<TypographyText type="intro-text">
+					Gallery
+				</TypographyText>
+			</MenuItem>
+		</MenuItem>
+	</FlexBox>
+</Menu>
