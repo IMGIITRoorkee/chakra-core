@@ -52,7 +52,7 @@ object AlumniList {
 
     students.foreach { student =>
       student match {
-        case s: Map[String, Any] =>
+        case s: Map[String, Any] @unchecked =>
           xmlString.append(getAlumniXML(s, branchName))
         case _ =>
       }

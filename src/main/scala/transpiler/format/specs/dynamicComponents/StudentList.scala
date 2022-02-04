@@ -54,7 +54,7 @@ object StudentList {
 
     students.foreach { student =>
       student match {
-        case s: Map[String, Any] =>
+        case s: Map[String, Any] @unchecked =>
           xmlString.append(getStudentXML(s, branchName))
         case _ =>
       }

@@ -45,7 +45,7 @@ object NoticeList {
     json.foreach { listItemJson =>
       {
         listItemJson match {
-          case listItemMap: Map[String, Any] =>
+          case listItemMap: Map[String, Any] @unchecked =>
             noticeList.append(getNoticeItemXMLString(listItemMap))
           case _ =>
         }
