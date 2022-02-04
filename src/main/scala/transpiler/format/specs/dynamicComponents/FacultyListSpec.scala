@@ -33,7 +33,7 @@ object FacultyList {
     }
 
     val response: Map[String, Any] =
-      utils.getDataFromApi(s"all_faculty/$deptCode", Map())
+      utils.getDataFromApi(s"all_faculty/$deptCode", Map(), "omniport")
     val activeFacList: List[Any] =
       utils.getListFromResponse(response, "activeFaculty")
     val retiredFacList: List[Any] =

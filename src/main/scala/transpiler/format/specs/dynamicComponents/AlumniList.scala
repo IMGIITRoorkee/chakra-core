@@ -80,7 +80,8 @@ object AlumniList {
       Map(
         "branch_name" -> branchName,
         "year" -> year
-      )
+      ),
+      "omniport"
     )
 
     val xmlTree = XMLTree.fromString(

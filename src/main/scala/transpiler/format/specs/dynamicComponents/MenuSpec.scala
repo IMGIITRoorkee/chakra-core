@@ -1,0 +1,128 @@
+package transpiler.format.specs.dynamicComponents
+
+import transpiler.format.specs.{ParentNodeComponent, Component}
+import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
+import transpiler.format.types.RawType
+import transplier.format.types.{MenuType, MenuItemType}
+import transpiler.format.CustomException
+import transpiler.format.XMLTree
+
+class Menu(
+    children: Seq[Component]
+) extends ParentNodeComponent(children) {
+
+  override def componentName = "Menu"
+  override def validChildren: Seq[String] = Seq("FlexBox")
+
+  override def rawType: Option[RawType] = Some(
+    new MenuType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+}
+
+object Menu {
+
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): Menu = {
+    val link = utils.getAttrib(xmlNode, "link")
+    val xmlpageId = utils.getAttrib(xmlNode, "xml_page_id")
+    val xmlString = new StringBuilder
+    xmlString.append(s"<FlexBox>")
+    val menuJson: Map[String, Any] =
+      utils.getDataFromApi(
+        "generator/menu/core",
+        Map("xml_page" -> xmlpageId),
+        "chakra"
+      )
+    val menuMap = utils.getStrMapFromResponse(menuJson, "menu");
+    menuMap.keys.foreach { title =>
+      {
+        xmlString.append(
+          getXMLForNode(title, utils.getStrMapFromResponse(menuMap, title))
+        )
+      }
+    }
+    xmlString.append(s"</FlexBox>")
+    val xmlTree = XMLTree.fromString(xmlString.result())
+    return new Menu(Seq(xmlTree.generateCompleteSpec()))
+  }
+
+  def getXMLForNode(
+      title: String,
+      fixedNodeMap: Map[String, Any]
+  ): String = {
+    val xmlString = new StringBuilder
+    var parentNodeMap = fixedNodeMap
+    val link = utils.getStringFromResponse(parentNodeMap, "link")
+    parentNodeMap = parentNodeMap.-("link")
+
+    xmlString.append(s"<MenuItem link=\"$link\">")
+
+    parentNodeMap.isEmpty match {
+
+      case false => {
+
+        xmlString.append(s"""
+          <IconTypography>
+					  <TypographyText type="intro-text">
+						  $title
+					  </TypographyText>
+					  <Icon data-icon="dropdown"/>
+				  </IconTypography>
+        """)
+        val submenu = utils.getStrMapFromResponse(parentNodeMap, "sub_menu")
+        submenu.keys.foreach { item =>
+          {
+            xmlString.append(s"""
+            ${getXMLForNode(
+              item,
+              utils.getStrMapFromResponse(submenu, item)
+            )}
+            """)
+          }
+        }
+
+      }
+
+      case true => {
+        xmlString.append(s"""
+          <TypographyText type="intro-text">
+						$title
+					</TypographyText>
+        """)
+      }
+
+    }
+
+    xmlString.append(s"</MenuItem>")
+    xmlString.result
+  }
+}
+
+class MenuItem(
+    children: Seq[Component],
+    val link: String
+) extends ParentNodeComponent(children) {
+
+  override def componentName = "MenuItem"
+  override def validChildren: Seq[String] =
+    Seq("IconTypography", "MenuItem", "TypographyText")
+
+  override def rawType: Option[RawType] = Some(
+    new MenuItemType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+
+}
+
+object MenuItem {
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): MenuItem = {
+    val link = utils.getAttrib(xmlNode, "link")
+    return new MenuItem(children, link)
+  }
+
+}

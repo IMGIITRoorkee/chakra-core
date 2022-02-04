@@ -8,27 +8,46 @@
     "header_dept": "<Path to your component library header_dept.html>",
     "assets_host": "http://localhost:6969",
     "dummy_assets_host": "./assets",
-    "base_url": "https://stage.channeli.in/api/omniport_cms",
+    "base_urls": {
+      "omniport_base_url": "</api/omniport_app_cms>",
+      "chakra_base_url": "<chakra-base-url>"
+    },
     "secret_token": "SECRET"
   },
   "Body": {
-    "css_classes": ["light"]
+    "css_classes": [
+      "light"
+    ]
   },
   "Footer": {
     "css_classes": []
   },
   "Header": {
-    "css_classes": ["ui", "header"]
+    "css_classes": [
+      "ui",
+      "header"
+    ]
   },
   "Breadcrumb": {
-    "css_classes": ["ui", "breadcrumb"],
-    "js_files": ["breadcrumb.js"]
+    "css_classes": [
+      "ui",
+      "breadcrumb"
+    ],
+    "js_files": [
+      "breadcrumb.js"
+    ]
   },
   "TitleBox": {
-    "css_classes": ["ui", "title-box"]
+    "css_classes": [
+      "ui",
+      "title-box"
+    ]
   },
   "FullWidthContainer": {
-    "css_classes": ["ui", "full-width-container"],
+    "css_classes": [
+      "ui",
+      "full-width-container"
+    ],
     "possible_children": [
       "Description",
       "Slider",
@@ -43,78 +62,174 @@
     ]
   },
   "FirstContainer": {
-    "css_classes": ["first"]
+    "css_classes": [
+      "first"
+    ]
   },
   "SecondContainer": {
-    "css_classes": ["second"]
+    "css_classes": [
+      "second"
+    ]
   },
   "SixtyFortyContainer": {
-    "css_classes": ["ui", "sixty-forty-container"],
-    "possible_children": ["Slider", "IFrame"]
+    "css_classes": [
+      "ui",
+      "sixty-forty-container"
+    ],
+    "possible_children": [
+      "Slider",
+      "IFrame"
+    ]
   },
   "FortySixtyContainer": {
-    "css_classes": ["ui", "forty-sixty-container"],
-    "possible_children": ["Slider", "IFrame"]
+    "css_classes": [
+      "ui",
+      "forty-sixty-container"
+    ],
+    "possible_children": [
+      "Slider",
+      "IFrame"
+    ]
   },
   "HalfWidthContainer": {
-    "css_classes": ["ui", "half-width-container"],
-    "possible_children": ["List", "FlexBox", "IFrame"]
+    "css_classes": [
+      "ui",
+      "half-width-container"
+    ],
+    "possible_children": [
+      "List",
+      "FlexBox",
+      "IFrame"
+    ]
   },
   "EightyTwentyContainer": {
-    "css_classes": ["ui", "eighty-twenty-container"],
-    "possible_children": ["ContactCard", "Description", "Slider"]
+    "css_classes": [
+      "ui",
+      "eighty-twenty-container"
+    ],
+    "possible_children": [
+      "ContactCard",
+      "Description",
+      "Slider"
+    ]
   },
   "TwentyEightyContainer": {
-    "css_classes": ["ui", "eighty-twenty-container"],
-    "possible_children": ["ContactCard", "Description", "Slider"]
+    "css_classes": [
+      "ui",
+      "eighty-twenty-container"
+    ],
+    "possible_children": [
+      "ContactCard",
+      "Description",
+      "Slider"
+    ]
   },
   "ListItem": {
-    "css_classes": ["listItem"],
-    "possible_children": ["TypographyText"]
+    "css_classes": [
+      "listItem"
+    ],
+    "possible_children": [
+      "TypographyText"
+    ]
   },
   "NoticeItem": {
-    "css_classes": ["listItem", "notice-item"],
-    "possible_children": ["TypographyText", "TitleBar"]
+    "css_classes": [
+      "listItem",
+      "notice-item"
+    ],
+    "possible_children": [
+      "TypographyText",
+      "TitleBar"
+    ]
   },
   "EventItem": {
-    "css_classes": ["listItem"],
-    "possible_children": ["Info"]
+    "css_classes": [
+      "listItem"
+    ],
+    "possible_children": [
+      "Info"
+    ]
   },
   "PublicationListItem": {
-    "css_classes": ["publicationListItem"],
-    "possible_children": ["TypographyText"]
+    "css_classes": [
+      "publicationListItem"
+    ],
+    "possible_children": [
+      "TypographyText"
+    ]
   },
   "BasicList": {
-    "css_classes": ["ui", "list"],
-    "possible_children": ["ListItem"],
-    "js_files": ["list.js"]
+    "css_classes": [
+      "ui",
+      "list"
+    ],
+    "possible_children": [
+      "ListItem"
+    ],
+    "js_files": [
+      "list.js"
+    ]
   },
   "NumberedList": {
-    "css_classes": ["ui", "numbered-list"],
-    "possible_children": ["ListItem"],
-    "js_files": ["numbered-list.js"]
+    "css_classes": [
+      "ui",
+      "numbered-list"
+    ],
+    "possible_children": [
+      "ListItem"
+    ],
+    "js_files": [
+      "numbered-list.js"
+    ]
   },
   "PublicationList": {
-    "css_classes": ["ui", "publication-list"],
-    "possible_children": ["ListItem"],
-    "js_files": ["publication-list.js"]
+    "css_classes": [
+      "ui",
+      "publication-list"
+    ],
+    "possible_children": [
+      "ListItem"
+    ],
+    "js_files": [
+      "publication-list.js"
+    ]
   },
   "BlueBasicList": {
-    "css_classes": ["ui", "list", "list-bluebg"],
-    "possible_children": ["ListItem"],
-    "js_files": ["list.js"]
+    "css_classes": [
+      "ui",
+      "list",
+      "list-bluebg"
+    ],
+    "possible_children": [
+      "ListItem"
+    ],
+    "js_files": [
+      "list.js"
+    ]
   },
   "BulletedList": {
-    "css_classes": ["ui", "bulleted-list"],
-    "css_files": ["index.css"],
-    "js_files": ["bulleted-list.js"],
-    "possible_children": ["ListItem"]
+    "css_classes": [
+      "ui",
+      "bulleted-list"
+    ],
+    "css_files": [
+      "index.css"
+    ],
+    "js_files": [
+      "bulleted-list.js"
+    ],
+    "possible_children": [
+      "ListItem"
+    ]
   },
   "FacultyList": {
     "css_classes": []
   },
   "FlexBox": {
-    "css_classes": ["ui", "flexbox"],
+    "css_classes": [
+      "ui",
+      "flexbox"
+    ],
     "possible_children": []
   },
   "HTML": {
@@ -127,170 +242,365 @@
     "css_classes": []
   },
   "FloatingButton": {
-    "css_classes": ["ui", "floating-btn"],
-    "possible_children": ["Image"],
-    "js_files": ["floating-button.js"]
+    "css_classes": [
+      "ui",
+      "floating-btn"
+    ],
+    "possible_children": [
+      "Image"
+    ],
+    "js_files": [
+      "floating-button.js"
+    ]
   },
   "Table": {
-    "css_classes": ["ui", "table"],
-    "possible_children": ["TableRow"],
-    "js_files": ["table.js"]
+    "css_classes": [
+      "ui",
+      "table"
+    ],
+    "possible_children": [
+      "TableRow"
+    ],
+    "js_files": [
+      "table.js"
+    ]
   },
   "TableRow": {
-    "css_classes": ["ui", "table-row"],
-    "possible_children": ["TableHeadCell", "TableValueCell"]
+    "css_classes": [
+      "ui",
+      "table-row"
+    ],
+    "possible_children": [
+      "TableHeadCell",
+      "TableValueCell"
+    ]
   },
   "TableHeadCell": {
-    "css_classes": ["ui", "table-head"]
+    "css_classes": [
+      "ui",
+      "table-head"
+    ]
   },
   "TableValueCell": {
-    "css_classes": ["ui", "table-value"]
+    "css_classes": [
+      "ui",
+      "table-value"
+    ]
   },
   "Description": {
-    "css_classes": ["ui", "description"]
+    "css_classes": [
+      "ui",
+      "description"
+    ]
   },
   "Slider": {
-    "css_classes": ["ui", "slider"],
-    "possible_children": ["Card"],
-    "js_files": ["slider.js"]
+    "css_classes": [
+      "ui",
+      "slider"
+    ],
+    "possible_children": [
+      "Card"
+    ],
+    "js_files": [
+      "slider.js"
+    ]
   },
   "Button": {
-    "css_classes": ["ui", "button"]
+    "css_classes": [
+      "ui",
+      "button"
+    ]
   },
   "TextLink": {
-    "css_classes": ["ui", "link"]
+    "css_classes": [
+      "ui",
+      "link"
+    ]
   },
   "ArrowLink": {
-    "css_classes": ["ui", "link", "arrow-link"],
-    "js_files": ["link.js"]
+    "css_classes": [
+      "ui",
+      "link",
+      "arrow-link"
+    ],
+    "js_files": [
+      "link.js"
+    ]
   },
   "MultiButton": {
-    "css_classes": ["ui", "group-button"],
-    "possible_children": ["Button"]
+    "css_classes": [
+      "ui",
+      "group-button"
+    ],
+    "possible_children": [
+      "Button"
+    ]
   },
   "TabContainer": {
-    "css_classes": ["ui", "tabs-container"],
-    "possible_children": ["Tabs", "Contents"],
-    "js_files": ["tabs.js"]
+    "css_classes": [
+      "ui",
+      "tabs-container"
+    ],
+    "possible_children": [
+      "Tabs",
+      "Contents"
+    ],
+    "js_files": [
+      "tabs.js"
+    ]
   },
   "Tab": {
-    "css_classes": ["tab"],
-    "possible_children": ["Content"]
+    "css_classes": [
+      "tab"
+    ],
+    "possible_children": [
+      "Content"
+    ]
   },
   "Content": {
-    "css_classes": ["content"]
+    "css_classes": [
+      "content"
+    ]
   },
   "TypographyText": {
-    "css_classes": ["ui"]
+    "css_classes": [
+      "ui"
+    ]
   },
   "TypographyLink": {
-    "css_classes": ["ui"]
+    "css_classes": [
+      "ui"
+    ]
   },
   "NumberedCardContainer": {
-    "css_classes": ["ui", "numbered-card-container"],
-    "possible_children": ["NumberedCard"],
-    "js_files": ["numbered-card.js"]
+    "css_classes": [
+      "ui",
+      "numbered-card-container"
+    ],
+    "possible_children": [
+      "NumberedCard"
+    ],
+    "js_files": [
+      "numbered-card.js"
+    ]
   },
   "NumberedCard": {
-    "css_classes": ["ui", "numbered-card"],
-    "possible_children": ["Description"]
+    "css_classes": [
+      "ui",
+      "numbered-card"
+    ],
+    "possible_children": [
+      "Description"
+    ]
   },
   "IconCard": {
-    "css_classes": ["ui", "icon-card"],
+    "css_classes": [
+      "ui",
+      "icon-card"
+    ],
     "js_files": []
   },
   "Image": {
-    "css_classes": ["ui", "image"]
+    "css_classes": [
+      "ui",
+      "image"
+    ]
   },
   "FluidImage": {
-    "css_classes": ["ui", "image", "fluid"]
+    "css_classes": [
+      "ui",
+      "image",
+      "fluid"
+    ]
   },
   "Icon": {
-    "css_classes": ["ui", "icon"],
+    "css_classes": [
+      "ui",
+      "icon"
+    ],
     "js_files": []
   },
   "Info": {
-    "css_classes": ["info"]
+    "css_classes": [
+      "info"
+    ]
   },
   "StatsCard": {
-    "css_classes": ["ui", "stats-card"]
+    "css_classes": [
+      "ui",
+      "stats-card"
+    ]
   },
   "ImageCard": {
-    "css_classes": ["ui", "image-card"]
+    "css_classes": [
+      "ui",
+      "image-card"
+    ]
   },
   "DescriptionCard": {
-    "css_classes": ["ui", "description-card"],
-    "js_files": ["description-card.js", "link.js"]
+    "css_classes": [
+      "ui",
+      "description-card"
+    ],
+    "js_files": [
+      "description-card.js",
+      "link.js"
+    ]
   },
   "DescriptionCardContainer": {
-    "css_classes": ["ui", "description-card-container"],
-    "js_files": ["description-card.js"]
+    "css_classes": [
+      "ui",
+      "description-card-container"
+    ],
+    "js_files": [
+      "description-card.js"
+    ]
   },
   "MiniImageCard": {
-    "css_classes": ["ui", "mini-image-card"]
+    "css_classes": [
+      "ui",
+      "mini-image-card"
+    ]
   },
   "CompleteInfoCard": {
-    "css_classes": ["ui", "complete-info-card"]
+    "css_classes": [
+      "ui",
+      "complete-info-card"
+    ]
   },
   "FacultyCard": {
-    "css_classes": ["ui", "faculty-card"]
+    "css_classes": [
+      "ui",
+      "faculty-card"
+    ]
   },
   "QuoteCard": {
-    "css_classes": ["ui", "quote-card"]
+    "css_classes": [
+      "ui",
+      "quote-card"
+    ]
   },
   "ContactCard": {
-    "css_classes": ["ui", "contact-card"]
+    "css_classes": [
+      "ui",
+      "contact-card"
+    ]
   },
   "TextCard": {
-    "css_classes": ["ui", "text-card"]
+    "css_classes": [
+      "ui",
+      "text-card"
+    ]
   },
   "ImageDescCard": {
-    "css_classes": ["ui", "image-description-card"]
+    "css_classes": [
+      "ui",
+      "image-description-card"
+    ]
   },
   "SocialIcon": {
-    "css_classes": ["ui", "social-icon"],
-    "js_files": ["social-icon.js"]
+    "css_classes": [
+      "ui",
+      "social-icon"
+    ],
+    "js_files": [
+      "social-icon.js"
+    ]
   },
   "SocialIconContainer": {
-    "css_classes": ["ui", "social"]
+    "css_classes": [
+      "ui",
+      "social"
+    ]
   },
   "NormalAccordion": {
-    "css_classes": ["ui", "accordion"],
-    "possible_children": ["Category"],
-    "js_files": ["accordion.js"]
+    "css_classes": [
+      "ui",
+      "accordion"
+    ],
+    "possible_children": [
+      "Category"
+    ],
+    "js_files": [
+      "accordion.js"
+    ]
   },
   "Category": {
-    "css_classes": ["category"],
-    "possible_children": ["TypographyText", "Item"]
+    "css_classes": [
+      "category"
+    ],
+    "possible_children": [
+      "TypographyText",
+      "Item"
+    ]
   },
   "Item": {
-    "css_classes": ["item"],
-    "possible_children": ["TypographyText", "FluidImage", "Content"]
+    "css_classes": [
+      "item"
+    ],
+    "possible_children": [
+      "TypographyText",
+      "FluidImage",
+      "Content"
+    ]
   },
   "ImageAccordion": {
-    "css_classes": ["ui", "image-accordion"],
-    "possible_children": ["Item"],
-    "js_files": ["accordion.js"]
+    "css_classes": [
+      "ui",
+      "image-accordion"
+    ],
+    "possible_children": [
+      "Item"
+    ],
+    "js_files": [
+      "accordion.js"
+    ]
   },
   "Carousel": {
-    "css_classes": ["ui", "carousel"],
-    "possible_children": ["FluidImage"],
-    "js_files": ["carousel.js"]
+    "css_classes": [
+      "ui",
+      "carousel"
+    ],
+    "possible_children": [
+      "FluidImage"
+    ],
+    "js_files": [
+      "carousel.js"
+    ]
   },
-  "Gallery":{
-    "css_classes": ["ui","gallery"],
-    "possible_children":["FluidImage"]
+  "Gallery": {
+    "css_classes": [
+      "ui",
+      "gallery"
+    ],
+    "possible_children": [
+      "FluidImage"
+    ]
   },
   "TitleBar": {
-    "css_classes": ["ui", "title-bar"],
-    "possible_children": ["TypographyText"]
+    "css_classes": [
+      "ui",
+      "title-bar"
+    ],
+    "possible_children": [
+      "TypographyText"
+    ]
   },
   "Iframe": {
-    "css_classes": ["ui", "iframe"]
+    "css_classes": [
+      "ui",
+      "iframe"
+    ]
   },
   "ProfilePlaceholder": {
-    "css_classes": ["ui", "profile-placeholder"],
-    "possible_children": ["Icon", "Info"]
+    "css_classes": [
+      "ui",
+      "profile-placeholder"
+    ],
+    "possible_children": [
+      "Icon",
+      "Info"
+    ]
   },
   "NoticeList": {
     "css_classes": []
@@ -304,10 +614,6 @@
   "FacultyProfile": {
     "css_classes": []
   },
-<<<<<<< HEAD
-  "IconTypography": {
-    "css_classes": ["ui icon-typography"]
-=======
   "MenuItem": {
     "css_classes": [
       "menuItem"
@@ -322,6 +628,5 @@
     "css_classes": [
       "menuContainer"
     ]
->>>>>>> 4e5dd97 (Fix Menu Structure)
   }
 }

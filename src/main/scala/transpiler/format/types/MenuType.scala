@@ -1,4 +1,4 @@
-package transplier.format.types.menu
+package transplier.format.types
 
 import transpiler.format.types.{RawType, FlexBoxType}
 import transpiler.format.specs.{
@@ -10,36 +10,12 @@ import transpiler.format.specs.{
 }
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.CustomException
-import transpiler.format.specs.menu._
+import transpiler.format.specs.dynamicComponents.{Menu, MenuItem}
 
 class MenuType(
     cssClasses: List[String]
 ) extends RawType(cssClasses) {
-<<<<<<< HEAD:src/main/scala/transpiler/format/types/menu/MenuTypes.scala
-  override def htmlTag = "nav"
-  // Best way to embed accessibility and contact?
-=======
 
-  def writeHamburger(): Unit = {
-    ioWriter.puts(s"""
-        <div id="hamBurger">
-            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32px"
-                height="21px" viewBox="0 0 32 21" version="1.1">
-                <g id="surface1">
-                    <path style="
-                stroke: none;
-                fill-rule: nonzero;
-                fill: rgb(0%, 0%, 0%);
-                fill-opacity: 1;
-              " d="M 0 16.960938 L 0 20.191406 L 32 20.191406 L 32 16.960938 Z M 0 8.882812 L 0 12.117188 L 32 12.117188 L 32 8.882812 Z M 0 0.808594 L 0 4.039062 L 32 4.039062 L 32 0.808594 Z M 0 0.808594 ">
-                    </path>
-                </g>
-            </svg>
-        </div>""")
-    ioWriter.inc
-  }
-
->>>>>>> 4e5dd97 (Fix Menu Structure):src/main/scala/transpiler/format/types/menu/MenuType.scala
   def writeAccessibility(): Unit = {
     return ioWriter.puts(s"""
       <ul class="accessibility-hamburger">
@@ -98,10 +74,7 @@ class MenuType(
        </ul>
       """)
   }
-  override def writeHeader(component: Component): Unit = {
-    super.writeHeader(component)
-    writeHamburger()
-  }
+
   override def writeBody(component: Component): Unit = {
 
     component match {

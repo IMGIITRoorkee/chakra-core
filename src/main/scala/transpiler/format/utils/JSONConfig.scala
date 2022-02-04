@@ -48,6 +48,15 @@ object JSONConfig {
 
   }
 
+  def getLibraryConfigMap(key: String): Map[String, Any] = {
+    var componentConfig = configMap("LibraryConfig")
+
+    var componentMap = asMapStr(componentConfig)
+
+    var keyMap = asMapStr(componentMap(key))
+    keyMap
+  }
+
   def getLibraryJSConfig(): String = {
     var componentConfig = configMap("LibraryConfig")
 

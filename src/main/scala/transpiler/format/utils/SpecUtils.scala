@@ -15,7 +15,6 @@ import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.utils.JSONConfig
 import transpiler.format.CustomException
 
-
 object SpecUtils {
 
   val rand = Random.alphanumeric
@@ -27,9 +26,9 @@ object SpecUtils {
       "social-icon.js",
       "color_change.js",
       "header.js",
-      "menu_test.js"
+      "menu.js"
     )
-  
+
   def importJS(jsFiles: ListSet[String]): Unit = {
     // TODO: Remove this randstr once we're stable with the Library in production
     // We insert the script tags in reverse order of the ListSet, do NOT meddle too much with this
@@ -92,12 +91,14 @@ object SpecUtils {
   // data post that.
   def getDataFromApi(
       apiName: String,
-      queryParams: Map[String, String]
+      queryParams: Map[String, String],
+      base: String
   ): Map[String, Any] = {
 
-    val baseUrl = JSONConfig.getLibraryConfig("base_url")
+    val baseKey = Array(base, "base_url").mkString("_").toLowerCase()
+    val baseUrlMap = JSONConfig.getLibraryConfigMap("base_urls")
+    val baseUrl = baseUrlMap(baseKey)
     val url = new StringBuilder
-
     // First we build the base URL string
     // TODO: Use URIBuilder here
     url.append(
@@ -157,7 +158,7 @@ object SpecUtils {
       jsonResponse: Map[String, Any],
       field: String
   ): String = {
-    var x : String = jsonResponse.get(field) match {
+    var x: String = jsonResponse.get(field) match {
       case Some(value) => {
         value match {
           case str: String =>
@@ -179,8 +180,11 @@ object SpecUtils {
       }
       case None => ""
     }
-    x.replaceAll("&", "&amp;") //TODO: A substitute for this if Miscellaneous needs to be there?
-    
+    x.replaceAll(
+      "&",
+      "&amp;"
+    ) //TODO: A substitute for this if Miscellaneous needs to be there?
+
   }
 
   // This method returns a List field from Response
@@ -212,12 +216,23 @@ object SpecUtils {
     }
   }
 
+  def getStrMapFromResponse(
+      jsonResponse: Map[String, Any],
+      field: String
+  ): Map[String, Any] = {
+    jsonResponse.get(field) match {
+      case Some(map: Map[String, Any] @unchecked) => map
+      case None                                   => Map()
+      case unknown => throw CustomException("Unable to get Map from response")
+    }
+  }
+
   def getMapFromAny(
-    instance: Any
-  ): Map[String, Any] ={ 
-    instance match{
+      instance: Any
+  ): Map[String, Any] = {
+    instance match {
       case map: Map[String, Any] @unchecked => map
-      case None => Map()
+      case None                             => Map()
       case unknown => throw CustomException("Can't parse to map")
     }
   }

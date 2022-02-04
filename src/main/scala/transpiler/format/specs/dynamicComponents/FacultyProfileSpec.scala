@@ -2,7 +2,6 @@ package transpiler.format.specs.dynamicComponents
 
 import scala.xml
 import transpiler.format.specs.{ParentNodeComponent, Component}
-import transpiler.format.types.dynamicComponents.FacultyProfileType
 import transpiler.format.types._
 import transpiler.format.XMLTree
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
@@ -31,7 +30,8 @@ object FacultyProfile {
 
     val employeeId: String = utils.getAttrib(xmlNode, "employee_id")
     val req_url: String = Array("faculty_profile", employeeId).mkString("/")
-    val result: Map[String, Any] = utils.getDataFromApi(req_url, Map())
+    val result: Map[String, Any] =
+      utils.getDataFromApi(req_url, Map(), "omniport")
     val profileContainer = getDataForProfileContainer(result)
 
     val backgroundTab = getBackgroundTab(result)

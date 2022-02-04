@@ -2,7 +2,6 @@ package transpiler.format
 
 import transpiler.format.specs._
 import transpiler.format.specs.dynamicComponents._
-import transpiler.format.specs.menu._
 
 import transpiler.format.utils.{SpecUtils, JSONConfig}
 import transpiler.format.specs.dynamicComponents._
@@ -134,27 +133,12 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Iframe"          => Iframe.parseNode(xmlNode)
       case "ProfilePlaceholder" =>
         ProfilePlaceholder.parseNode(xmlNode, children)
-<<<<<<< HEAD
-      case "Footer"          => Footer.parseNode(xmlNode)
-      case "Header"          => Header.parseNode(xmlNode)
-      case "Breadcrumb"      => Breadcrumb.parseNode(xmlNode, children)
-      case "TitleBox"        => TitleBox.parseNode(xmlNode, children)
-      case "Menu"            => Menu.parseNode(xmlNode, children)
-      case "MenuList"        => MenuList.parseNode(xmlNode, children)
-      case "MenuSpecialNode" => MenuSpecialNode.parseNode(xmlNode, children)
-      case "MenuInnerContainer" =>
-        MenuInnerContainer.parseNode(xmlNode, children)
-      case "NodeListItemText" => NodeListItemText.parseNode(xmlNode, children)
-      case "MenuItem"         => MenuItem.parseNode(xmlNode, children)
-      case "ParentNodeList"   => ParentNodeList.parseNode(xmlNode, children)
-=======
       case "Footer"     => Footer.parseNode(xmlNode)
       case "Header"     => Header.parseNode(xmlNode)
       case "Breadcrumb" => Breadcrumb.parseNode(xmlNode, children)
       case "TitleBox"   => TitleBox.parseNode(xmlNode, children)
       case "Menu"       => Menu.parseNode(xmlNode, children)
-      case "MenuItem"   => MenuItem.parseNode(xmlNode, children, innerText)
->>>>>>> 4e5dd97 (Fix Menu Structure)
+      case "MenuItem"   => MenuItem.parseNode(xmlNode, children)
       case whoa =>
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"
