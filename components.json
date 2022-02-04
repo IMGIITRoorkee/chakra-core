@@ -277,6 +277,10 @@
     "possible_children": ["FluidImage"],
     "js_files": ["carousel.js"]
   },
+  "Gallery":{
+    "css_classes": ["ui","gallery"],
+    "possible_children":["FluidImage"]
+  },
   "TitleBar": {
     "css_classes": ["ui", "title-bar"],
     "possible_children": ["TypographyText"]

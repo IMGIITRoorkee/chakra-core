@@ -128,6 +128,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Item"            => Item.parseNode(xmlNode, children)
       case "ImageAccordion"  => ImageAccordion.parseNode(xmlNode, children)
       case "Carousel"        => Carousel.parseNode(xmlNode, children)
+      case "Gallery"         => Gallery.parseNode(xmlNode, children)
       case "TitleBar"        => TitleBar.parseNode(xmlNode, children)
       case "Iframe"          => Iframe.parseNode(xmlNode)
       case "ProfilePlaceholder" =>
