@@ -12,20 +12,20 @@ load_dotenv()
 SECRET_FLASK = os.environ.get("SECRET_FLASK", None)
 CODEBASE_PATH = os.environ.get("CODEBASE_PATH", None)
 
+
 @app.route("/", methods=["GET"])
 def transpiler_view():
     params = {}
     for key in request.args:
         params[key] = urllib.parse.unquote(request.args.get(key))
 
-    if params['secret_token'] != SECRET_FLASK:
+    if params.get('secret_token', None) != SECRET_FLASK:
         raise "Invalid token"
 
-    if params['write_stdout'] == "True":
+    if params.get('write_stdout', "False") == "True":
         _process = subprocess.Popen(f"./chakra-core \
             --write-stdout \
             -i \'{CODEBASE_PATH}{params['input_path']}\' \
-            -o \'{CODEBASE_PATH}{params['output_path']}\' \
             -c \'{params['transpiler_components_path']}\'",
                                     stdout=subprocess.PIPE, shell=True,
                                     cwd=params['transpiler_path']
