@@ -41,14 +41,14 @@ object Main {
       import builder._
 
       OParser.sequence(
-        programName("cms-transpiler"),
-        head("CMS Transpiler 0.1.0"),
+        programName("chakra-core"),
+        head("Chakra Core 0.2.0"),
         opt[String]('i', "input-spec")
           .required()
           .action((x, c) => c.copy(xmlFilename = x))
           .text("provide your xml file"),
         opt[String]('o', "outfile")
-          .required()
+          .optional()
           .action((x, c) => c.copy(outFilename = x))
           .text("Output HTML File required"),
         opt[String]('c', "config-file")
@@ -58,11 +58,26 @@ object Main {
         opt[Unit]("write-stdout")
           .optional()
           .action((_, c) => c.copy(writeToStdout = true))
-          .text("Write transpiled HTML to stdout"),
+          .text(
+            "Write transpiled HTML to stdout, mutually exclusive with outfile option"
+          ),
         opt[Unit]("stdin-input")
           .optional()
           .action((_, c) => c.copy(readFromStdin = true))
-          .text("Read input String as XML rather than filename")
+          .text("Read input String as XML rather than filename"),
+        checkConfig(c => {
+          // We pattern match on outfile to make sure that
+          // write-stdout and outfile are mutually exclusive options
+          (c.outFilename.matches(".+"), c.writeToStdout) match {
+            case (false, false) =>
+              failure("one of write-stdout or outfile options required")
+            case (true, true) =>
+              failure(
+                "write-stdout and outfile options are mutually exclusive"
+              )
+            case (_, _) => success
+          }
+        })
       )
     }
 
