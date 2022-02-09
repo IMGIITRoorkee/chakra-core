@@ -33,13 +33,6 @@ class HeaderType(cssClasses: List[String]) extends RawType(cssClasses) {
 
         ioWriter.puts(lines)
 
-        var menuFileName: String = JSONConfig.getLibraryConfig("menu")
-        val menuSource = Source.fromFile(menuFileName)
-        val menuLines =
-          try menuSource.mkString
-          finally menuSource.close()
-
-        ioWriter.puts(menuLines)
       }
       case _: Component => throw CustomException("Wrong component")
     }
