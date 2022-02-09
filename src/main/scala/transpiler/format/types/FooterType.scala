@@ -18,9 +18,9 @@ class FooterType(cssClasses: List[String]) extends RawType(cssClasses) {
 
   override def writeBody(component: Component): Unit = {
 
-    val footerFileName = JSONConfig.getLibraryConfig("footer")
+    val footerURL = JSONConfig.getLibraryConfig("default_footer_url")
 
-    val source = Source.fromFile(footerFileName)
+    val source = Source.fromURL(footerURL)
     val lines =
       try source.mkString
       finally source.close()

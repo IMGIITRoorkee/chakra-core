@@ -2,7 +2,7 @@
   "LibraryConfig": {
     "css_host": "https://cmsredesign.channeli.in/library/css/",
     "js_host": "https://cmsredesign.channeli.in/library/javascript/components/",
-    "footer": "<Path to your component library footer.html>",
+    "default_footer_url": "<URL To the Default Footer>",
     "default_header_url": "<URL To the Default Header>",
     "assets_host": "<Assets Host Goes Here>",
     "dummy_assets_host": "./assets",
