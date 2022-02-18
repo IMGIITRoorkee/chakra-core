@@ -293,7 +293,7 @@ object FacultyProfile {
       phone = phone,
       website = utils.getStringFromResponse(jsonResult, "personalWebsite"),
       resume =
-        s"https://channeli.in${utils.getStringFromResponse(jsonResult, "resume")}",
+        s"https://channeli.in/${utils.getStringFromResponse(jsonResult, "resume")}",
       location = "--"
     )
   }
