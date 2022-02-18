@@ -84,14 +84,14 @@ object StudentList {
     }
 
     val response = utils.getDataFromApi(
-      s"student/",
+      s"student_list/",
       Map(queryParams: _*), // Some funky type ascription scala magic :p
       "omniport"
     )
 
     val xmlTree = XMLTree.fromString(
       getStudentListXML(
-        utils.getListFromResponse(response, "students"),
+        utils.getListFromResponse(response, "studentList"),
         branchName
       )
     )

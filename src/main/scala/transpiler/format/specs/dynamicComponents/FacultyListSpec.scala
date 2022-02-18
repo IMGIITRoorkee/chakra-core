@@ -33,27 +33,21 @@ object FacultyList {
     }
 
     val response: Map[String, Any] =
-      utils.getDataFromApi(s"all_faculty/$deptCode", Map(), "omniport")
-    val activeFacList: List[Any] =
-      utils.getListFromResponse(response, "activeFaculty")
-    val retiredFacList: List[Any] =
-      utils.getListFromResponse(response, "retiredFaculty")
+      utils.getDataFromApi(
+        s"faculty_list/",
+        Map("dept_code" -> deptCode),
+        "omniport"
+      )
+
+    val facultyList = utils.getListFromResponse(response, "facultyList")
 
     var xmlString: StringBuilder = new StringBuilder
     xmlString.append("<FlexBox>")
 
-    activeFacList.foreach { faculty =>
+    facultyList.foreach { faculty =>
       {
         var facMap = utils.getMapFromAny(faculty)
-        val cardData: Array[String] = getDataForCard(facMap, true)
-        xmlString.append(facultyCardXMLTemplate(cardData))
-      }
-    }
-
-    retiredFacList.foreach { faculty =>
-      {
-        var facMap = utils.getMapFromAny(faculty)
-        val cardData: Array[String] = getDataForCard(facMap, false)
+        val cardData: Array[String] = getDataForCard(facMap)
         xmlString.append(facultyCardXMLTemplate(cardData))
       }
     }
@@ -64,14 +58,13 @@ object FacultyList {
 
   }
   def getDataForCard(
-      jsonResult: Map[String, Any],
-      isActive: Boolean
+      jsonResult: Map[String, Any]
   ): Array[String] = {
     val displayPicture =
       utils.getStringFromResponse(jsonResult, "displayPicture")
     val name = utils.getStringFromResponse(jsonResult, "fullName")
     val contactMap = utils.getMapFromAny(
-      utils.getListFromResponse(jsonResult, "contactInformation").head
+      utils.getMapFromResponse(jsonResult, "contactInformation")
     )
     val email =
       utils.getStringFromResponse(contactMap, "instituteWebmailAddress")
@@ -82,10 +75,10 @@ object FacultyList {
     val interests: String = getFacultyInterests(
       utils.getListFromResponse(jsonResult, "interest")
     )
-    var retired: String = ""
-
-    if (isActive == false) {
-      retired = "Retired"
+    var retired = utils.getStringFromResponse(jsonResult, "isRetired")
+    retired = retired match {
+      case "true"  => "Retired"
+      case "false" => ""
     }
     return Array(
       displayPicture,
@@ -112,16 +105,7 @@ object FacultyList {
   def getFacultyInterests(
       interests: List[Any]
   ): String = {
-
-    var arr: Array[String] = Array()
-    interests.foreach { interest =>
-      {
-        var lt = utils.getMapFromAny(interest)
-        arr = arr :+ utils.getStringFromResponse(lt, "topic")
-      }
-    }
-
-    return arr.mkString(", ")
+    return interests.mkString(", ")
   }
 
   def facultyCardXMLTemplate(

@@ -76,7 +76,7 @@ object AlumniList {
     }
 
     val response = utils.getDataFromApi(
-      s"alumni/",
+      s"alumni_list/",
       Map(
         "branch_name" -> branchName,
         "year" -> year
@@ -86,7 +86,7 @@ object AlumniList {
 
     val xmlTree = XMLTree.fromString(
       getAlumniListXML(
-        utils.getListFromResponse(response, "alumni"),
+        utils.getListFromResponse(response, "alumniList"),
         branchName
       )
     )

@@ -2,6 +2,7 @@ package transpiler.format.specs.dynamicComponents
 
 import scala.xml
 import transpiler.format.specs.{ParentNodeComponent, Component}
+import transpiler.format.types.FacultyProfileType
 import transpiler.format.types._
 import transpiler.format.XMLTree
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
@@ -261,14 +262,7 @@ object FacultyProfile {
   def getFacultyInterests(
       interests: List[Any]
   ): String = {
-
-    var arr: Array[String] = Array()
-    for (dict <- interests) {
-      var lt = dict.asInstanceOf[Map[String, Any]]
-      arr = arr :+ utils.getStringFromResponse(lt, "topic")
-    }
-
-    return arr.mkString(", ")
+    return interests.mkString(", ")
   }
 
   def getPhoneNumber(
@@ -285,11 +279,8 @@ object FacultyProfile {
       jsonResult: Map[String, Any]
   ): String = {
     val contact_map = utils.getMapFromAny(
-      utils.getListFromResponse(jsonResult, "contactInformation").head
+      utils.getMapFromResponse(jsonResult, "contactInformation")
     )
-    val profile_map =
-      utils.getMapFromAny(utils.getMapFromResponse(jsonResult, "profile"))
-
     val email =
       utils.getStringFromResponse(contact_map, "instituteWebmailAddress")
     val phone = getPhoneNumber(contact_map)
@@ -300,9 +291,9 @@ object FacultyProfile {
         getFacultyInterests(utils.getListFromResponse(jsonResult, "interest")),
       email = email,
       phone = phone,
-      website = utils.getStringFromResponse(profile_map, "personalWebsite"),
+      website = utils.getStringFromResponse(jsonResult, "personalWebsite"),
       resume =
-        s"https://channeli.in${utils.getStringFromResponse(profile_map, "resume")}",
+        s"https://channeli.in${utils.getStringFromResponse(jsonResult, "resume")}",
       location = "--"
     )
   }

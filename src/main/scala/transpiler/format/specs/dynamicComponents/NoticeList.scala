@@ -65,7 +65,11 @@ object NoticeList {
     }
 
     val response =
-      utils.getDataFromApi(s"notice/${bannerName}", Map(), "omniport")
+      utils.getDataFromApi(
+        s"notice_list",
+        Map("banner" -> bannerName),
+        "omniport"
+      )
     val xmlString = getNoticeListXML(
       utils.getListFromResponse(response, "results")
     )
