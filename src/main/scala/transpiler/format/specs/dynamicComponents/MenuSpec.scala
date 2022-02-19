@@ -1,11 +1,16 @@
 package transpiler.format.specs.dynamicComponents
 
+import org.json4s._
+import org.json4s.jackson.JsonMethods._
+
 import transpiler.format.specs.{ParentNodeComponent, Component}
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 import transpiler.format.types.RawType
 import transplier.format.types.{MenuType, MenuItemType}
 import transpiler.format.CustomException
 import transpiler.format.XMLTree
+import scala.collection.mutable.LinkedHashMap
+import scala.collection.mutable.HashMap
 
 class Menu(
     children: Seq[Component]
@@ -36,14 +41,31 @@ object Menu {
         Map("xml_page" -> xmlpageId),
         "chakra"
       )
-    val menuMap = utils.getStrMapFromResponse(menuJson, "menu");
-    menuMap.keys.foreach { title =>
+    val menu = utils.getStringFromResponse(menuJson, "menu");
+    implicit val formats = org.json4s.DefaultFormats
+
+    var menuList = parse(menu).extract[List[Map[String, Any]]]
+
+    menuList.foreach { menuItem =>
       {
-        xmlString.append(
-          getXMLForNode(title, utils.getStrMapFromResponse(menuMap, title))
-        )
+        menuItem.keys.foreach { title =>
+          {
+            xmlString.append(
+              getXMLForNode(title, utils.getStrMapFromResponse(menuItem, title))
+            )
+          }
+        }
       }
     }
+
+    // System.exit(1)
+    // menuMap.keys.foreach { title =>
+    //   {
+    //     xmlString.append(
+    //       getXMLForNode(title, utils.getStrMapFromResponse(menuMap, title))
+    //     )
+    //   }
+    // }
     xmlString.append(s"</FlexBox>")
     val xmlTree = XMLTree.fromString(xmlString.result())
     return new Menu(Seq(xmlTree.generateCompleteSpec()))
