@@ -105,7 +105,7 @@ object FacultyList {
   def getFacultyInterests(
       interests: List[Any]
   ): String = {
-    return interests.mkString(", ")
+    return interests.mkString(", ").replaceAll("&", "&amp;")
   }
 
   def facultyCardXMLTemplate(
@@ -117,15 +117,15 @@ object FacultyList {
       s"""<FacultyCard>
         <Image src="https://channeli.in/${data(0)}"></Image>
         <Info>
-            <TypographyText type='intro-text'>${data(1)}</TypographyText>
-            <TypographyText type='intro-text-light'>${data(2)}</TypographyText>
-            <TypographyText type='intro-text'>${data(4)}</TypographyText>
+            <TypographyText type="intro-text">${data(1)}</TypographyText>
+            <TypographyText type="intro-text-light">${data(2)}</TypographyText>
+            <TypographyText type="intro-text">${data(4)}</TypographyText>
             <Icon data-icon="email"></Icon>
-            <TypographyText type='intro-text'></TypographyText>
+            <TypographyText type="intro-text"></TypographyText>
             <Icon data-icon="location">Blah</Icon>
-            <TypographyText type='intro-text'>${data(5)}</TypographyText>
+            <TypographyText type="intro-text">${data(5)}</TypographyText>
             <Icon data-icon="phone"></Icon>
-            <TypographyText type='intro-text'>${data(7)}</TypographyText>
+            <TypographyText type="intro-text">${data(7)}</TypographyText>
         </Info>
         <Description>${data(6)}</Description>
         <TextLink link="${data(3)}">READ MORE</TextLink>

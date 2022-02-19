@@ -172,7 +172,7 @@ object SpecUtils {
           case n: Boolean =>
             n.toString
           case n: BigInt =>
-            n.toString
+            n.toString.replaceAll("&", "&amp;")
           case null => ""
           case _ =>
             throw CustomException(s"Error Parsing key in Config $field")
@@ -196,7 +196,7 @@ object SpecUtils {
       case Some(srcList: List[Any]) =>
         srcList
       case Some(singleObject: String) =>
-        List(singleObject)
+        List(singleObject.replaceAll("&", "&amp;"))
       case None =>
         List()
       case unknown =>
