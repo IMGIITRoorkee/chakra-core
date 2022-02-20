@@ -93,6 +93,10 @@ object Main {
           case false => XMLTree.fromFile(config.xmlFilename)
         }
         JSONConfig.createConfig(config.configFile)
+
+        if (config.writeToStdout == true) {
+          utils.replaceAssets = true
+        }
         var componentSpec = xmlTree.generateCompleteSpec()
         componentSpec.rawType match {
           case Some(typObj) => typObj.write(componentSpec)

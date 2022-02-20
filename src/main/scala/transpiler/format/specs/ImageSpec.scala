@@ -25,10 +25,12 @@ object Image {
   def parseNode(xmlNode: xml.Node): Image = {
 
     var src = utils.getAttrib(xmlNode, "src")
-    src = src.replace(
-      config.getLibraryConfig("dummy_assets_host"),
-      config.getLibraryConfig("assets_host")
-    )
+    if (utils.replaceAssets == false) {
+      src = src.replace(
+        config.getLibraryConfig("dummy_assets_host"),
+        config.getLibraryConfig("assets_host")
+      )
+    }
 
     return new Image(
       "",
