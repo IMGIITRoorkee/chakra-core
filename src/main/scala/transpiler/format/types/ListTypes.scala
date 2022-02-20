@@ -1,10 +1,29 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
-import transpiler.format.specs.{Component, BulletedList, NoticeItem, EventItem}
+import transpiler.format.specs.{
+  Component,
+  ListItem,
+  BulletedList,
+  NoticeItem,
+  EventItem
+}
 import transpiler.format.XMLTree
 
-class ListItemType(cssClasses: List[String]) extends RawType(cssClasses) {}
+class ListItemType(cssClasses: List[String]) extends RawType(cssClasses) {
+
+  override def writeHeader(component: Component): Unit = {
+    component match {
+      case listItemSpec: ListItem =>
+        ioWriter.puts(
+          s"<$htmlTag class=\"${cssClasses
+            .filter(p => p != null && !p.equals(""))
+            .mkString(" ")}\" onclick=\"{window.location = '${listItemSpec.link}'}\">"
+        )
+    }
+  }
+
+}
 
 class PublicationListItemType(cssClasses: List[String])
     extends RawType(cssClasses) {}

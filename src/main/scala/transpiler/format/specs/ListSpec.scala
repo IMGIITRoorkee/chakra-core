@@ -9,7 +9,8 @@ import transpiler.format.XMLTree
 import transpiler.format.specs.FlexBox
 
 class ListItem(
-    children: Seq[Component]
+    children: Seq[Component],
+    val link: String = "#"
 ) extends ParentNodeComponent(children) {
 
   override def componentName = "ListItem"
@@ -29,7 +30,7 @@ object ListItem {
       children: Seq[Component]
   ): ListItem = {
 
-    return new ListItem(children)
+    return new ListItem(children, utils.getAttrib(xmlNode, "link"))
 
   }
 
@@ -196,20 +197,20 @@ class BulletedList(
 
   def validDataIcon: Seq[String] =
     Seq(
-    "blue_arrow",
-    "bulls_eye",
-    "contact",
-    "download",
-    "dropdown",
-    "email",
-    "heart",
-    "location",
-    "microphone",
-    "phone",
-    "right_arrow",
-    "search",
-    "share",
-    "up_arrow"
+      "blue_arrow",
+      "bulls_eye",
+      "contact",
+      "download",
+      "dropdown",
+      "email",
+      "heart",
+      "location",
+      "microphone",
+      "phone",
+      "right_arrow",
+      "search",
+      "share",
+      "up_arrow"
     )
 
   override def rawType: Option[RawType] = Some(
@@ -292,4 +293,3 @@ object PublicationList {
   }
 
 }
-
