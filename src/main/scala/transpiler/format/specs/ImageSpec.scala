@@ -58,7 +58,13 @@ object FluidImage {
   def parseNode(xmlNode: xml.Node): FluidImage = {
 
     var src = utils.getAttrib(xmlNode, "src")
-    src = src.replace("./assets", config.getLibraryConfig("assets_host"))
+    if (utils.replaceAssets == true) {
+      src = src.replace(
+        config.getLibraryConfig("dummy_assets_host"),
+        config.getLibraryConfig("assets_host")
+      )
+    }
+
     return new FluidImage(
       "",
       src,
