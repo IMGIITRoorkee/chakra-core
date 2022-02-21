@@ -66,7 +66,7 @@
     "possible_children": ["ContactCard", "Description", "Slider"]
   },
   "TwentyEightyContainer": {
-    "css_classes": ["ui", "eighty-twenty-container"],
+    "css_classes": ["ui", "twenty-eighty-container"],
     "possible_children": ["ContactCard", "Description", "Slider"]
   },
   "ListItem": {
