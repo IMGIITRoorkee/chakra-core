@@ -31,7 +31,6 @@ object Image {
         config.getLibraryConfig("assets_host")
       )
     }
-    println(src, utils.replaceAssets)
 
     return new Image(
       "",
