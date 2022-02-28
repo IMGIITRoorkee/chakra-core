@@ -8,8 +8,7 @@
     "dummy_assets_host": "./assets",
     "base_urls": {
       "omniport_base_url": "</api/omniport_app_cms>",
-      "chakra_base_url": "<chakra-base-url>",
-      "website_base": "<website-base-url>"
+      "chakra_base_url": "<chakra-base-url>"
     },
     "secret_token": "SECRET"
   },
