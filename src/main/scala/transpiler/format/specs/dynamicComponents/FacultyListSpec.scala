@@ -57,6 +57,14 @@ object FacultyList {
     return new FacultyList(Seq(xmlTree.generateCompleteSpec()))
 
   }
+
+  def generateProfileLink(employeeId: String, dept: String): String = {
+    val websiteBase = config.getLibraryConfigMap("base_urls")("website_base")
+
+    s"$websiteBase/$dept/People/Faculty/$employeeId.html"
+
+  }
+
   def getDataForCard(
       jsonResult: Map[String, Any]
   ): Array[String] = {
@@ -70,8 +78,11 @@ object FacultyList {
       utils.getStringFromResponse(contactMap, "instituteWebmailAddress")
     val phone = getPhoneNumber(contactMap)
     val designation = utils.getStringFromResponse(jsonResult, "designation")
-    val personalWebsite =
-      utils.getStringFromResponse(jsonResult, "personalWebsite")
+    val profilePage = generateProfileLink(
+      utils.getStringFromResponse(jsonResult, "employeeId"),
+      utils.getStringFromResponse(jsonResult, "department")
+    )
+    print(profilePage)
     val interests: String = getFacultyInterests(
       utils.getListFromResponse(jsonResult, "interest")
     )
@@ -84,7 +95,7 @@ object FacultyList {
       displayPicture,
       name,
       designation,
-      personalWebsite,
+      profilePage,
       email,
       phone,
       interests,
