@@ -14,7 +14,7 @@ class FacultyList(children: Seq[Component])
   override def componentName = "FacultyList"
 
   override def validChildren: Seq[String] =
-    Seq("FlexBox")
+    Seq("FullWidthContainer", "TitleBar")
 
   override def rawType: Option[RawType] = Some(
     new FacultyListType(getCSSClasses(config.getCSSClasses(componentName)))
@@ -39,23 +39,33 @@ object FacultyList {
         "omniport"
       )
 
-    val facultyList = utils.getListFromResponse(response, "facultyList")
+    val activeFaculty = utils.getListFromResponse(response, "activeFaculty")
+    val retiredFaculty = utils.getListFromResponse(response, "retiredFaculty")
+    var activeXMLString: StringBuilder = new StringBuilder
+    var titleBarXMLString: StringBuilder = new StringBuilder
+    var retiredXMLString: StringBuilder = new StringBuilder
 
-    var xmlString: StringBuilder = new StringBuilder
-    xmlString.append("<FlexBox>")
+    var children: Seq[ParentNodeComponent] = Seq()
 
-    facultyList.foreach { faculty =>
-      {
-        var facMap = utils.getMapFromAny(faculty)
-        val cardData: Array[String] = getDataForCard(facMap)
-        xmlString.append(facultyCardXMLTemplate(cardData))
-      }
-    }
+    var xmlString: String = s"""
+    <FullWidthContainer>
+        <FlexBox>
+            ${facultyXMLString(activeFaculty)}
+        </FlexBox>
+        <TitleBar>
+            <TypographyText type="section-heading">
+                Retired Faculty
+            </TypographyText>
+        </TitleBar>
+        <FlexBox>
+            ${facultyXMLString(retiredFaculty)}
+        </FlexBox>
+    </FullWidthContainer>
+    """
 
-    xmlString.append("</FlexBox>")
-    val xmlTree: XMLTree = XMLTree.fromString(xmlString.result())
-    return new FacultyList(Seq(xmlTree.generateCompleteSpec()))
-
+    var xmlTree: XMLTree = XMLTree.fromString(xmlString)
+    children = children :+ xmlTree.generateCompleteSpec()
+    return new FacultyList(children)
   }
   def getDataForCard(
       jsonResult: Map[String, Any]
@@ -75,11 +85,7 @@ object FacultyList {
     val interests: String = getFacultyInterests(
       utils.getListFromResponse(jsonResult, "interest")
     )
-    var retired = utils.getStringFromResponse(jsonResult, "isRetired")
-    retired = retired match {
-      case "true"  => "Retired"
-      case "false" => ""
-    }
+
     return Array(
       displayPicture,
       name,
@@ -87,8 +93,7 @@ object FacultyList {
       profileLink,
       email,
       phone,
-      interests,
-      retired
+      interests
     )
   }
 
@@ -125,7 +130,6 @@ object FacultyList {
             <Icon data-icon="location">Blah</Icon>
             <TypographyText type="intro-text">${data(5)}</TypographyText>
             <Icon data-icon="phone"></Icon>
-            <TypographyText type="intro-text">${data(7)}</TypographyText>
         </Info>
         <Description>${data(6)}</Description>
         <TextLink link="${data(3)}">READ MORE</TextLink>
@@ -133,5 +137,19 @@ object FacultyList {
     )
 
     return xmlString.result()
+  }
+  def facultyXMLString(
+      list: List[Any]
+  ): StringBuilder = {
+
+    var xmlString: StringBuilder = new StringBuilder
+    list.foreach { faculty =>
+      {
+        var facMap = utils.getMapFromAny(faculty)
+        val cardData: Array[String] = getDataForCard(facMap)
+        xmlString.append(facultyCardXMLTemplate(cardData))
+      }
+    }
+    xmlString
   }
 }
