@@ -10,7 +10,7 @@ class TableType(cssClasses: List[String]) extends RawType(cssClasses) {
     ioWriter.inc
     ioWriter.puts("<form method=\"post\" action=\"\">")
     ioWriter.inc
-    ioWriter.puts("<table class=\"ui table\" id=\"tadminViewReport\">")
+    ioWriter.puts("<table class=\"ui table tadminViewReport\">")
   }
   override def writeFooter(): Unit = {
     ioWriter.puts("</table>")
@@ -18,11 +18,11 @@ class TableType(cssClasses: List[String]) extends RawType(cssClasses) {
     ioWriter.puts("<br/>")
     ioWriter.puts("<div class=\"ui pagination-form\">")
     ioWriter.inc
-    ioWriter.puts("<div id=\"pageNavPosition\"></div>")
+    ioWriter.puts("<div class=\"pageNavPosition\"></div>")
     ioWriter.puts("<div class=\"select\">")
     ioWriter.inc
     ioWriter.puts(
-      "<select class=\"ui pagination-select\" name=\"listDisplayPerPg\" id=\"listDisplayPerPg\" onchange=\"changeNumberOfPages(this)\">"
+      "<select class=\"ui pagination-select listDisplayPerPg\" name=\"listDisplayPerPg\" onchange=\"changeNumberOfPages(this)\">"
     )
     ioWriter.inc
     ioWriter.puts("<option value=\"4\">Show:</option>")
@@ -31,6 +31,7 @@ class TableType(cssClasses: List[String]) extends RawType(cssClasses) {
     ioWriter.puts("<option value=\"6\">6 Entries </option>")
     ioWriter.puts("<option value=\"8\">8 Entries </option>")
     ioWriter.puts("<option value=\"12\">12 Entries</option>")
+    ioWriter.puts("<option value=\"all\">Show all</option>")
     ioWriter.dec
     ioWriter.puts("</select>")
     ioWriter.dec
