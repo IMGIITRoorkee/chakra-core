@@ -13,7 +13,7 @@ class IframeType(cssClasses: List[String]) extends RawType(cssClasses) {
         ioWriter.puts(
           s"<$htmlTag class=\"${cssClasses
             .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" src=\"${iframeSpec.src}\" title=\"${iframeSpec.title}\">"
+            .mkString(" ")}\" src=\"${iframeSpec.src}\" height=\"${iframeSpec.height}\" title=\"${iframeSpec.title}\">"
         )
     }
   }

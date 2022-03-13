@@ -1,0 +1,6 @@
+<SixtyFortyContainer>
+    <FirstContainer activeKeyword="sixtyforty">
+        <Iframe height="800px" title="hiii" src="https://www.w3schools.com"></Iframe>
+    </FirstContainer>
+    <SecondContainer activeKeyword="sixtyforty"></SecondContainer>
+</SixtyFortyContainer>
