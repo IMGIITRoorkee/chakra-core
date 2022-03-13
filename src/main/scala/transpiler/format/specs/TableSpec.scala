@@ -55,8 +55,12 @@ object TableHeadCell {
   }
 }
 
-class TableValueCell(innerText: String) extends LeafNodeComponent(innerText) {
+class TableValueCell(
+    children: Seq[Component],
+    innerText: String
+) extends ParentNodeComponent(children, innerText) {
 
+  override def validChildren: Seq[String] = Seq("TextLink")
   override def componentName: String = "TableValueCell"
   override def rawType: Option[RawType] = Some(
     new TableValueCellType(getCSSClasses(config.getCSSClasses(componentName)))
@@ -64,7 +68,11 @@ class TableValueCell(innerText: String) extends LeafNodeComponent(innerText) {
 }
 
 object TableValueCell {
-  def parseNode(xmlNode: xml.Node, innerText: String): TableValueCell = {
-    return new TableValueCell(innerText)
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component],
+      innerText: String
+  ): TableValueCell = {
+    return new TableValueCell(children, innerText)
   }
 }

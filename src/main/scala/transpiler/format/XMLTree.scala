@@ -77,16 +77,17 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "HTML"    => HTML.parseNode(xmlNode, children, innerText)
       case "FloatingButton" =>
         FloatingButton.parseNode(xmlNode, children, innerText)
-      case "Table"          => Table.parseNode(xmlNode, children)
-      case "TableRow"       => TableRow.parseNode(xmlNode, children)
-      case "TableHeadCell"  => TableHeadCell.parseNode(xmlNode, innerText)
-      case "TableValueCell" => TableValueCell.parseNode(xmlNode, innerText)
-      case "Description"    => Description.parseNode(xmlNode, innerText)
-      case "Slider"         => Slider.parseNode(xmlNode, children)
-      case "Button"         => Button.parseNode(xmlNode, innerText)
-      case "TextLink"       => TextLink.parseNode(xmlNode, innerText)
-      case "ArrowLink"      => ArrowLink.parseNode(xmlNode, innerText)
-      case "MultiButton"    => MultiButton.parseNode(xmlNode, children)
+      case "Table"         => Table.parseNode(xmlNode, children)
+      case "TableRow"      => TableRow.parseNode(xmlNode, children)
+      case "TableHeadCell" => TableHeadCell.parseNode(xmlNode, innerText)
+      case "TableValueCell" =>
+        TableValueCell.parseNode(xmlNode, children, innerText)
+      case "Description" => Description.parseNode(xmlNode, innerText)
+      case "Slider"      => Slider.parseNode(xmlNode, children)
+      case "Button"      => Button.parseNode(xmlNode, innerText)
+      case "TextLink"    => TextLink.parseNode(xmlNode, innerText)
+      case "ArrowLink"   => ArrowLink.parseNode(xmlNode, innerText)
+      case "MultiButton" => MultiButton.parseNode(xmlNode, children)
       case "NumberedCard" =>
         NumberedCard.parseNode(xmlNode, children)
       case "NumberedCardContainer" =>
