@@ -14,6 +14,7 @@ import java.net.URLEncoder
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.utils.JSONConfig
 import transpiler.format.CustomException
+import scala.util.matching.Regex
 
 object SpecUtils {
 
@@ -182,11 +183,10 @@ object SpecUtils {
       }
       case None => ""
     }
-    x.replaceAll(
-      "&",
-      "&amp;"
-    ) //TODO: A substitute for this if Miscellaneous needs to be there?
+    // regex for excluding all html escaped characters like &nbsp; &ndash; etc.
+    val matchOnlyAmpersand = "&(?![a-z0-9]+|#[0-9]{1,6}|#x[0-9a-fA-F]{1,6};)"
 
+    x.replaceAll(matchOnlyAmpersand, "&amp;")
   }
 
   // This method returns a List field from Response

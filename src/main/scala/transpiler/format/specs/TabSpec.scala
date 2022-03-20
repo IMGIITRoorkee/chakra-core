@@ -42,7 +42,8 @@ object Tab {
 class Content(
     children: Seq[Component],
     innerText: String,
-    inverted: Boolean = false
+    inverted: Boolean = false,
+    val isBase64: Boolean = true
 ) extends ParentNodeComponent(children, innerText, inverted) {
 
   override def componentName = "Content"
@@ -62,8 +63,16 @@ object Content {
       children: Seq[Component],
       innerText: String
   ): Content = {
-
-    return new Content(children, innerText, utils.getInverted(xmlNode))
+    val isBase64: Boolean = utils.getAttrib(xmlNode, "isBase64") match {
+      case "true" => true
+      case _      => false
+    }
+    return new Content(
+      children,
+      innerText,
+      utils.getInverted(xmlNode),
+      isBase64
+    )
 
   }
 

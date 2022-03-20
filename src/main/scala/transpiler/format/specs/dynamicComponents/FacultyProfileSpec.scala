@@ -5,10 +5,12 @@ import transpiler.format.specs.{ParentNodeComponent, Component}
 import transpiler.format.types.FacultyProfileType
 import transpiler.format.types._
 import transpiler.format.XMLTree
+import java.util.Base64
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 
-class FacultyProfile(children: Seq[Component])
-    extends ParentNodeComponent(children) {
+class FacultyProfile(
+    children: Seq[Component]
+) extends ParentNodeComponent(children) {
 
   override def componentName = "FacultyProfile"
 
@@ -33,13 +35,14 @@ object FacultyProfile {
     val req_url: String = Array("faculty_profile", employeeId).mkString("/")
     val result: Map[String, Any] =
       utils.getDataFromApi(req_url, Map(), "omniport")
-    val profileContainer = getDataForProfileContainer(result)
 
+    val profileContainer = getDataForProfileContainer(result)
     val backgroundTab = getBackgroundTab(result)
     val projectsTab = getProjectsTab(result)
     val studentsTab = getStudentsTab(result)
     val educationTab = getEducationTab(result)
     val engagementTab = getEngagementsTab(result)
+    val miscellaneousTab = getMiscellaneousTab(result)
 
     val tabContainer = getTabContainerXML(
       Array(
@@ -47,16 +50,20 @@ object FacultyProfile {
         projectsTab,
         studentsTab,
         educationTab,
-        engagementTab
+        engagementTab,
+        miscellaneousTab
       )
     )
+
     var children_ = Seq[Component]()
     children_ =
       children_ :+ XMLTree.fromString(profileContainer).generateCompleteSpec()
     children_ =
       children_ :+ XMLTree.fromString(tabContainer).generateCompleteSpec()
 
-    return new FacultyProfile(children_)
+    return new FacultyProfile(
+      children_
+    )
   }
 
   def getPublicationListXML(
@@ -192,6 +199,20 @@ object FacultyProfile {
 		<Tab>
 			$title
             <Content>
+                $content
+            </Content>
+		</Tab>
+			
+        """
+  }
+  def getCurrentTabBase64XMLString(
+      title: String,
+      content: String
+  ): String = {
+    return s"""
+		<Tab>
+			$title
+            <Content isBase64="true">
                 $content
             </Content>
 		</Tab>
@@ -483,6 +504,33 @@ object FacultyProfile {
     return getCurrentTabXMLString(
       "Research Projects",
       xmlStringOfProjects + xmlStringOfScholars
+    )
+  }
+
+  def getMiscellaneousTab(
+      result: Map[String, Any]
+  ): String = {
+    val xmlString: StringBuilder = new StringBuilder
+    val miscellaneousList = utils.getListFromResponse(result, "miscellaneous")
+    xmlString.append(s"<TabContainer type=\"secondary\">")
+    miscellaneousList.foreach { nodeMap =>
+      {
+        val miscellaneousMap = utils.getMapFromAny(nodeMap)
+        val heading = utils.getStringFromResponse(miscellaneousMap, "heading")
+        val description = utils
+          .getStringFromResponse(miscellaneousMap, "description")
+        xmlString.append(
+          getCurrentTabBase64XMLString(
+            heading,
+            new String(Base64.getEncoder().encode(description.getBytes()))
+          )
+        )
+
+      }
+    }
+    xmlString.append(s"</TabContainer>")
+    return (
+      getCurrentTabXMLString("Miscellaneous", xmlString.result())
     )
   }
 
