@@ -54,7 +54,6 @@ object FacultyProfile {
         miscellaneousTab
       )
     )
-
     var children_ = Seq[Component]()
     children_ =
       children_ :+ XMLTree.fromString(profileContainer).generateCompleteSpec()
@@ -283,7 +282,7 @@ object FacultyProfile {
   def getFacultyInterests(
       interests: List[Any]
   ): String = {
-    return interests.mkString(", ")
+    utils.getXMLSafeString(interests.mkString(", "))
   }
 
   def getPhoneNumber(

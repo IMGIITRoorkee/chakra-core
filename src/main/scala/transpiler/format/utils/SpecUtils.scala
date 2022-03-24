@@ -184,11 +184,16 @@ object SpecUtils {
       case None => ""
     }
     // regex for excluding all html escaped characters like &nbsp; &ndash; etc.
-    val matchOnlyAmpersand = "&(?![a-z0-9]+|#[0-9]{1,6}|#x[0-9a-fA-F]{1,6};)"
-
-    x.replaceAll(matchOnlyAmpersand, "&amp;")
+    getXMLSafeString(x)
   }
 
+  def getXMLSafeString(
+      unsafeStr: String
+  ): String = {
+    val matchOnlyAmpersand =
+      """&(?![a-z0-9]+|#[0-9]{1,6}|#x[0-9a-fA-F]{1,6};)""".r
+    matchOnlyAmpersand.replaceAllIn(unsafeStr, "&amp;")
+  }
   // This method returns a List field from Response
   def getListFromResponse(
       jsonResponse: Map[String, Any],
