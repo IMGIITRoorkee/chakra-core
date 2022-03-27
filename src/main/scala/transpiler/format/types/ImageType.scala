@@ -32,7 +32,7 @@ class IconType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case iconSpec: Icon =>
         ioWriter.puts(
-          s"<$htmlTag data-icon=\"${iconSpec.dataIcon}\" class=\"${cssClasses
+          s"<$htmlTag data-icon=\"${iconSpec.dataIcon}\" height=\"${iconSpec.dataIconSize}\" width=\"${iconSpec.dataIconSize}\" class=\"${cssClasses
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )

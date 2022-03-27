@@ -1,0 +1,11 @@
+<FullWidthContainer>
+    <FlexBox>
+        <StatsCard>
+            <Icon data-icon="convo_hat" data-icon-size="2rem"></Icon>
+            <Info>
+                <TypographyText type="sub-heading">jkajkjkasdfjk</TypographyText>
+                <TypographyText type="one-liner-captions">jkfsajkfjksadjkf</TypographyText>
+            </Info>
+        </StatsCard>
+    </FlexBox>
+</FullWidthContainer>

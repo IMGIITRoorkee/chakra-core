@@ -1,0 +1,74 @@
+<FullWidthContainer>
+            <FlexBox>
+                <IconCard>
+                    <Icon data-icon="filter_list" data-icon-size="16px"></Icon>
+                    <TypographyText type="intro-text"></TypographyText>
+                </IconCard>
+            </FlexBox>
+            <FlexBox>
+                <ProfilePlaceholder link="#">
+                    <Icon data-icon="download" data-icon-size="32px"></Icon>
+                    <Info>
+                        <TypographyText type="sub-heading"></TypographyText>
+                        <TypographyText type="intro-text"></TypographyText>
+                    </Info>
+                </ProfilePlaceholder>
+            </FlexBox>
+            <FlexBox>
+                <StatsCard>
+                    <Icon data-icon="convo_hat" data-icon-size="32px"></Icon>
+                    <Info>
+                        <TypographyText type="sub-heading"></TypographyText>
+                        <TypographyText type="one-liner-captions"></TypographyText>
+                    </Info>
+                </StatsCard>
+            </FlexBox>
+            <FlexBox>
+                <CompleteInfoCard>
+                    <Icon data-icon="research" data-icon-size="2rem"></Icon>
+                    <Info>
+                        <ArrowLink link="#">READ MORE</ArrowLink>
+                        <TypographyText type="one-liner-captions"></TypographyText>
+                    </Info>
+                    <TypographyText type="intro-text"></TypographyText>
+                </CompleteInfoCard>
+            </FlexBox>
+            <FlexBox>
+                <ProfilePlaceholder link="#">
+                    <Icon data-icon="student" data-icon-size="32px"></Icon>
+                    <Info>
+                        <TypographyText type="sub-heading"></TypographyText>
+                        <TypographyText type="intro-text"></TypographyText>
+                    </Info>
+                </ProfilePlaceholder>
+            </FlexBox>
+            <FlexBox>
+                <StatsCard>
+                    <Icon data-icon="convo_hat" data-icon-size="32px"></Icon>
+                    <Info>
+                        <TypographyText type="sub-heading"></TypographyText>
+                        <TypographyText type="one-liner-captions"></TypographyText>
+                    </Info>
+                </StatsCard>
+            </FlexBox>
+            <FlexBox>
+                <CompleteInfoCard>
+                    <Icon data-icon="research" data-icon-size="32px"></Icon>
+                    <Info>
+                        <ArrowLink link="#">READ MORE</ArrowLink>
+                        <TypographyText type="one-liner-captions"></TypographyText>
+                    </Info>
+                    <TypographyText type="intro-text"></TypographyText>
+                </CompleteInfoCard>
+            </FlexBox>
+            <FlexBox>
+                <ProfilePlaceholder link="#">
+                    <Icon data-icon="students" data-icon-size="32px"></Icon>
+                    <Info>
+                        <TypographyText type="sub-heading"></TypographyText>
+                        <TypographyText type="intro-text"></TypographyText>
+                    </Info>
+                </ProfilePlaceholder>
+            </FlexBox>
+        </FullWidthContainer>
+        

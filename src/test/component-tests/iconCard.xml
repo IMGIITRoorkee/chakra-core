@@ -1,0 +1,8 @@
+<FullWidthContainer>
+    <FlexBox>
+        <IconCard>
+            <Icon data-icon="filter_list" data-icon-size="2rem"></Icon>
+            <TypographyText type="intro-text"></TypographyText>
+        </IconCard>
+    </FlexBox>
+</FullWidthContainer>

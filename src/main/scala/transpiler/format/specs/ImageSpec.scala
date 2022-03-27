@@ -74,7 +74,7 @@ object FluidImage {
 
 }
 
-class Icon(val dataIcon: String) extends LeafNodeComponent {
+class Icon(val dataIcon: String, val dataIconSize: String) extends LeafNodeComponent {
 
   override def componentName: String = "Icon"
 
@@ -124,13 +124,20 @@ class Icon(val dataIcon: String) extends LeafNodeComponent {
     "id_card"
   )
 
+  def validIconsSize: Seq[String] = Seq(
+    "1rem",
+    "2rem",
+    "3rem",
+    "4rem"
+  )
+
 }
 
 object Icon {
 
   def parseNode(xmlNode: xml.Node): Icon = {
 
-    return new Icon(utils.getAttrib(xmlNode, "data-icon"))
+    return new Icon(utils.getAttrib(xmlNode, "data-icon"),utils.getAttrib(xmlNode, "data-icon-size"))
 
   }
 
