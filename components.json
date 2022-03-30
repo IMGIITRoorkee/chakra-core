@@ -303,7 +303,8 @@
     "css_classes": []
   },
   "FacultyProfile": {
-    "css_classes": []
+    "css_classes": [],
+    "js_files": ["table.js"]
   },
   "MenuItem": {
     "css_classes": ["menuItem"]
