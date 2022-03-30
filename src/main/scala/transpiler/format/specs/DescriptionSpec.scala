@@ -22,11 +22,18 @@ class Description(
 
 object Description {
   def parseNode(xmlNode: xml.Node, innerText: String): Description = {
+      var regexlink ="\\[([^\\]]+)\\]\\(([^\\)]+)\\)".r
+      var modifiedinnerText = regexlink.replaceAllIn(innerText,"<span class=\"ui link inline blue\"><a class=\"link-content\"href=\"$2\">$1</a></span>")
+      var regexbold  =  "\\*\\*([^*]+)\\*\\*".r
+      modifiedinnerText = regexbold.replaceAllIn(modifiedinnerText ,"<strong>$1</strong>")
+      var regexitlaics = "\\*([^*]+)\\*".r 
+      modifiedinnerText  = regexitlaics.replaceAllIn(modifiedinnerText ,"<em>$1</em>")
+      var regexbreak = "\\\\".r;
+      modifiedinnerText  = regexbreak.replaceAllIn(modifiedinnerText ,"<br />")
     return new Description(
-      innerText,
+      modifiedinnerText ,
       utils.getAttrib(xmlNode, "alignment"),
       utils.getAttrib(xmlNode, "font")
     )
-
   }
 }
