@@ -45,27 +45,30 @@ object Menu {
     implicit val formats = org.json4s.DefaultFormats
 
     var menuList = parse(menu).extract[List[Map[String, Any]]]
-
     menuList.foreach { menuItem =>
       {
         menuItem.keys.foreach { title =>
           {
-            xmlString.append(
-              getXMLForNode(title, utils.getStrMapFromResponse(menuItem, title))
-            )
+            utils.getStringFromResponse(
+              utils.getStrMapFromResponse(menuItem, title),
+              "hidden"
+            ) match {
+              case "True" =>
+              case "False" => {
+                xmlString.append(
+                  getXMLForNode(
+                    title,
+                    utils.getStrMapFromResponse(menuItem, title)
+                  )
+                )
+              }
+            }
           }
+
         }
       }
     }
 
-    // System.exit(1)
-    // menuMap.keys.foreach { title =>
-    //   {
-    //     xmlString.append(
-    //       getXMLForNode(title, utils.getStrMapFromResponse(menuMap, title))
-    //     )
-    //   }
-    // }
     xmlString.append(s"</FlexBox>")
     val xmlTree = XMLTree.fromString(xmlString.result())
     return new Menu(Seq(xmlTree.generateCompleteSpec()))
@@ -94,15 +97,20 @@ object Menu {
 					  <Icon data-icon="dropdown"/>
 				  </IconTypography>
         """)
-        val submenu = utils.getStrMapFromResponse(parentNodeMap, "sub_menu")
-        submenu.keys.foreach { item =>
+        val submenu = utils.getListFromResponse(parentNodeMap, "sub_menu")
+        submenu.foreach { menuMap =>
           {
-            xmlString.append(s"""
-            ${getXMLForNode(
-              item,
-              utils.getStrMapFromResponse(submenu, item)
-            )}
-            """)
+            val subMenuMap = utils.getMapFromAny(menuMap)
+            subMenuMap.keys.foreach { title =>
+              {
+                xmlString.append(
+                  getXMLForNode(
+                    title,
+                    utils.getStrMapFromResponse(subMenuMap, title)
+                  )
+                )
+              }
+            }
           }
         }
 
