@@ -11,6 +11,7 @@ import transpiler.format.CustomException
 import transpiler.format.XMLTree
 import scala.collection.mutable.LinkedHashMap
 import scala.collection.mutable.HashMap
+import java.util.Base64
 
 class Menu(
     children: Seq[Component]
@@ -32,16 +33,13 @@ object Menu {
       children: Seq[Component]
   ): Menu = {
     val link = utils.getAttrib(xmlNode, "link")
-    val xmlpageId = utils.getAttrib(xmlNode, "xml_page_id")
+    val menu_json_base64 = utils.getAttrib(xmlNode, "menu_json_base64")
+    val menu = new String(
+      Base64.getDecoder().decode(menu_json_base64.getBytes())
+    )
     val xmlString = new StringBuilder
     xmlString.append(s"<FlexBox>")
-    val menuJson: Map[String, Any] =
-      utils.getDataFromApi(
-        "generator/menu/core",
-        Map("xml_page" -> xmlpageId),
-        "chakra"
-      )
-    val menu = utils.getStringFromResponse(menuJson, "menu");
+
     implicit val formats = org.json4s.DefaultFormats
 
     var menuList = parse(menu).extract[List[Map[String, Any]]]
