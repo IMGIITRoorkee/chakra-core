@@ -81,7 +81,10 @@ object FacultyList {
     val phone = getPhoneNumber(contactMap)
     val designation = utils.getStringFromResponse(jsonResult, "designation")
     val profileLink =
-      utils.getStringFromResponse(jsonResult, "profileLink")
+      utils
+        .getStringFromResponse(jsonResult, "profileLink")
+        .replaceAll("%3D", "=")
+
     val interests: String = getFacultyInterests(
       utils.getListFromResponse(jsonResult, "interest")
     )
