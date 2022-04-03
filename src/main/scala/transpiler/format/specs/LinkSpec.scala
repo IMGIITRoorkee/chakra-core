@@ -56,7 +56,7 @@ object Button {
       innerText: String
   ): Button = {
     var link = utils.getAttrib(xmlNode, "link")
-
+    link = link.replace("%3D", "=");
     return new Button(innerText, utils.getInverted(xmlNode), link)
   }
 
@@ -85,6 +85,7 @@ object TextLink {
       innerText: String
   ): TextLink = {
     var link = utils.getAttrib(xmlNode, "link")
+    link = link.replace("%3D", "=");
     return new TextLink(
       innerText,
       utils.getInverted(xmlNode),
@@ -119,6 +120,7 @@ object ArrowLink {
       innerText: String
   ): ArrowLink = {
     var link = utils.getAttrib(xmlNode, "link")
+    link = link.replace("%3D", "=");
     return new ArrowLink(
       innerText,
       utils.getInverted(xmlNode),
