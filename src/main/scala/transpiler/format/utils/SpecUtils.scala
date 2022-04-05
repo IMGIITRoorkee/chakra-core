@@ -191,8 +191,12 @@ object SpecUtils {
       unsafeStr: String
   ): String = {
     val matchOnlyAmpersand =
-      """&(?![a-z0-9]+|#[0-9]{1,6}|#x[0-9a-fA-F]{1,6};)""".r
-    matchOnlyAmpersand.replaceAllIn(unsafeStr, "&amp;")
+      """&(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r
+    val pass1: String = matchOnlyAmpersand.replaceAllIn(unsafeStr, "&amp;")
+    // unicode characters will be added as it fails into this character class
+    val invalidUnicodeChars =
+      """[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u1000-\u10FF]+""".r
+    invalidUnicodeChars.replaceAllIn(pass1, "")
   }
   // This method returns a List field from Response
   def getListFromResponse(
