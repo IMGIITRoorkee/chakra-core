@@ -60,7 +60,7 @@ class FirstContainerType(cssClasses: List[String])
     component match {
       case firstContainerSpec: FirstContainer =>
         ioWriter.puts(
-          s"<$htmlTag style=\"display:flex; flex-direction:row; align-items:${firstContainerSpec.verticalAlignment};\" class=\"${cssClasses
+          s"<$htmlTag style=\"justify-content:${firstContainerSpec.verticalAlignment};\" class=\"${cssClasses
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )
@@ -75,7 +75,7 @@ class SecondContainerType(cssClasses: List[String])
     component match {
       case secondContainerSpec: SecondContainer =>
         ioWriter.puts(
-          s"<$htmlTag style=\"display:flex; flex-direction:row; align-items:${secondContainerSpec.verticalAlignment};\" class=\"${cssClasses
+          s"<$htmlTag style=\"justify-content:${secondContainerSpec.verticalAlignment};\" class=\"${cssClasses
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )
