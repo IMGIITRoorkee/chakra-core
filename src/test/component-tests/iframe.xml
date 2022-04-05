@@ -1,6 +1,8 @@
 <SixtyFortyContainer>
-    <FirstContainer activeKeyword="sixtyforty">
-        <Iframe height="800px" title="hiii" src="https://www.w3schools.com"></Iframe>
+    <FirstContainer activeKeyword="sixtyforty" vertical-alignment="center">
+        <Iframe height="400px" title="test" src="https://www.youtube.com/embed/2JWF-H5tHVo?controls=0"></Iframe>
     </FirstContainer>
-    <SecondContainer activeKeyword="sixtyforty"></SecondContainer>
+    <SecondContainer activeKeyword="sixtyforty" vertical-alignment="center">
+        <Iframe height="700px" title="test1" src="https://www.youtube.com/embed/2JWF-H5tHVo?controls=0"></Iframe>
+    </SecondContainer>
 </SixtyFortyContainer>

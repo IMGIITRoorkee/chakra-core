@@ -7,7 +7,9 @@ import transpiler.format.specs.{
   Content,
   TabContainer,
   Tab,
-  DividedContainerSpec
+  DividedContainerSpec,
+  FirstContainer,
+  SecondContainer
 }
 import transpiler.format.CustomException
 
@@ -52,10 +54,34 @@ abstract class DividedContainerType(cssClasses: List[String])
 }
 
 class FirstContainerType(cssClasses: List[String])
-    extends ContainerType(cssClasses) {}
+    extends ContainerType(cssClasses) {
+
+  override def writeHeader(component: Component) = {
+    component match {
+      case firstContainerSpec: FirstContainer =>
+        ioWriter.puts(
+          s"<$htmlTag style=\"display:flex; flex-direction:row; align-items:${firstContainerSpec.verticalAlignment};\" class=\"${cssClasses
+            .filter(p => p != null && !p.equals(""))
+            .mkString(" ")}\" >"
+        )
+    }
+  }
+}
 
 class SecondContainerType(cssClasses: List[String])
-    extends ContainerType(cssClasses) {}
+    extends ContainerType(cssClasses) {
+
+  override def writeHeader(component: Component) = {
+    component match {
+      case secondContainerSpec: SecondContainer =>
+        ioWriter.puts(
+          s"<$htmlTag style=\"display:flex; flex-direction:row; align-items:${secondContainerSpec.verticalAlignment};\" class=\"${cssClasses
+            .filter(p => p != null && !p.equals(""))
+            .mkString(" ")}\" >"
+        )
+    }
+  }
+}
 
 class FullWidthContainerType(cssClasses: List[String])
     extends ContainerType(cssClasses) {}

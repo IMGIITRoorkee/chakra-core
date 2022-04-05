@@ -66,7 +66,8 @@ abstract class DividedContainerSpec(
 
 class FirstContainer(
     children: Seq[Component],
-    backgroundColor: String = ""
+    val backgroundColor: String = "",
+    val verticalAlignment: String = ""
 ) extends ParentNodeComponent(children, "") {
   override def componentName = "FirstContainer"
 
@@ -89,7 +90,8 @@ object FirstContainer {
   ): FirstContainer = {
     return new FirstContainer(
       children,
-      utils.getAttrib(xmlNode, "background-color")
+      utils.getAttrib(xmlNode, "background-color"),
+      utils.getAttrib(xmlNode, "vertical-alignment")
     )
 
   }
@@ -98,7 +100,8 @@ object FirstContainer {
 
 class SecondContainer(
     children: Seq[Component],
-    backgroundColor: String = ""
+    val backgroundColor: String = "",
+    val verticalAlignment: String = ""
 ) extends ParentNodeComponent(children, "") {
   override def componentName = "SecondContainer"
 
@@ -121,7 +124,8 @@ object SecondContainer {
   ): SecondContainer = {
     return new SecondContainer(
       children,
-      utils.getAttrib(xmlNode, "background-color")
+      utils.getAttrib(xmlNode, "background-color"),
+      utils.getAttrib(xmlNode, "vertical-alignment")
     )
 
   }
