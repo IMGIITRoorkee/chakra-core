@@ -30,7 +30,8 @@ object Main {
       outFilename: String = "",
       configFile: String = "",
       writeToStdout: Boolean = false,
-      readFromStdin: Boolean = false
+      readFromStdin: Boolean = false,
+      menu: String = ""
   )
 
   val builder = OParser.builder[ExecConfig]
@@ -65,6 +66,10 @@ object Main {
           .optional()
           .action((_, c) => c.copy(readFromStdin = true))
           .text("Read input String as XML rather than filename"),
+        opt[String]('m', "menu")
+          .required()
+          .action((x, c) => c.copy(menu = x))
+          .text("Base64 json of menu for xml page"),
         checkConfig(c => {
           // We pattern match on outfile to make sure that
           // write-stdout and outfile are mutually exclusive options
@@ -97,7 +102,7 @@ object Main {
         if (config.writeToStdout == true) {
           utils.replaceAssets = true
         }
-        var componentSpec = xmlTree.generateCompleteSpec()
+        var componentSpec = xmlTree.generateCompleteSpec(config.menu)
         componentSpec.rawType match {
           case Some(typObj) => typObj.write(componentSpec)
           case None         =>

@@ -17,7 +17,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
   This method takes a node of the tree and performs Bottom-up parsing on it to
   generate the XML Tree.
    */
-  def generateComponentSpec(xmlNode: xml.Node): Component = {
+  def generateComponentSpec(xmlNode: xml.Node, menu: String = ""): Component = {
 
     var children: Seq[Component] = Seq()
     var innerText: String = ""
@@ -26,7 +26,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         if (child.label == "#PCDATA") {
           innerText = child.toString()
         } else {
-          children = children :+ generateComponentSpec(child)
+          children = children :+ generateComponentSpec(child, menu: String)
         }
 
       }
@@ -138,7 +138,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Header"     => Header.parseNode(xmlNode)
       case "Breadcrumb" => Breadcrumb.parseNode(xmlNode, children)
       case "TitleBox"   => TitleBox.parseNode(xmlNode, children)
-      case "Menu"       => Menu.parseNode(xmlNode, children)
+      case "Menu"       => Menu.parseNode(xmlNode, children, menu)
       case "MenuItem"   => MenuItem.parseNode(xmlNode, children)
       case whoa =>
         throw CustomException(
@@ -152,9 +152,9 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 
   }
 
-  def generateCompleteSpec(): ParentNodeComponent = {
+  def generateCompleteSpec(menu: String = ""): ParentNodeComponent = {
 
-    generateComponentSpec(rootDocumentNode) match {
+    generateComponentSpec(rootDocumentNode, menu) match {
 
       case rootComponent: ParentNodeComponent => rootComponent
 

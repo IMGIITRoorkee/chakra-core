@@ -30,19 +30,19 @@ object Menu {
 
   def parseNode(
       xmlNode: xml.Node,
-      children: Seq[Component]
+      children: Seq[Component],
+      menu: String
   ): Menu = {
     val link = utils.getAttrib(xmlNode, "link")
-    val menu_json_base64 = utils.getAttrib(xmlNode, "menu_json_base64")
-    val menu = new String(
-      Base64.getDecoder().decode(menu_json_base64.getBytes())
+    val menu_json = new String(
+      Base64.getDecoder().decode(menu.getBytes())
     )
     val xmlString = new StringBuilder
     xmlString.append(s"<FlexBox>")
 
     implicit val formats = org.json4s.DefaultFormats
 
-    var menuList = parse(menu).extract[List[Map[String, Any]]]
+    var menuList = parse(menu_json).extract[List[Map[String, Any]]]
     menuList.foreach { menuItem =>
       {
         menuItem.keys.foreach { title =>

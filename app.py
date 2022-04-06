@@ -26,7 +26,8 @@ def transpiler_view():
         _process = subprocess.Popen(f"./chakra-core \
             --write-stdout \
             -i \'{CODEBASE_PATH}{params['input_path']}\' \
-            -c \'{params['transpiler_components_path']}\'",
+            -c \'{params['transpiler_components_path']}\' \
+               -m \'{params['menu']}\' ",
                                     stdout=subprocess.PIPE, shell=True,
                                     cwd=params['transpiler_path']
                                     )
@@ -41,7 +42,8 @@ def transpiler_view():
         _process = subprocess.Popen(f"./chakra-core \
             -i \'{CODEBASE_PATH}{params['input_path']}\' \
             -o \'{CODEBASE_PATH}{params['output_path']}\' \
-            -c \'{params['transpiler_components_path']}\'",
+            -c \'{params['transpiler_components_path']}\' \
+                 -m \'{params['menu']}\'",
                                     stdout=subprocess.PIPE, shell=True,
                                     cwd=params['transpiler_path']
                                     )
