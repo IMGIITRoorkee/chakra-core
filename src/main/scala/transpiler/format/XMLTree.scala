@@ -3,7 +3,7 @@ package transpiler.format
 import transpiler.format.specs._
 import transpiler.format.specs.dynamicComponents._
 
-import transpiler.format.utils.{SpecUtils, JSONConfig}
+import transpiler.format.utils.{SpecUtils => utils, JSONConfig}
 import transpiler.format.specs.dynamicComponents._
 
 final case class CustomException(
@@ -25,6 +25,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       {
         if (child.label == "#PCDATA") {
           innerText = child.toString()
+          innerText = utils.getXMLSafeString(innerText)
         } else {
           children = children :+ generateComponentSpec(child, menu: String)
         }
@@ -147,7 +148,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
     }
     // We append js files to the start of the set, because fixed JS Files (color change)
     // etc have to be added last
-    SpecUtils.js ++= JSONConfig.getJsFiles(component.componentName)
+    utils.js ++= JSONConfig.getJsFiles(component.componentName)
     component
 
   }
