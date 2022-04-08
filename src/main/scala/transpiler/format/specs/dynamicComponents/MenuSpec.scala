@@ -90,7 +90,7 @@ object Menu {
         xmlString.append(s"""
           <IconTypography>
 					  <TypographyText type="intro-text">
-						  $title
+						  ${utils.getXMLSafeString(title)}
 					  </TypographyText>
 					  <Icon data-icon="dropdown"/>
 				  </IconTypography>
@@ -117,7 +117,7 @@ object Menu {
       case true => {
         xmlString.append(s"""
           <TypographyText type="intro-text">
-						$title
+						${utils.getXMLSafeString(title)}
 					</TypographyText>
         """)
       }

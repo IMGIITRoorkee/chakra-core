@@ -25,7 +25,6 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       {
         if (child.label == "#PCDATA") {
           innerText = child.toString()
-          innerText = utils.getXMLSafeString(innerText)
         } else {
           children = children :+ generateComponentSpec(child, menu: String)
         }
