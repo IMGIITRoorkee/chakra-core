@@ -17,7 +17,8 @@ class FacultyProfile(
   override def validChildren: Seq[String] =
     Seq(
       "FullWidthContainer",
-      "FortySixtyContainer"
+      "FortySixtyContainer",
+      "Footer"
     )
 
   override def rawType: Option[RawType] = Some(
@@ -54,11 +55,18 @@ object FacultyProfile {
         miscellaneousTab
       )
     )
+    val footer = s"<Footer></Footer>"
+
     var children_ = Seq[Component]()
     children_ =
       children_ :+ XMLTree.fromString(profileContainer).generateCompleteSpec()
     children_ =
       children_ :+ XMLTree.fromString(tabContainer).generateCompleteSpec()
+
+    val footerXMLNode: XMLTree = XMLTree.fromString(footer)
+    children_ = children_ :+ footerXMLNode.generateComponentSpec(
+      footerXMLNode.rootDocumentNode
+    )
 
     return new FacultyProfile(
       children_
