@@ -270,7 +270,7 @@ object FacultyProfile {
 					<IconTypography>
                     <Icon data-icon="web_logo">
 					</Icon>
-					<TypographyText type="intro-text">
+					<TypographyText type="intro-text" link="$website">
 						$website
 					</TypographyText>
                     </IconTypography>
