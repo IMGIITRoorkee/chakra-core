@@ -190,12 +190,47 @@ object SpecUtils {
   def getXMLSafeString(
       unsafeStr: String
   ): String = {
-    val matchOnlyAmpersand =
-      """&(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r
-    val pass1: String = matchOnlyAmpersand.replaceAllIn(unsafeStr, "&amp;")
+    var matchReplaceAbleCharacters: List[(Regex, String)] = List()
+    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
+      (
+        """&(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
+        "&amp;"
+      )
+    )
+    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
+      (
+        """<(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
+        "&lt;"
+      )
+    )
+    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
+      (
+        """>(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
+        "&gt;"
+      )
+    )
+    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
+      (
+        """"(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
+        "&quot;"
+      )
+    )
+    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
+      (
+        """'(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
+        "&apos;"
+      )
+    )
+
+    var pass1: String = unsafeStr
+    matchReplaceAbleCharacters.foreach {
+      case (key, value) => {
+        pass1 = key.replaceAllIn(pass1, value)
+      }
+    }
     // unicode characters will be added as it fails into this character class
     val invalidUnicodeChars =
-      """[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u1000-\u10FF]+""".r
+      """[\u0000-\u0008\u000B\u000C\u000E-\u001F]+""".r
     invalidUnicodeChars.replaceAllIn(pass1, "")
   }
   // This method returns a List field from Response
