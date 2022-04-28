@@ -464,7 +464,7 @@ object FacultyProfile {
     for (project <- projectList) {
       val projectMap = utils.getMapFromAny(project)
       val field: String = utils.getStringFromResponse(projectMap, "field")
-      val topic: String = utils.getStringFromResponse(projectMap, "field")
+      val topic: String = utils.getStringFromResponse(projectMap, "topic")
       val description: String =
         utils.getStringFromResponse(projectMap, "description")
       val financialOutlay: String =
