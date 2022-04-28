@@ -21,6 +21,8 @@ class TabType(cssClasses: List[String]) extends RawType(cssClasses) {
 
 }
 class ContentType(cssClasses: List[String]) extends RawType(cssClasses) {
+  val replaceMap: Map[String, String] =
+    Map("&lt;" -> "<", "&gt;" -> ">", "&quot;" -> "\"", "&apos;" -> "'");
   override def write(
       component: Component
   ): Unit = {
@@ -32,10 +34,17 @@ class ContentType(cssClasses: List[String]) extends RawType(cssClasses) {
     val modifiedText = component match {
       case content: Content => {
         content.isBase64 match {
-          case true =>
-            new String(
+          case true => {
+            var contentString: String = new String(
               Base64.getDecoder().decode(content.getInnerText.getBytes())
             )
+            replaceMap.foreach {
+              case (key, value) => {
+                contentString = contentString.replaceAll(key, value)
+              }
+            }
+            contentString
+          }
           case false =>
             content.getInnerText
         }
