@@ -14,7 +14,7 @@ import transpiler.format.CustomException
 RawType is an abstract class every rawType for a component inherits from.
 It has a styleClass list for the css classes that it uses
  */
-abstract class RawType(cssClasses: List[String]) {
+abstract class RawType(cssClasses: List[String], id: String = "") {
 
   def htmlTag = "div"
 
@@ -22,9 +22,16 @@ abstract class RawType(cssClasses: List[String]) {
   // option atribute not present in the XML Component to avoid blank
   // spaces in class name and then converting List to String
   def writeHeader(component: Component): Unit = {
-    ioWriter.puts(
-      s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" >"
+    val header: StringBuilder = new StringBuilder
+    header.append(
+      s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\""
     )
+    id match {
+      case "" =>
+      case _  => header.append(s"id=\"$id\"")
+    }
+    header.append(s">")
+    ioWriter.puts(header.result)
   }
 
   def writeFooter(): Unit = {

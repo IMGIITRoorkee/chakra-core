@@ -30,13 +30,17 @@ class TypographyText(
     innerText: String,
     inverted: Boolean = false,
     typographyType: String,
-    val link: String = ""
+    val link: String = "",
+    id: String = ""
 ) extends TypographySpec(innerText, inverted, typographyType) {
 
   override def componentName = "TypographyText"
 
   override def rawType = Some(
-    new TypographyTextType(getCSSClasses(config.getCSSClasses(componentName)))
+    new TypographyTextType(
+      getCSSClasses(config.getCSSClasses(componentName)),
+      id
+    )
   )
 
   override def validTypographyStyles: Seq[String] =
@@ -61,7 +65,8 @@ object TypographyText {
       innerText,
       utils.getInverted(xmlNode),
       utils.getAttrib(xmlNode, "type"),
-      utils.getAttrib(xmlNode, "link")
+      utils.getAttrib(xmlNode, "link"),
+      utils.getAttrib(xmlNode, "id")
     )
 
   }

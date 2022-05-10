@@ -3,11 +3,11 @@ package transpiler.format.types
 import transpiler.format.specs.{Component, TypographyLink, TypographyText}
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 
-abstract class TypographyType(cssClasses: List[String])
-    extends RawType(cssClasses) {}
+abstract class TypographyType(cssClasses: List[String], id: String = "")
+    extends RawType(cssClasses, id) {}
 
-class TypographyTextType(cssClasses: List[String])
-    extends TypographyType(cssClasses) {
+class TypographyTextType(cssClasses: List[String], id: String = "")
+    extends TypographyType(cssClasses, id) {
 
   override def writeHeader(component: Component): Unit = {
     component match {
