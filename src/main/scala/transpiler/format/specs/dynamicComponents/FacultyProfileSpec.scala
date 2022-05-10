@@ -16,8 +16,7 @@ class FacultyProfile(
 
   override def validChildren: Seq[String] =
     Seq(
-      "FullWidthContainer",
-      "FortySixtyContainer",
+      "FacultyProfCard",
       "FirstContainer",
       "SecondContainer",
       "Footer"
@@ -40,70 +39,132 @@ object FacultyProfile {
       utils.getDataFromApi(req_url, Map(), "omniport")
 
     val profileContainer = getDataForProfileContainer(result)
-    val backgroundTab = getBackgroundTab(result)
-    val projectsTab = getProjectsTab(result)
-    val studentsTab = getStudentsTab(result)
-    val educationTab = getEducationTab(result)
-    val engagementTab = getEngagementsTab(result)
-    val miscellaneousTab = getMiscellaneousTab(result)
-
-    val tabContainer = getTabContainerXML(
+    val bioSketch = getBioSketchXML(result)
+    val research = getResearchXML(result)
+    val honoursAndAwards = getHonoursAndAwardsXML(result)
+    val teachingEngagements = getTeachingEngagementXML(result)
+    val students = getStudentsXML(result)
+    val miscellaneous = getMiscellaneousXML(result)
+    val firstContainer = s"<FirstContainer></FirstContainer>"
+    val listContainer = getListContainerXML(
       Array(
-        backgroundTab,
-        projectsTab,
-        studentsTab,
-        educationTab,
-        engagementTab,
-        miscellaneousTab
+        bioSketch,
+        research,
+        honoursAndAwards,
+        teachingEngagements,
+        students,
+        miscellaneous
       )
     )
     val footer = s"<Footer></Footer>"
 
-    println(tabContainer)
+    var children = Seq[Component]()
 
-    var children_ = Seq[Component]()
-    children_ =
-      children_ :+ XMLTree.fromString(profileContainer).generateCompleteSpec()
-    children_ =
-      children_ :+ XMLTree.fromString(tabContainer).generateCompleteSpec()
+    children =
+      children :+ XMLTree.fromString(profileContainer).generateCompleteSpec()
+    children =
+      children :+ XMLTree.fromString(firstContainer).generateCompleteSpec()
+    children =
+      children :+ XMLTree.fromString(listContainer).generateCompleteSpec()
 
     val footerXMLNode: XMLTree = XMLTree.fromString(footer)
-    children_ = children_ :+ footerXMLNode.generateComponentSpec(
+    children = children :+ footerXMLNode.generateComponentSpec(
       footerXMLNode.rootDocumentNode
     )
 
     return new FacultyProfile(
-      children_
+      children
     )
   }
+
+  // utils
+
+  def getFacultyInterests(
+      interests: List[Any]
+  ): String = {
+    utils.getXMLSafeString(interests.mkString(", "))
+  }
+
+  def getPhoneNumber(
+      contact: Map[String, Any]
+  ): String = {
+    val primary_ph = utils.getStringFromResponse(contact, "primaryPhoneNumber")
+    primary_ph match {
+      case "" => utils.getStringFromResponse(contact, "secondaryPhoneNumber")
+      case _  => primary_ph
+    }
+  }
+
+  def getEndDate(
+      map: Map[String, Any]
+  ): String = {
+    utils.getStringFromResponse(map, "endDate") match {
+      case ""          => " - Present"
+      case str: String => " - " + str
+    }
+  }
+
+  def getCurrentContentXMLString(
+      sectionHeading: String,
+      content: String
+  ): String = {
+    return s"""
+            <TypographyText type="section-heading">
+              $sectionHeading
+            </TypographyText>
+              $content
+        """
+  }
+  def getBase64edContent(
+      heading: String,
+      htmlString: String
+  ): String = {
+    return s"""
+    <TitleBar>
+			<TypographyText type="sub-heading" id="${heading
+      .toLowerCase()
+      .replace(' ', '_')}">
+        $heading
+      </TypographyText>
+		</TitleBar>
+    <Content isBase64="true">
+        $htmlString
+    </Content>
+    """
+  }
+  def getListContainerXML(
+      nestedLists: Array[String]
+  ): String = {
+    val head = s"<SecondContainer>"
+    val foot = s"</SecondContainer>"
+    var xmlString = ""
+    for (nest <- nestedLists) {
+      xmlString += nest
+    }
+    return head + xmlString + foot
+  }
+
+  // publication list
 
   def getPublicationListXML(
       title: String,
       xmlStringChild: String
   ): String = {
     return s"""
-        <TitleBar>
-			<TypographyText type="sub-heading">
-					$title
-			</TypographyText>
+    <TitleBar>
+			<TypographyText type="sub-heading" id="${title
+      .toLowerCase()
+      .replace(' ', '_')}">
+      $title
+    </TypographyText>
 		</TitleBar>
-        <PublicationList>
-			
+    <PublicationList>	
 			$xmlStringChild
 		</PublicationList>
         """
   }
-  def getTabContainerXML(
-      tabs: Array[String]
-  ): String = {
-    val head = "<FullWidthContainer><TabContainer>"
-    val foot = s"</TabContainer></FullWidthContainer>"
-    var xmlString = ""
-    for (tab <- tabs) {
-      xmlString += tab
-    }
-    return head + xmlString + foot
-  }
+
+  // publication list item types
 
   def getModifiedPublicationListItemXML3(
       startDate: String,
@@ -126,6 +187,7 @@ object FacultyProfile {
         	</TypographyText>
         </PublicationListItem>"""
   }
+
   def getModifiedPublicationListItemXML4(
       name: String,
       institution: String,
@@ -146,6 +208,7 @@ object FacultyProfile {
         	</TypographyText>
         </PublicationListItem>"""
   }
+  // Table Structure
 
   def getProjectTableXML(
       title: String,
@@ -155,10 +218,12 @@ object FacultyProfile {
     val xmlString = new StringBuilder
     xmlString.append(s"""
         <TitleBar>
-				<TypographyText type="sub-heading">
-					$title
-				</TypographyText>
-		</TitleBar>
+          <TypographyText type="sub-heading" id="${title
+      .toLowerCase()
+      .replace(' ', '_')}">
+            $title
+          </TypographyText>
+		    </TitleBar>
         """)
     xmlString.append("<Table>")
 
@@ -174,10 +239,11 @@ object FacultyProfile {
         </TableRow>
         """)
     xmlString.append(content)
-    xmlString.append("</Table>")
+    xmlString.append(s"</Table>")
     return xmlString.result()
 
   }
+
   def getProjectTableRow(
       startDate: String,
       topic: String,
@@ -200,36 +266,10 @@ object FacultyProfile {
         </TableRow>
         """
   }
-  //Table --- projects
 
-  def getCurrentTabXMLString(
-      title: String,
-      content: String
-  ): String = {
-    return s"""
-		<Tab>
-			$title
-            <Content>
-                $content
-            </Content>
-		</Tab>
-			
-        """
-  }
-  def getCurrentTabBase64XMLString(
-      title: String,
-      content: String
-  ): String = {
-    return s"""
-		<Tab>
-			$title
-            <Content isBase64="true">
-                $content
-            </Content>
-		</Tab>
-			
-        """
-  }
+  // utils over //
+
+  // profile card
 
   def getProfileXMLString(
       imageSrc: String,
@@ -240,73 +280,57 @@ object FacultyProfile {
       website: String,
       resume: String
   ): String = {
-    return s"""
-  <FacultyProfCard>
-    <TwentyEightyContainer>
-      <FirstContainer>
-        <Image title="" src="https://channeli.in$imageSrc">
-        </Image>
-      </FirstContainer>
-      <SecondContainer>
-        <Button link="$resume">
-          Download Resume
-        </Button>
-        <Description>
-          $interests
-        </Description>
-        <Info>
-          <IconTypography>
-            <Icon data-icon="email">
-            </Icon>
-            <TypographyText type="one-liner-captions">
-              $email
-            </TypographyText>
-          </IconTypography>
-          <IconTypography>
-            <Icon data-icon="location">
-            </Icon>
-            <TypographyText type="intro-text">
-              $location
-            </TypographyText>
-          </IconTypography>
-        </Info>
-        <Info>
-          <IconTypography>
-            <Icon data-icon="phone">
-            </Icon>
-            <TypographyText type="intro-text">
-              $phone
-            </TypographyText>
-          </IconTypography>
-          <IconTypography>
-            <Icon data-icon="web_logo">
-            </Icon>
-            <TypographyText type="intro-text" link="$website">
-              $website
-            </TypographyText>
-          </IconTypography>
-        </Info>
-      </SecondContainer>
-    </TwentyEightyContainer>
-  </FacultyProfCard>
+    s"""
+    <FacultyProfCard>
+	<TwentyEightyContainer>
+		<FirstContainer>
+			<Image title="" src="https://channeli.in$imageSrc">
+			</Image>
+		</FirstContainer>
+		<SecondContainer>
+			<Button link="#">
+				Download Resume
+			</Button>
+			<Description>
+				$interests
+			</Description>
+			<Info>
+				<IconTypography>
+					<Icon data-icon="email">
+					</Icon>
+					<TypographyText type="one-liner-captions">
+						$email
+					</TypographyText>
+				</IconTypography>
+				<IconTypography>
+					<Icon data-icon="location">
+					</Icon>
+					<TypographyText type="intro-text">
+						$location
+					</TypographyText>
+				</IconTypography>
+			</Info>
+			<Info>
+				<IconTypography>
+					<Icon data-icon="phone">
+					</Icon>
+					<TypographyText type="intro-text">
+						$phone
+					</TypographyText>
+				</IconTypography>
+				<IconTypography>
+					<Icon data-icon="web_logo">
+					</Icon>
+					<TypographyText type="intro-text" link="$website">
+						$website
+					</TypographyText>
+				</IconTypography>
+			</Info>
+		</SecondContainer>
+	</TwentyEightyContainer>
+</FacultyProfCard>
 
-        """
-  }
-
-  def getFacultyInterests(
-      interests: List[Any]
-  ): String = {
-    utils.getXMLSafeString(interests.mkString(", "))
-  }
-
-  def getPhoneNumber(
-      contact: Map[String, Any]
-  ): String = {
-    val primary_ph = utils.getStringFromResponse(contact, "primaryPhoneNumber")
-    primary_ph match {
-      case "" => utils.getStringFromResponse(contact, "secondaryPhoneNumber")
-      case _  => primary_ph
-    }
+    """
   }
 
   def getDataForProfileContainer(
@@ -332,25 +356,41 @@ object FacultyProfile {
     )
   }
 
-  def getEndDate(
-      map: Map[String, Any]
-  ): String = {
-    utils.getStringFromResponse(map, "endDate") match {
-      case ""          => " - Present"
-      case str: String => " - " + str
-    }
-  }
-
-  def getBackgroundTab(
+  // bio-sketch
+  def getBioSketchXML(
       jsonResult: Map[String, Any]
   ): String = {
+    val xmlStringForBioSketch: StringBuilder = new StringBuilder
+
+    val educationList = utils.getListFromResponse(jsonResult, "education")
 
     val professionalBackgroundList =
       utils.getListFromResponse(jsonResult, "professionalBackground")
+
     val otherResponsibilitiesList =
       utils.getListFromResponse(jsonResult, "multiplePosts")
+
+    var xmlStringOfEducation = ""
     var xmlStringOfProfessionalBackground = ""
     var xmlStringOfOtherResponsibilities = ""
+
+    for (edu <- educationList) {
+      val eduMap = utils.getMapFromAny(edu)
+      val xmlListItem: String = getModifiedPublicationListItemXML3(
+        startDate = utils.getStringFromResponse(eduMap, "year"),
+        endDate = "",
+        organisation = utils.getStringFromResponse(eduMap, "institute"),
+        position = Array(
+          utils.getStringFromResponse(eduMap, "degree"),
+          utils.getStringFromResponse(eduMap, "field")
+        ).mkString(", ")
+      )
+      xmlStringOfEducation += (xmlListItem)
+    }
+    xmlStringOfEducation =
+      getPublicationListXML("Educational Details", xmlStringOfEducation)
+
+    xmlStringForBioSketch.append(xmlStringOfEducation)
 
     for (professionalBackground <- professionalBackgroundList) {
       val professionalBackgroundMap =
@@ -364,8 +404,16 @@ object FacultyProfile {
         position =
           utils.getStringFromResponse(professionalBackgroundMap, "position")
       )
-      xmlStringOfProfessionalBackground += xmlListItem
+      xmlStringOfProfessionalBackground += (xmlListItem)
     }
+
+    xmlStringOfProfessionalBackground = getPublicationListXML(
+      "Professional Background",
+      xmlStringOfProfessionalBackground
+    )
+
+    xmlStringForBioSketch.append(xmlStringOfProfessionalBackground)
+
     for (multiplePost <- otherResponsibilitiesList) {
       val multiplePostMap = utils.getMapFromAny(multiplePost)
       val xmlListItem: String = getModifiedPublicationListItemXML3(
@@ -381,91 +429,24 @@ object FacultyProfile {
       "Other Responsibilities",
       xmlStringOfOtherResponsibilities
     )
-    xmlStringOfProfessionalBackground = getPublicationListXML(
-      "Professional Background",
-      xmlStringOfProfessionalBackground
-    )
-    return getCurrentTabXMLString(
-      "Background",
-      xmlStringOfProfessionalBackground + xmlStringOfOtherResponsibilities
+    xmlStringForBioSketch.append(xmlStringOfOtherResponsibilities)
+
+    getCurrentContentXMLString(
+      "BioSketch",
+      xmlStringForBioSketch.result
     )
   }
 
-  def getEducationTab(
+  // bio sketch over
+
+  // Research
+  def getResearchXML(
       jsonResult: Map[String, Any]
   ): String = {
-    val educationList = utils.getListFromResponse(jsonResult, "education")
-    val honourList = utils.getListFromResponse(jsonResult, "honour")
-    var xmlStringOfEducation = ""
-    var xmlStringOfHonours = ""
-    for (edu <- educationList) {
-      val eduMap = utils.getMapFromAny(edu)
-      val xmlListItem: String = getModifiedPublicationListItemXML3(
-        startDate = utils.getStringFromResponse(eduMap, "year"),
-        endDate = "",
-        organisation = utils.getStringFromResponse(eduMap, "institute"),
-        position = Array(
-          utils.getStringFromResponse(eduMap, "degree"),
-          utils.getStringFromResponse(eduMap, "field")
-        ).mkString(", ")
-      )
-      xmlStringOfEducation += xmlListItem
-    }
-    for (honour <- honourList) {
-      val honourMap = utils.getMapFromAny(honour)
-      val xmlListItem: String = getModifiedPublicationListItemXML3(
-        startDate = utils.getStringFromResponse(honourMap, "year"),
-        endDate = "",
-        organisation = utils.getStringFromResponse(honourMap, "organisation"),
-        position = utils.getStringFromResponse(honourMap, "award")
-      )
-      xmlStringOfHonours += xmlListItem
-    }
-    xmlStringOfEducation =
-      getPublicationListXML("Educational Details", xmlStringOfEducation)
-    xmlStringOfHonours =
-      getPublicationListXML("Honors and Awards", xmlStringOfHonours)
-    return getCurrentTabXMLString(
-      "Education and Awards",
-      xmlStringOfEducation + xmlStringOfHonours
-    )
-  }
 
-  def getStudentsTab(
-      jsonResult: Map[String, Any]
-  ): String = {
-    val doctorateList =
-      utils.getListFromResponse(jsonResult, "supervisionDoctorate")
-
-    var xmlStringOfDoctorates = ""
-    for (doctorate <- doctorateList) {
-
-      val doctorateMap = utils.getMapFromAny(doctorate)
-      val scholarsName: String =
-        utils.getStringFromResponse(doctorateMap, "scholarsName")
-      val nameOfOtherSupervisors: String =
-        utils.getStringFromResponse(doctorateMap, "nameOfOtherSupervisors")
-
-      val xmlListItem: String = getModifiedPublicationListItemXML3(
-        startDate = utils.getStringFromResponse(doctorateMap, "startDate"),
-        endDate = getEndDate(doctorateMap),
-        organisation = utils.getStringFromResponse(doctorateMap, "topic"),
-        position =
-          s"Other Supervisors: $nameOfOtherSupervisors, Scholar: $scholarsName"
-      )
-      xmlStringOfDoctorates += xmlListItem
-    }
-    xmlStringOfDoctorates =
-      getPublicationListXML("PHDs Supervised", xmlStringOfDoctorates)
-    return getCurrentTabXMLString("Students", xmlStringOfDoctorates)
-  }
-  def getProjectsTab(
-      jsonResult: Map[String, Any]
-  ): String = {
+    val xmlStringForResearch: StringBuilder = new StringBuilder
     val projectList = utils.getListFromResponse(jsonResult, "project")
-    val scholarList = utils.getListFromResponse(jsonResult, "associateScholars")
     var xmlStringOfProjects = ""
-    var xmlStringOfScholars = ""
 
     for (project <- projectList) {
       val projectMap = utils.getMapFromAny(project)
@@ -492,6 +473,148 @@ object FacultyProfile {
       xmlStringOfProjects += xmlListItem
     }
 
+    xmlStringOfProjects = getProjectTableXML("Projects", xmlStringOfProjects)
+
+    xmlStringForResearch.append(xmlStringOfProjects)
+
+    // book, paper, collaboration --> what are the different fields to be shown in the table
+
+    getCurrentContentXMLString(
+      "Research",
+      xmlStringForResearch.result
+    )
+  }
+
+  // Research over
+
+  // Honours and Awards
+  def getHonoursAndAwardsXML(
+      jsonResult: Map[String, Any]
+  ): String = {
+
+    val xmlStringForHonoursAndAwards: StringBuilder = new StringBuilder
+
+    val honourList = utils.getListFromResponse(jsonResult, "honour")
+    val memberShipList = utils.getListFromResponse(jsonResult, "membership")
+
+    var xmlStringOfHonours = ""
+    var xmlStringOfMemberShips = ""
+
+    for (honour <- honourList) {
+      val honourMap = utils.getMapFromAny(honour)
+      val xmlListItem: String = getModifiedPublicationListItemXML3(
+        startDate = utils.getStringFromResponse(honourMap, "year"),
+        endDate = "",
+        organisation = utils.getStringFromResponse(honourMap, "organisation"),
+        position = utils.getStringFromResponse(honourMap, "award")
+      )
+      xmlStringOfHonours += xmlListItem
+    }
+    xmlStringOfHonours = getPublicationListXML("Honors", xmlStringOfHonours)
+
+    xmlStringForHonoursAndAwards.append(xmlStringOfHonours)
+
+    for (membership <- memberShipList) {
+
+      val memMap = utils.getMapFromAny(membership)
+
+      val xmlListItem: String = getModifiedPublicationListItemXML3(
+        startDate = utils.getStringFromResponse(memMap, "startDate"),
+        endDate = getEndDate(memMap),
+        organisation = utils.getStringFromResponse(memMap, "organisation"),
+        position = utils.getStringFromResponse(memMap, "position")
+      )
+      xmlStringOfMemberShips += xmlListItem
+    }
+    xmlStringOfMemberShips =
+      getPublicationListXML("MemberShips", xmlStringOfMemberShips)
+
+    xmlStringForHonoursAndAwards.append(xmlStringOfMemberShips)
+
+    getCurrentContentXMLString(
+      "Honurs And Awards",
+      xmlStringForHonoursAndAwards.result
+    )
+  }
+
+  // Honours Over
+
+  // Teaching Engagements
+
+  def getTeachingEngagementXML(
+      jsonResult: Map[String, Any]
+  ): String = {
+
+    // what to do with Profiles?
+
+    val xmlStringForTeachingEngagements: StringBuilder = new StringBuilder
+    val engagementList =
+      utils.getListFromResponse(jsonResult, "teachingengagement")
+
+    var xmlStringOfTeachingEngagements = ""
+
+    for (engagement <- engagementList) {
+
+      val engMap = utils.getMapFromAny(engagement)
+      val courseTitle = utils.getStringFromResponse(engMap, "courseTitle")
+      val courseCode = utils.getStringFromResponse(engMap, "courseCode")
+      val course = new StringBuilder
+      val xmlListItem: String = getModifiedPublicationListItemXML3(
+        startDate = utils.getStringFromResponse(engMap, "semester"),
+        endDate = "",
+        organisation = course.append(s"$courseTitle ( $courseCode )").result(),
+        position = ""
+      )
+      xmlStringOfTeachingEngagements += xmlListItem
+    }
+
+    xmlStringOfTeachingEngagements = getPublicationListXML(
+      "Teaching Engagements",
+      xmlStringOfTeachingEngagements
+    )
+
+    xmlStringForTeachingEngagements.append(xmlStringOfTeachingEngagements)
+
+    getCurrentContentXMLString(
+      "Teaching Engagements",
+      xmlStringForTeachingEngagements.result
+    )
+  }
+
+  // Teaching Engagements Over
+
+  // Students
+  def getStudentsXML(
+      jsonResult: Map[String, Any]
+  ): String = {
+    val xmlStringForStudents: StringBuilder = new StringBuilder
+
+    val doctorateList =
+      utils.getListFromResponse(jsonResult, "supervisionDoctorate")
+
+    val scholarList = utils.getListFromResponse(jsonResult, "associateScholars")
+
+    var xmlStringOfDoctorates = ""
+    var xmlStringOfScholars = ""
+
+    for (doctorate <- doctorateList) {
+
+      val doctorateMap = utils.getMapFromAny(doctorate)
+      val scholarsName: String =
+        utils.getStringFromResponse(doctorateMap, "scholarsName")
+      val nameOfOtherSupervisors: String =
+        utils.getStringFromResponse(doctorateMap, "nameOfOtherSupervisors")
+
+      val xmlListItem: String = getModifiedPublicationListItemXML3(
+        startDate = utils.getStringFromResponse(doctorateMap, "startDate"),
+        endDate = getEndDate(doctorateMap),
+        organisation = utils.getStringFromResponse(doctorateMap, "topic"),
+        position =
+          s"Other Supervisors: $nameOfOtherSupervisors, Scholar: $scholarsName"
+      )
+      xmlStringOfDoctorates += xmlListItem
+    }
+
     for (scholar <- scholarList) {
       val scholarMap = utils.getMapFromAny(scholar)
 
@@ -510,49 +633,30 @@ object FacultyProfile {
 
     }
 
-    xmlStringOfProjects =
-      getProjectTableXML("Sponsored Research Projects", xmlStringOfProjects)
+    xmlStringOfDoctorates =
+      getPublicationListXML("SuperVisions", xmlStringOfDoctorates)
+
     xmlStringOfScholars =
-      getPublicationListXML("Research Scholar Groups", xmlStringOfScholars)
-    return getCurrentTabXMLString(
-      "Research Projects",
-      xmlStringOfProjects + xmlStringOfScholars
+      getPublicationListXML("Associate Scholars", xmlStringOfScholars)
+
+    xmlStringForStudents.append(xmlStringOfDoctorates)
+    xmlStringForStudents.append(xmlStringOfScholars)
+
+    getCurrentContentXMLString(
+      "Students",
+      xmlStringForStudents.result
     )
   }
+  // Students Over
 
-  def getMiscellaneousTab(
-      result: Map[String, Any]
-  ): String = {
-    val xmlString: StringBuilder = new StringBuilder
-    val miscellaneousList = utils.getListFromResponse(result, "miscellaneous")
-    xmlString.append(s"<TabContainer type=\"secondary\">")
-    miscellaneousList.foreach { nodeMap =>
-      {
-        val miscellaneousMap = utils.getMapFromAny(nodeMap)
-        val heading = utils.getStringFromResponse(miscellaneousMap, "heading")
-        val description = utils
-          .getStringFromResponse(miscellaneousMap, "description")
-        xmlString.append(
-          getCurrentTabBase64XMLString(
-            heading,
-            new String(Base64.getEncoder().encode(description.getBytes()))
-          )
-        )
-
-      }
-    }
-    xmlString.append(s"</TabContainer>")
-    return (
-      getCurrentTabXMLString("Miscellaneous", xmlString.result())
-    )
-  }
-
-  def getEngagementsTab(
+  // Miscellaneous
+  def getMiscellaneousXML(
       jsonResult: Map[String, Any]
   ): String = {
-    val memberShipList = utils.getListFromResponse(jsonResult, "membership")
-    val engagementList =
-      utils.getListFromResponse(jsonResult, "teachingengagement")
+    val xmlStringForMiscellaneous: StringBuilder = new StringBuilder
+
+    // Events
+
     val eventShortTermCoursesList =
       utils.getListFromResponse(jsonResult, "eventShortTermCourses")
     val eventConferencesList =
@@ -560,92 +664,72 @@ object FacultyProfile {
     val eventGuestLecturesList =
       utils.getListFromResponse(jsonResult, "eventGuestLectures")
 
-    var xmlStringOfMemberShips = "";
-    var xmlStringOfTeachingEngagements = "";
-    var xmlStringOfCourses = "";
-    var xmlStringOfConferences = "";
-    var xmlStringOfLectures = "";
+    val eventList =
+      eventShortTermCoursesList ++ eventConferencesList ++ eventGuestLecturesList
 
-    for (membership <- memberShipList) {
+    val visitList = utils.getListFromResponse(jsonResult, "visit")
 
-      val memMap = utils.getMapFromAny(membership)
+    val miscellaneousList =
+      utils.getListFromResponse(jsonResult, "miscellaneous")
 
+    var xmlStringOfEvents = ""
+    var xmlStringOfVisits = ""
+    var xmlStringOfMiscellaneous = ""
+
+    for (event <- eventList) {
+
+      val eventMap = utils.getMapFromAny(event)
       val xmlListItem: String = getModifiedPublicationListItemXML3(
-        startDate = utils.getStringFromResponse(memMap, "startDate"),
-        endDate = getEndDate(memMap),
-        organisation = utils.getStringFromResponse(memMap, "organisation"),
-        position = utils.getStringFromResponse(memMap, "position")
+        startDate = utils.getStringFromResponse(eventMap, "startDate"),
+        endDate = getEndDate(eventMap),
+        organisation = utils.getStringFromResponse(eventMap, "name"),
+        position = utils.getStringFromResponse(eventMap, "sponsor")
       )
-      xmlStringOfMemberShips += xmlListItem
+      xmlStringOfEvents += xmlListItem
     }
-    for (engagement <- engagementList) {
 
-      val engMap = utils.getMapFromAny(engagement)
-      val courseTitle = utils.getStringFromResponse(engMap, "courseTitle")
-      val courseCode = utils.getStringFromResponse(engMap, "courseCode")
-      val course = new StringBuilder
+    for (visit <- visitList) {
+      val visitMap = utils.getMapFromAny(visit)
       val xmlListItem: String = getModifiedPublicationListItemXML3(
-        startDate = utils.getStringFromResponse(engMap, "semester"),
+        startDate = utils.getStringFromResponse(visitMap, "date"),
         endDate = "",
-        organisation = course.append(s"$courseTitle ( $courseCode )").result(),
-        position = ""
+        organisation = utils.getStringFromResponse(visitMap, "place"),
+        position = utils.getStringFromResponse(visitMap, "purpose")
       )
-      xmlStringOfTeachingEngagements += xmlListItem
-    }
-    for (eventShortTermCourses <- eventShortTermCoursesList) {
-
-      val courseMap = utils.getMapFromAny(eventShortTermCourses)
-      val xmlListItem: String = getModifiedPublicationListItemXML3(
-        startDate = utils.getStringFromResponse(courseMap, "startDate"),
-        endDate = getEndDate(courseMap),
-        organisation = utils.getStringFromResponse(courseMap, "name"),
-        position = utils.getStringFromResponse(courseMap, "sponsor")
-      )
-      xmlStringOfCourses += xmlListItem
-    }
-    for (eventConferences <- eventConferencesList) {
-
-      val confMap = utils.getMapFromAny(eventConferences)
-      val xmlListItem: String = getModifiedPublicationListItemXML3(
-        startDate = utils.getStringFromResponse(confMap, "startDate"),
-        endDate = getEndDate(confMap),
-        organisation = utils.getStringFromResponse(confMap, "name"),
-        position = utils.getStringFromResponse(confMap, "sponsor")
-      )
-      xmlStringOfConferences += xmlListItem
-    }
-    for (eventGuestLectures <- eventGuestLecturesList) {
-
-      val guestMap = utils.getMapFromAny(eventGuestLectures)
-      val xmlListItem: String = getModifiedPublicationListItemXML3(
-        startDate = utils.getStringFromResponse(guestMap, "startDate"),
-        endDate = getEndDate(guestMap),
-        organisation = utils.getStringFromResponse(guestMap, "name"),
-        position = utils.getStringFromResponse(guestMap, "sponsor")
-      )
-      xmlStringOfLectures += xmlListItem
+      xmlStringOfVisits += xmlListItem
     }
 
-    xmlStringOfMemberShips =
-      getPublicationListXML("MemberShips", xmlStringOfMemberShips)
-    xmlStringOfCourses = getPublicationListXML(
-      "Participation in Short courses",
-      xmlStringOfCourses
+    // miscellaneousList.foreach { nodeMap =>
+    //   {
+    //     val miscellaneousMap = utils.getMapFromAny(nodeMap)
+    //     val heading = utils.getStringFromResponse(miscellaneousMap, "heading")
+    //     val description = utils
+    //       .getStringFromResponse(miscellaneousMap, "description")
+
+    //     xmlStringOfMiscellaneous += getBase64edContent(
+    //       heading,
+    //       new String(Base64.getEncoder().encode(description.getBytes()))
+    //     )
+
+    //   }
+    // }
+
+    xmlStringOfEvents = getPublicationListXML(
+      "Events",
+      xmlStringOfEvents
     )
-    xmlStringOfTeachingEngagements = getPublicationListXML(
-      "Teaching Engagements",
-      xmlStringOfTeachingEngagements
+    xmlStringOfVisits = getPublicationListXML(
+      "Visits",
+      xmlStringOfVisits
     )
-    xmlStringOfConferences = getPublicationListXML(
-      "Courses or Conference Organised",
-      xmlStringOfConferences
-    )
-    xmlStringOfLectures =
-      getPublicationListXML("Special Lectures", xmlStringOfLectures)
 
-    return getCurrentTabXMLString(
-      "Engagements",
-      xmlStringOfMemberShips + xmlStringOfTeachingEngagements + xmlStringOfCourses + xmlStringOfConferences + xmlStringOfLectures
+    xmlStringForMiscellaneous.append(xmlStringOfEvents)
+    xmlStringForMiscellaneous.append(xmlStringOfVisits)
+    xmlStringForMiscellaneous.append(xmlStringOfMiscellaneous)
+
+    getCurrentContentXMLString(
+      "Miscellaneous",
+      xmlStringForMiscellaneous.result
     )
   }
 
