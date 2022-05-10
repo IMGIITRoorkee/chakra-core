@@ -106,15 +106,22 @@ object FacultyProfile {
 
   def getCurrentContentXMLString(
       sectionHeading: String,
-      content: String
+      content: String,
+      hasId: Boolean = false
   ): String = {
+    val id: String = hasId match {
+      case true  => sectionHeading.toLowerCase().replace(" ", "")
+      case false => ""
+    }
     return s"""
-            <TypographyText type="section-heading">
+            <TypographyText type="section-heading" id="$id">
               $sectionHeading
             </TypographyText>
               $content
         """
+
   }
+
   def getBase64edContent(
       heading: String,
       htmlString: String
@@ -123,7 +130,7 @@ object FacultyProfile {
     <TitleBar>
 			<TypographyText type="sub-heading" id="${heading
       .toLowerCase()
-      .replace(' ', '_')}">
+      .replace(" ", "")}">
         $heading
       </TypographyText>
 		</TitleBar>
@@ -154,7 +161,7 @@ object FacultyProfile {
     <TitleBar>
 			<TypographyText type="sub-heading" id="${title
       .toLowerCase()
-      .replace(' ', '_')}">
+      .replace(" ", "")}">
       $title
     </TypographyText>
 		</TitleBar>
@@ -220,7 +227,7 @@ object FacultyProfile {
         <TitleBar>
           <TypographyText type="sub-heading" id="${title
       .toLowerCase()
-      .replace(' ', '_')}">
+      .replace(" ", "")}">
             $title
           </TypographyText>
 		    </TitleBar>
@@ -291,6 +298,9 @@ object FacultyProfile {
 			<Button link="#">
 				Download Resume
 			</Button>
+			<TypographyText type="intro-text">
+				Interests
+			</TypographyText>
 			<Description>
 				$interests
 			</Description>
@@ -298,7 +308,7 @@ object FacultyProfile {
 				<IconTypography>
 					<Icon data-icon="email">
 					</Icon>
-					<TypographyText type="one-liner-captions">
+					<TypographyText type="intro-text" link="mailto: $email">
 						$email
 					</TypographyText>
 				</IconTypography>
@@ -399,10 +409,10 @@ object FacultyProfile {
         startDate =
           utils.getStringFromResponse(professionalBackgroundMap, "startDate"),
         endDate = getEndDate(professionalBackgroundMap),
-        organisation = utils
-          .getStringFromResponse(professionalBackgroundMap, "organisation"),
-        position =
-          utils.getStringFromResponse(professionalBackgroundMap, "position")
+        organisation =
+          utils.getStringFromResponse(professionalBackgroundMap, "position"),
+        position = utils
+          .getStringFromResponse(professionalBackgroundMap, "organisation")
       )
       xmlStringOfProfessionalBackground += (xmlListItem)
     }
@@ -412,29 +422,32 @@ object FacultyProfile {
       xmlStringOfProfessionalBackground
     )
 
-    xmlStringForBioSketch.append(xmlStringOfProfessionalBackground)
+    if (!professionalBackgroundList.isEmpty)
+      xmlStringForBioSketch.append(xmlStringOfProfessionalBackground)
 
     for (multiplePost <- otherResponsibilitiesList) {
       val multiplePostMap = utils.getMapFromAny(multiplePost)
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(multiplePostMap, "startDate"),
         endDate = getEndDate(multiplePostMap),
-        organisation =
-          utils.getStringFromResponse(multiplePostMap, "organisation"),
-        position = utils.getStringFromResponse(multiplePostMap, "position")
+        organisation = utils.getStringFromResponse(multiplePostMap, "position"),
+        position = utils.getStringFromResponse(multiplePostMap, "organisation")
       )
       xmlStringOfOtherResponsibilities += xmlListItem
     }
     xmlStringOfOtherResponsibilities = getPublicationListXML(
-      "Other Responsibilities",
+      "Administrative Positions",
       xmlStringOfOtherResponsibilities
     )
-    xmlStringForBioSketch.append(xmlStringOfOtherResponsibilities)
+    if (!otherResponsibilitiesList.isEmpty)
+      xmlStringForBioSketch.append(xmlStringOfOtherResponsibilities)
 
-    getCurrentContentXMLString(
-      "BioSketch",
-      xmlStringForBioSketch.result
-    )
+    if (xmlStringForBioSketch.length() > 0)
+      getCurrentContentXMLString(
+        "BioSketch",
+        xmlStringForBioSketch.result
+      )
+    else ""
   }
 
   // bio sketch over
@@ -475,14 +488,16 @@ object FacultyProfile {
 
     xmlStringOfProjects = getProjectTableXML("Projects", xmlStringOfProjects)
 
-    xmlStringForResearch.append(xmlStringOfProjects)
+    if (!projectList.isEmpty) xmlStringForResearch.append(xmlStringOfProjects)
 
-    // book, paper, collaboration --> what are the different fields to be shown in the table
+    //TODO: book, paper, collaboration --> what are the different fields to be shown in the table
 
-    getCurrentContentXMLString(
-      "Research",
-      xmlStringForResearch.result
-    )
+    if (xmlStringForResearch.length() > 0)
+      getCurrentContentXMLString(
+        "Research",
+        xmlStringForResearch.result
+      )
+    else ""
   }
 
   // Research over
@@ -512,7 +527,8 @@ object FacultyProfile {
     }
     xmlStringOfHonours = getPublicationListXML("Honors", xmlStringOfHonours)
 
-    xmlStringForHonoursAndAwards.append(xmlStringOfHonours)
+    if (!honourList.isEmpty)
+      xmlStringForHonoursAndAwards.append(xmlStringOfHonours)
 
     for (membership <- memberShipList) {
 
@@ -529,12 +545,15 @@ object FacultyProfile {
     xmlStringOfMemberShips =
       getPublicationListXML("MemberShips", xmlStringOfMemberShips)
 
-    xmlStringForHonoursAndAwards.append(xmlStringOfMemberShips)
+    if (!memberShipList.isEmpty)
+      xmlStringForHonoursAndAwards.append(xmlStringOfMemberShips)
 
-    getCurrentContentXMLString(
-      "Honurs And Awards",
-      xmlStringForHonoursAndAwards.result
-    )
+    if (xmlStringForHonoursAndAwards.length() > 0)
+      getCurrentContentXMLString(
+        "Honurs And Awards",
+        xmlStringForHonoursAndAwards.result
+      )
+    else ""
   }
 
   // Honours Over
@@ -544,8 +563,6 @@ object FacultyProfile {
   def getTeachingEngagementXML(
       jsonResult: Map[String, Any]
   ): String = {
-
-    // what to do with Profiles?
 
     val xmlStringForTeachingEngagements: StringBuilder = new StringBuilder
     val engagementList =
@@ -573,12 +590,15 @@ object FacultyProfile {
       xmlStringOfTeachingEngagements
     )
 
-    xmlStringForTeachingEngagements.append(xmlStringOfTeachingEngagements)
+    if (!engagementList.isEmpty)
+      xmlStringForTeachingEngagements.append(xmlStringOfTeachingEngagements)
 
-    getCurrentContentXMLString(
-      "Teaching Engagements",
-      xmlStringForTeachingEngagements.result
-    )
+    if (xmlStringForTeachingEngagements.length() > 0)
+      getCurrentContentXMLString(
+        "Teaching Engagements",
+        xmlStringForTeachingEngagements.result
+      )
+    else ""
   }
 
   // Teaching Engagements Over
@@ -639,13 +659,16 @@ object FacultyProfile {
     xmlStringOfScholars =
       getPublicationListXML("Associate Scholars", xmlStringOfScholars)
 
-    xmlStringForStudents.append(xmlStringOfDoctorates)
-    xmlStringForStudents.append(xmlStringOfScholars)
+    if (!doctorateList.isEmpty)
+      xmlStringForStudents.append(xmlStringOfDoctorates)
+    if (!scholarList.isEmpty) xmlStringForStudents.append(xmlStringOfScholars)
 
-    getCurrentContentXMLString(
-      "Students",
-      xmlStringForStudents.result
-    )
+    if (xmlStringForStudents.length() > 0)
+      getCurrentContentXMLString(
+        "Students",
+        xmlStringForStudents.result
+      )
+    else ""
   }
   // Students Over
 
@@ -699,20 +722,20 @@ object FacultyProfile {
       xmlStringOfVisits += xmlListItem
     }
 
-    // miscellaneousList.foreach { nodeMap =>
-    //   {
-    //     val miscellaneousMap = utils.getMapFromAny(nodeMap)
-    //     val heading = utils.getStringFromResponse(miscellaneousMap, "heading")
-    //     val description = utils
-    //       .getStringFromResponse(miscellaneousMap, "description")
+    miscellaneousList.foreach { nodeMap =>
+      {
+        val miscellaneousMap = utils.getMapFromAny(nodeMap)
+        val heading = utils.getStringFromResponse(miscellaneousMap, "heading")
+        val description = utils
+          .getStringFromResponse(miscellaneousMap, "description")
 
-    //     xmlStringOfMiscellaneous += getBase64edContent(
-    //       heading,
-    //       new String(Base64.getEncoder().encode(description.getBytes()))
-    //     )
+        xmlStringOfMiscellaneous += getBase64edContent(
+          heading,
+          new String(Base64.getEncoder().encode(description.getBytes()))
+        )
 
-    //   }
-    // }
+      }
+    }
 
     xmlStringOfEvents = getPublicationListXML(
       "Events",
@@ -723,14 +746,18 @@ object FacultyProfile {
       xmlStringOfVisits
     )
 
-    xmlStringForMiscellaneous.append(xmlStringOfEvents)
-    xmlStringForMiscellaneous.append(xmlStringOfVisits)
-    xmlStringForMiscellaneous.append(xmlStringOfMiscellaneous)
+    if (!eventList.isEmpty) xmlStringForMiscellaneous.append(xmlStringOfEvents)
+    if (!visitList.isEmpty) xmlStringForMiscellaneous.append(xmlStringOfVisits)
+    if (!miscellaneousList.isEmpty)
+      xmlStringForMiscellaneous.append(xmlStringOfMiscellaneous)
 
-    getCurrentContentXMLString(
-      "Miscellaneous",
-      xmlStringForMiscellaneous.result
-    )
+    if (xmlStringForMiscellaneous.length() > 0)
+      getCurrentContentXMLString(
+        "Miscellaneous",
+        xmlStringForMiscellaneous.result,
+        true
+      )
+    else ""
   }
 
 }

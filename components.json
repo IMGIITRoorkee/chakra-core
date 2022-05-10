@@ -112,7 +112,8 @@
     "possible_children": ["ListItem"]
   },
   "FacultyList": {
-    "css_classes": []
+    "css_classes": [],
+    "js_files": ["table.js"]
   },
   "FlexBox": {
     "css_classes": ["ui", "flexbox"],
@@ -303,8 +304,11 @@
     "css_classes": []
   },
   "FacultyProfile": {
-    "css_classes": [],
-    "js_files": ["table.js"]
+    "css_classes": ["ui", "twenty-eighty-container", "faculty-vertical-list"],
+    "js_files": ["nested-vertical-list.js", "table.js"]
+  },
+  "FacultyProfCard":{
+    "css_classes": ["ui", "faculty-profile"]
   },
   "MenuItem": {
     "css_classes": ["menuItem"]

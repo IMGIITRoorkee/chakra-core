@@ -112,7 +112,7 @@ class SecondContainer(
   )
 
   override def validChildren =
-    Seq("Header", "Footer", "Container", "TabContainer")
+    Seq("Header", "Footer", "Container")
 
 }
 
