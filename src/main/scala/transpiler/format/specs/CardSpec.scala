@@ -270,6 +270,24 @@ object FacultyCard {
   }
 }
 
+class FacultyProfCard(children: Seq[Component]) extends FacultyCard(children) {
+
+  override def componentName: String = "FacultyProfCard"
+
+  override def rawType: Option[RawType] = Some(
+    new FacultyProfCardType(getCSSClasses(config.getCSSClasses(componentName)))
+  )
+}
+
+object FacultyProfCard {
+  def parseNode(
+      xmlNode: xml.Node,
+      children: Seq[Component]
+  ): FacultyProfCard = {
+    return new FacultyProfCard(children)
+  }
+}
+
 class QuoteCard(children: Seq[Component]) extends CardSpec(children, "") {
 
   override def componentName: String = "QuoteCard"

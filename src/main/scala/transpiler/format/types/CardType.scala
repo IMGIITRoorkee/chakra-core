@@ -11,7 +11,7 @@ import transpiler.format.specs.{
 import transpiler.format.CustomException
 import transpiler.format.specs.CompleteInfoCard
 import transpiler.format.specs.Info
-import transpiler.format.specs.FacultyCard
+import transpiler.format.specs.{FacultyCard, FacultyProfCard}
 import transpiler.format.specs.QuoteCard
 import transpiler.format.specs.ContactCard
 
@@ -243,6 +243,9 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
 
   }
 }
+
+class FacultyProfCardType(cssClasses: List[String])
+    extends CardType(cssClasses) {}
 
 // Quote CARD TYPE
 class QuoteCardType(cssClasses: List[String]) extends CardType(cssClasses) {

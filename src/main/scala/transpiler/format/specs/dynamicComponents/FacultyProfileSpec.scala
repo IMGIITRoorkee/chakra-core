@@ -18,6 +18,8 @@ class FacultyProfile(
     Seq(
       "FullWidthContainer",
       "FortySixtyContainer",
+      "FirstContainer",
+      "SecondContainer",
       "Footer"
     )
 
@@ -56,6 +58,8 @@ object FacultyProfile {
       )
     )
     val footer = s"<Footer></Footer>"
+
+    println(tabContainer)
 
     var children_ = Seq[Component]()
     children_ =
@@ -237,53 +241,55 @@ object FacultyProfile {
       resume: String
   ): String = {
     return s"""
-        <FortySixtyContainer>
-			<FirstContainer activeKeyword="fortysixty">
-				<Image title="" src="https://channeli.in$imageSrc"></Image>
-			</FirstContainer>
-			<SecondContainer activeKeyword="fortysixty">
-				<Description alignment="left">
-					$interests
-				</Description>
-				<Info>
-					<IconTypography>
-                    <Icon data-icon="email">
-					</Icon>
-					<TypographyText type="one-liner-captions">
-						$email
-					</TypographyText>
-                    </IconTypography>
-					<IconTypography>
-                    <Icon data-icon="location">
-					</Icon>
-					<TypographyText type="intro-text">
-						$location
-					</TypographyText>
-                    </IconTypography>
-					<IconTypography>
-                    <Icon data-icon="phone">
-					</Icon>
-					<TypographyText type="intro-text">
-						$phone
-					</TypographyText>
-                    </IconTypography>
-					<IconTypography>
-                    <Icon data-icon="web_logo">
-					</Icon>
-					<TypographyText type="intro-text" link="$website">
-						$website
-					</TypographyText>
-                    </IconTypography>
-                    <IconTypography>
-                    <Icon data-icon="download">
-					</Icon>
-					<TypographyText link="$resume" type="intro-text">
-						Resume
-					</TypographyText>
-                    </IconTypography>
-				</Info>
-			</SecondContainer>
-		</FortySixtyContainer>
+  <FacultyProfCard>
+    <TwentyEightyContainer>
+      <FirstContainer>
+        <Image title="" src="https://channeli.in$imageSrc">
+        </Image>
+      </FirstContainer>
+      <SecondContainer>
+        <Button link="$resume">
+          Download Resume
+        </Button>
+        <Description>
+          $interests
+        </Description>
+        <Info>
+          <IconTypography>
+            <Icon data-icon="email">
+            </Icon>
+            <TypographyText type="one-liner-captions">
+              $email
+            </TypographyText>
+          </IconTypography>
+          <IconTypography>
+            <Icon data-icon="location">
+            </Icon>
+            <TypographyText type="intro-text">
+              $location
+            </TypographyText>
+          </IconTypography>
+        </Info>
+        <Info>
+          <IconTypography>
+            <Icon data-icon="phone">
+            </Icon>
+            <TypographyText type="intro-text">
+              $phone
+            </TypographyText>
+          </IconTypography>
+          <IconTypography>
+            <Icon data-icon="web_logo">
+            </Icon>
+            <TypographyText type="intro-text" link="$website">
+              $website
+            </TypographyText>
+          </IconTypography>
+        </Info>
+      </SecondContainer>
+    </TwentyEightyContainer>
+  </FacultyProfCard>
+
         """
   }
 
