@@ -1,2 +1,8 @@
-<FacultyList department_code="csed">
-</FacultyList>
+<HTML>
+    <Head>
+    </Head>
+    <Body>
+        <FacultyList department_code="csed" show_retired_faculty="false">
+        </FacultyList>
+    </Body>
+</HTML>

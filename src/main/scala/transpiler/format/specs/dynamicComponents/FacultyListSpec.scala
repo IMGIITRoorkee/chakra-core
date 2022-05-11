@@ -32,6 +32,14 @@ object FacultyList {
       case code => code
     }
 
+    // weather to show or not the retired faculties. (by default true)
+    val show_retired_faculty: Boolean =
+      utils.getAttrib(xmlNode, "show_retired_faculty") match {
+        case "true"  => true
+        case ""      => true
+        case "false" => false
+      }
+
     val response: Map[String, Any] =
       utils.getDataFromApi(
         s"faculty_list/",
@@ -52,6 +60,10 @@ object FacultyList {
         <FlexBox>
             ${facultyXMLString(activeFaculty)}
         </FlexBox>
+"""
+    if (show_retired_faculty) {
+      xmlString = xmlString +
+        s"""
         <TitleBar>
             <TypographyText type="section-heading">
                 Retired Faculty
@@ -60,6 +72,10 @@ object FacultyList {
         <FlexBox>
             ${facultyXMLString(retiredFaculty)}
         </FlexBox>
+        """
+    }
+    xmlString = xmlString +
+      """
     </FullWidthContainer>
     """
 
