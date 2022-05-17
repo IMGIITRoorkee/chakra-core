@@ -14,7 +14,8 @@ lazy val root = (project in file("."))
     libraryDependencies += scalaXml,
     libraryDependencies += json4s,
     libraryDependencies += json4sJackson,
-    libraryDependencies += httpClient
+    libraryDependencies += httpClient,
+    libraryDependencies += "com.github.cb372" %% "scalacache-memcached" % "0.28.0"
   )
 
 // See https://www.scala-sbt.org/1.x/docs/Using-Sonatype.html for instructions on how to publish to Sonatype.

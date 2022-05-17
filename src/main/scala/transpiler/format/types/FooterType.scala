@@ -7,26 +7,21 @@ import transpiler.format.utils.{
   StringLanguageOutputWriter => ioWriter
 }
 import transpiler.format.CustomException
-import scala.io.Source
 
-class FooterType(cssClasses: List[String]) extends RawType(cssClasses) {
+// import scala.concurrent.Await
+
+class FooterType(cssClasses: List[String]) extends CachedType(cssClasses) {
 
   // Headers are fixed components, and difficult to make.
   // So we simply copy the HTML Content given in a file and paste it here
   override def writeHeader(component: Component): Unit = {}
   override def writeFooter(): Unit = {}
-
   override def writeBody(component: Component): Unit = {
 
     val footerURL = JSONConfig.getLibraryConfig("default_footer_url")
+    val footer: String = cacheResult("footer", footerURL)
 
-    val source = Source.fromURL(footerURL)
-    val lines =
-      try source.mkString
-      finally source.close()
-
-    ioWriter.puts(lines)
-
+    ioWriter.puts(footer)
   }
 
 }

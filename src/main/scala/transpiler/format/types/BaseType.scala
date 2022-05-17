@@ -10,6 +10,21 @@ import transpiler.format.specs.{
 }
 import transpiler.format.CustomException
 
+import scala.io.Source
+
+import scalacache._
+import scalacache.modes.try_._
+import scalacache.memcached._
+import scalacache.serialization.binary._
+
+import scala.concurrent.ExecutionContext.Implicits.global
+import scala.concurrent.duration.Duration
+import java.util.concurrent.TimeUnit
+
+import scala.util.Failure
+import scala.util.Success
+import scala.util.Try
+
 /*
 RawType is an abstract class every rawType for a component inherits from.
 It has a styleClass list for the css classes that it uses
@@ -83,4 +98,53 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
 
   }
 
+}
+
+abstract class CachedType(cssClasses: List[String], id: String = "")
+    extends RawType(cssClasses, id) {
+
+  // Connect To Memcache server
+
+  //TODO: Generalize this cache to any custom type
+  implicit val memcachedCache: Cache[String] = MemcachedCache("localhost:11211")
+
+  def fetchFromAPI(
+      url: String
+  ): String = {
+    val source = Source.fromURL(url)
+    val strResponse: String =
+      try source.mkString
+      finally source.close()
+    strResponse
+  }
+  def cacheResult(
+      key: String,
+      apiUrl: String,
+      ttl: Int = 100
+  ): String = {
+    try {
+      val result =
+        memcachedCache.caching(key)(ttl =
+          Some(Duration(ttl, TimeUnit.MINUTES))
+        )(
+          fetchFromAPI(apiUrl)
+        )
+      val output: String = result match {
+        case Failure(exception) => {
+          println(s"Error Caching Content: ${exception.getMessage()}")
+          fetchFromAPI(apiUrl)
+        }
+        case Success(value) => {
+          value match {
+            case output: String => output
+            case _ =>
+              throw new CustomException(
+                s"Some Unexpected Error Occured during caching $key"
+              )
+          }
+        }
+      }
+      output
+    } finally memcachedCache.close()
+  }
 }
