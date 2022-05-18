@@ -64,7 +64,8 @@ class Meta(
     val charset: String,
     val content: String,
     val httpEquiv: String,
-    val name: String
+    val name: String,
+    val property: String
 ) extends LeafNodeComponent(innerText) {
 
   override def componentName: String = "Meta"
@@ -87,7 +88,8 @@ object Meta {
       utils.getAttrib(xmlNode, "charset"),
       utils.getAttrib(xmlNode, "content"),
       utils.getAttrib(xmlNode, "http-equiv"),
-      utils.getAttrib(xmlNode, "name")
+      utils.getAttrib(xmlNode, "name"),
+      utils.getAttrib(xmlNode, "property")
     )
 
   }
@@ -118,7 +120,7 @@ object Head {
     // Let's manually add a meta viewport child here. To override viewport settings!!
 
     val viewportMeta =
-      new Meta("", "", "width=device-width, initial-scale=1.0", "", "viewport")
+      new Meta("", "", "width=device-width, initial-scale=1.0", "", "viewport", "")
     return new Head(
       children ++ Seq(viewportMeta),
       innerText,

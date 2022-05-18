@@ -79,6 +79,10 @@ class MetaType(cssClasses: List[String]) extends RawType(cssClasses) {
       attribString.append(s"name=\"${metaSpec.name}\"")
     }
 
+    if (metaSpec.property.equals("") == false) {
+      attribString.append(s"property=\"${metaSpec.property}\"")
+    }
+
     if (metaSpec.content.equals("") == false) {
       attribString.append(s"content=\"${metaSpec.content}\"")
     }
