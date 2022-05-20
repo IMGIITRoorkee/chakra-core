@@ -7,7 +7,6 @@ import transpiler.format.CustomException
 import transpiler.format.specs.FirstContainer
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.specs.dynamicComponents.FacultyProfile
-import transpiler.format.specs.Footer
 
 class FacultyProfileType(cssClasses: List[String]) extends RawType(cssClasses) {
 
@@ -68,7 +67,6 @@ class FacultyProfileType(cssClasses: List[String]) extends RawType(cssClasses) {
 
   override def writeHeader(component: Component): Unit = {}
 
-  override def writeFooter(): Unit = {}
   override def writeBody(component: Component): Unit = {
     component match {
       case parentNode: ParentNodeComponent => {
@@ -81,10 +79,6 @@ class FacultyProfileType(cssClasses: List[String]) extends RawType(cssClasses) {
                 writeFixedNestedList()
                 ioWriter.inc
                 firstType.writeFooter()
-              }
-              case Some(footer: FooterType) => {
-                super.writeFooter()
-                footer.write(child)
               }
               case Some(typObj) => typObj.write(child)
               case None =>

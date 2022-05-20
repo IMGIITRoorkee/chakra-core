@@ -18,8 +18,7 @@ class FacultyProfile(
     Seq(
       "FacultyProfCard",
       "FirstContainer",
-      "SecondContainer",
-      "Footer"
+      "SecondContainer"
     )
 
   override def rawType: Option[RawType] = Some(
@@ -45,7 +44,7 @@ object FacultyProfile {
     val teachingEngagements = getTeachingEngagementXML(result)
     val students = getStudentsXML(result)
     val miscellaneous = getMiscellaneousXML(result)
-    val firstContainer = s"<FirstContainer></FirstContainer>"
+    val firstContainer = s"<FirstContainer vertical-alignment=\"center\"></FirstContainer>"
     val listContainer = getListContainerXML(
       Array(
         bioSketch,
@@ -56,7 +55,6 @@ object FacultyProfile {
         miscellaneous
       )
     )
-    val footer = s"<Footer></Footer>"
 
     var children = Seq[Component]()
 
@@ -66,11 +64,6 @@ object FacultyProfile {
       children :+ XMLTree.fromString(firstContainer).generateCompleteSpec()
     children =
       children :+ XMLTree.fromString(listContainer).generateCompleteSpec()
-
-    val footerXMLNode: XMLTree = XMLTree.fromString(footer)
-    children = children :+ footerXMLNode.generateComponentSpec(
-      footerXMLNode.rootDocumentNode
-    )
 
     return new FacultyProfile(
       children
@@ -142,7 +135,7 @@ object FacultyProfile {
   def getListContainerXML(
       nestedLists: Array[String]
   ): String = {
-    val head = s"<SecondContainer>"
+    val head = s"<SecondContainer vertical-alignment=\"center\">"
     val foot = s"</SecondContainer>"
     var xmlString = ""
     for (nest <- nestedLists) {
@@ -290,12 +283,12 @@ object FacultyProfile {
     s"""
     <FacultyProfCard>
 	<TwentyEightyContainer>
-		<FirstContainer>
+		<FirstContainer vertical-alignment=\"center\">
 			<Image title="" src="https://channeli.in$imageSrc">
 			</Image>
 		</FirstContainer>
-		<SecondContainer>
-			<Button link="#">
+		<SecondContainer vertical-alignment=\"center\">
+			<Button link="$resume">
 				Download Resume
 			</Button>
 			<TypographyText type="intro-text">
@@ -550,7 +543,7 @@ object FacultyProfile {
 
     if (xmlStringForHonoursAndAwards.length() > 0)
       getCurrentContentXMLString(
-        "Honurs And Awards",
+        "Honors And Awards",
         xmlStringForHonoursAndAwards.result
       )
     else ""
