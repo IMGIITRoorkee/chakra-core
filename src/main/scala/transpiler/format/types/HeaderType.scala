@@ -27,8 +27,7 @@ class HeaderType(cssClasses: List[String]) extends CachedType(cssClasses) {
             case url =>
               url
           }
-
-        val header: String = cacheResult("header", headerURL)
+        val header: String = cacheResult(headerURL, headerURL)
         ioWriter.puts(header)
       }
       case _: Component => throw CustomException("Wrong component")
