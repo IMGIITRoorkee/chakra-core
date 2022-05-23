@@ -168,7 +168,8 @@ class SocialIcon(val link: String, val socialIconType: String)
     "instagram_icon",
     "twitter_icon",
     "linkedin_icon",
-    "web_icon"
+    "web_icon",
+    "telegram_icon"
   )
 }
 
