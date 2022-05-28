@@ -44,7 +44,8 @@ object FacultyProfile {
     val teachingEngagements = getTeachingEngagementXML(result)
     val students = getStudentsXML(result)
     val miscellaneous = getMiscellaneousXML(result)
-    val firstContainer = s"<FirstContainer vertical-alignment=\"center\"></FirstContainer>"
+    val firstContainer =
+      s"<FirstContainer vertical-alignment=\"center\"></FirstContainer>"
     val listContainer = getListContainerXML(
       Array(
         bioSketch,
@@ -165,7 +166,18 @@ object FacultyProfile {
   }
 
   // publication list item types
-
+  def hasField(
+      value: String,
+      identifier: String = "",
+      seperator: String = ""
+  ): String = {
+    value match {
+      case "" => ""
+      case _: String => {
+        identifier + " " + seperator + " " + value
+      }
+    }
+  }
   def getModifiedPublicationListItemXML3(
       startDate: String,
       endDate: String,
@@ -207,6 +219,55 @@ object FacultyProfile {
         		$interest
         	</TypographyText>
         </PublicationListItem>"""
+  }
+  def getPublicationListItemXML5(
+      year: String,
+      title: String,
+      authors: String,
+      publisher: String,
+      journal: String,
+      pages: String,
+      volumes: String
+  ): String = {
+    val xmlBuilder: StringBuilder = new StringBuilder
+    xmlBuilder.append(s"""
+        <PublicationListItem>
+        	<TitleBar>
+        		<TypographyText type="intro-text">
+        			$title
+        		</TypographyText>
+        		<TypographyText type="intro-text">
+        			$year
+        		</TypographyText>
+        	</TitleBar>
+          """)
+    authors match {
+      case "" =>
+      case _: String => {
+        xmlBuilder.append(s"""
+            <TypographyText type="intro-text">
+        			$authors ${hasField(publisher, "|")}
+        		</TypographyText>""")
+      }
+    }
+
+    xmlBuilder.append(s"""
+    <TypographyText type="intro-text">
+      ${hasField(journal, "Journal:")} 
+      ${hasField(
+      pages,
+      "Pages:",
+      ","
+    )} 
+      ${hasField(
+      volumes,
+      "Volumes:",
+      ","
+    )}
+      </TypographyText>""")
+
+    xmlBuilder.append(s"""</PublicationListItem>""")
+    xmlBuilder.result
   }
   // Table Structure
 
@@ -452,7 +513,10 @@ object FacultyProfile {
 
     val xmlStringForResearch: StringBuilder = new StringBuilder
     val projectList = utils.getListFromResponse(jsonResult, "project")
+    val papersList = utils.getListFromResponse(jsonResult, "paper")
+
     var xmlStringOfProjects = ""
+    var xmlStringOfPapers = ""
 
     for (project <- projectList) {
       val projectMap = utils.getMapFromAny(project)
@@ -478,11 +542,30 @@ object FacultyProfile {
       )
       xmlStringOfProjects += xmlListItem
     }
+    for (paper <- papersList) {
+      val paperMap = utils.getMapFromAny(paper)
+      val title: String = utils.getStringFromResponse(paperMap, "title")
+      val journal: String = utils.getStringFromResponse(paperMap, "journal")
+      val authors: String = utils.getStringFromResponse(paperMap, "authors")
+      val publisher: String = utils.getStringFromResponse(paperMap, "publisher")
+      val year: String = utils.getStringFromResponse(paperMap, "year")
+      val pages: String = utils.getStringFromResponse(paperMap, "pages")
+      val volumes: String = utils.getStringFromResponse(paperMap, "volumes")
+      xmlStringOfPapers += getPublicationListItemXML5(
+        year,
+        title,
+        authors,
+        publisher,
+        journal,
+        pages,
+        volumes
+      )
+    }
 
     xmlStringOfProjects = getProjectTableXML("Projects", xmlStringOfProjects)
-
+    xmlStringOfPapers = getPublicationListXML("Papers", xmlStringOfPapers)
     if (!projectList.isEmpty) xmlStringForResearch.append(xmlStringOfProjects)
-
+    if (!papersList.isEmpty) xmlStringForResearch.append(xmlStringOfPapers)
     //TODO: book, paper, collaboration --> what are the different fields to be shown in the table
 
     if (xmlStringForResearch.length() > 0)
