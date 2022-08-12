@@ -27,7 +27,7 @@ def transpiler_view():
             --write-stdout \
             -i \'{CODEBASE_PATH}{params['input_path']}\' \
             -c \'{params['transpiler_components_path']}\' \
-               -m \'{params['menu']}\' ",
+               -m \'{params['menu']}\' --header {params['header']}",
                                     stdout=subprocess.PIPE, shell=True,
                                     cwd=params['transpiler_path']
                                     )
@@ -43,7 +43,7 @@ def transpiler_view():
             -i \'{CODEBASE_PATH}{params['input_path']}\' \
             -o \'{CODEBASE_PATH}{params['output_path']}\' \
             -c \'{params['transpiler_components_path']}\' \
-                 -m \'{params['menu']}\'",
+                 -m \'{params['menu']}\' --header {params['header']}",
                                     stdout=subprocess.PIPE, shell=True,
                                     cwd=params['transpiler_path']
                                     )

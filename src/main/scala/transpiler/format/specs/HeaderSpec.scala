@@ -17,10 +17,9 @@ class Header(val headerURL: String) extends LeafNodeComponent("") {
 }
 
 object Header {
-  def parseNode(xmlNode: xml.Node): Header = {
-
+  def parseNode(xmlNode: xml.Node, header: String): Header = {
     return new Header(
-      utils.getAttrib(xmlNode, "header-url")
+      header
     )
 
   }
