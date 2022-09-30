@@ -40,6 +40,13 @@ object FacultyList {
         case "false" => false
       }
 
+      val show_ex_faculty: Boolean =
+      utils.getAttrib(xmlNode, "show_ex_faculty") match {
+        case "true"  => true
+        case ""      => false
+        case "false" => false
+      }
+
     val response: Map[String, Any] =
       utils.getDataFromApi(
         s"faculty_list/",
@@ -49,9 +56,8 @@ object FacultyList {
 
     val activeFaculty = utils.getListFromResponse(response, "activeFaculty")
     val retiredFaculty = utils.getListFromResponse(response, "retiredFaculty")
-    var activeXMLString: StringBuilder = new StringBuilder
+    val exFaculty = utils.getListFromResponse(response, "exFaculty")
     var titleBarXMLString: StringBuilder = new StringBuilder
-    var retiredXMLString: StringBuilder = new StringBuilder
 
     var children: Seq[ParentNodeComponent] = Seq()
 
@@ -74,6 +80,20 @@ object FacultyList {
         </FlexBox>
         """
     }
+
+    if (show_ex_faculty) {
+      xmlString = xmlString + s"""
+        <TitleBar>
+            <TypographyText type="section-heading">
+                Ex Faculty
+            </TypographyText>
+        </TitleBar>
+        <FlexBox>
+            ${facultyXMLString(exFaculty)}
+        </FlexBox>
+      """
+    }
+
     xmlString = xmlString +
       """
     </FullWidthContainer>
