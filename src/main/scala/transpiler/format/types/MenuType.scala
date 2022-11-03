@@ -62,9 +62,10 @@ class MenuType(
   def writeContact(): Unit = {
     return ioWriter.puts(s"""
        <ul class="contact">
-        <li><a href="#">Calendar</a></li>
-        <li><a href="#">Contact Us</a></li>
-        <li><a href="#">Directory</a></li>
+        <li><a href="https://iitr.ac.in/calendar/">Calendar</a></li>
+        <li><a href="https://iitr.ac.in/Institute/Contact%20Us.html">Contact Us</a></li>
+        <li><a href="https://iitr.ac.in/support/td/">Directory</a></li>
+        <li><a href="https://newwebmail.iitr.ac.in/">Webmail</a></li>
        </ul>
       """)
   }
