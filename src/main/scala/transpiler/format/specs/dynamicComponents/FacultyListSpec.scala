@@ -60,7 +60,6 @@ object FacultyList {
     var titleBarXMLString: StringBuilder = new StringBuilder
 
     var children: Seq[ParentNodeComponent] = Seq()
-
     var xmlString: String = s"""
     <FullWidthContainer>
         <FlexBox>
@@ -76,7 +75,7 @@ object FacultyList {
             </TypographyText>
         </TitleBar>
         <FlexBox>
-            ${facultyXMLString(retiredFaculty)}
+            ${retiredFacultyXMLString(retiredFaculty)}
         </FlexBox>
         """
     }
@@ -89,7 +88,7 @@ object FacultyList {
             </TypographyText>
         </TitleBar>
         <FlexBox>
-            ${facultyXMLString(exFaculty)}
+            ${exFacultyXMLString(exFaculty)}
         </FlexBox>
       """
     }
@@ -177,6 +176,56 @@ object FacultyList {
 
     return xmlString.result()
   }
+  def retiredFacultyCardXMLTemplate(
+      data: Array[String]
+  ): String = {
+    val xmlString = new StringBuilder
+
+    xmlString.append(
+      s"""<FacultyCard>
+        <Image src="https://channeli.in/${data(0)}"></Image>
+        <Info>
+            <TypographyText type="intro-text">${data(1)}</TypographyText>
+            <TypographyText type="intro-text-light">${data(2)}</TypographyText>
+            <TypographyText type="intro-text">${data(4)}</TypographyText>
+            <Icon data-icon="email"></Icon>
+            <TypographyText type="intro-text"></TypographyText>
+            <Icon data-icon="location">Blah</Icon>
+            <TypographyText type="intro-text"></TypographyText>
+            <Icon data-icon="phone"></Icon>
+        </Info>
+        <Description>${data(6)}</Description>
+        <TextLink link="${data(3)}">READ MORE</TextLink>
+        </FacultyCard>"""
+    )
+
+    return xmlString.result()
+  }
+  def exFacultyCardXMLTemplate(
+      data: Array[String]
+  ): String = {
+    val xmlString = new StringBuilder
+
+    xmlString.append(
+      s"""<FacultyCard>
+        <Image src="https://channeli.in/${data(0)}"></Image>
+        <Info>
+            <TypographyText type="intro-text">${data(1)}</TypographyText>
+            <TypographyText type="intro-text-light">${data(2)}</TypographyText>
+            <TypographyText type="intro-text"></TypographyText>
+            <Icon data-icon="email"></Icon>
+            <TypographyText type="intro-text"></TypographyText>
+            <Icon data-icon="location">Blah</Icon>
+            <TypographyText type="intro-text"></TypographyText>
+            <Icon data-icon="phone"></Icon>
+        </Info>
+        <Description>${data(6)}</Description>
+        <TextLink link="${data(3)}">READ MORE</TextLink>
+        </FacultyCard>"""
+    )
+
+    return xmlString.result()
+  }
   def facultyXMLString(
       list: List[Any]
   ): StringBuilder = {
@@ -187,6 +236,35 @@ object FacultyList {
         var facMap = utils.getMapFromAny(faculty)
         val cardData: Array[String] = getDataForCard(facMap)
         xmlString.append(facultyCardXMLTemplate(cardData))
+      }
+    }
+    xmlString
+  }
+  def retiredFacultyXMLString(
+      list: List[Any]
+  ): StringBuilder = {
+
+    var xmlString: StringBuilder = new StringBuilder
+    list.foreach { faculty =>
+      {
+        var facMap = utils.getMapFromAny(faculty)
+        val cardData: Array[String] = getDataForCard(facMap)
+        xmlString.append(retiredFacultyCardXMLTemplate(cardData))
+      }
+    }
+    
+    xmlString
+  }
+  def exFacultyXMLString(
+      list: List[Any]
+  ): StringBuilder = {
+
+    var xmlString: StringBuilder = new StringBuilder
+    list.foreach { faculty =>
+      {
+        var facMap = utils.getMapFromAny(faculty)
+        val cardData: Array[String] = getDataForCard(facMap)
+        xmlString.append(exFacultyCardXMLTemplate(cardData))
       }
     }
     xmlString
