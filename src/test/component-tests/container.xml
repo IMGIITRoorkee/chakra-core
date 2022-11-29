@@ -1,4 +1,6 @@
 <EightyTwentyContainer>
-            <FirstContainer activeKeyword="eightytwenty" vertical-alignment="center"></FirstContainer>
-            <SecondContainer activeKeyword="eightytwenty" vertical-alignment="center"></SecondContainer>
-        </EightyTwentyContainer>
+	<FirstContainer activeKeyword="eightytwenty" vertical-alignment="center">
+	</FirstContainer>
+	<SecondContainer activeKeyword="eightytwenty" vertical-alignment="center">
+	</SecondContainer>
+</EightyTwentyContainer>

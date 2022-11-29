@@ -1,15 +1,48 @@
-<FacultyCard>
-    <Image src="some_src"></Image>
-    <Info>
-        <TypographyText type='intro-text'>Name</TypographyText>
-        <TypographyText type='intro-text'>Email</TypographyText>
-        <Icon data-icon="email"></Icon>
-        <TypographyText type='intro-text'>Blah</TypographyText>
-        <Icon data-icon="location">Blah</Icon>
-        <TypographyText type='intro-text'>Blah</TypographyText>
-        <Icon data-icon="phone"></Icon>
-        <TypographyText type='intro-text'>Blah</TypographyText>
-    </Info>
-    <Description>Description</Description>
-    <TextLink link="#">READ MORE</TextLink>
-</FacultyCard>
+<FacultyProfCard>
+	<TwentyEightyContainer>
+		<FirstContainer>
+			<Image title="" src="https://channeli.in$imageSrc">
+			</Image>
+		</FirstContainer>
+		<SecondContainer>
+			<Button link="#">
+				Download Resume
+			</Button>
+			<Description>
+				$interests
+			</Description>
+			<Info>
+				<IconTypography>
+					<Icon data-icon="email">
+					</Icon>
+					<TypographyText type="one-liner-captions">
+						$email
+					</TypographyText>
+				</IconTypography>
+				<IconTypography>
+					<Icon data-icon="location">
+					</Icon>
+					<TypographyText type="intro-text">
+						$location
+					</TypographyText>
+				</IconTypography>
+			</Info>
+			<Info>
+				<IconTypography>
+					<Icon data-icon="phone">
+					</Icon>
+					<TypographyText type="intro-text">
+						$phone
+					</TypographyText>
+				</IconTypography>
+				<IconTypography>
+					<Icon data-icon="web_logo">
+					</Icon>
+					<TypographyText type="intro-text" link="$website">
+						$website
+					</TypographyText>
+				</IconTypography>
+			</Info>
+		</SecondContainer>
+	</TwentyEightyContainer>
+</FacultyProfCard>

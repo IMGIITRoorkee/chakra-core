@@ -164,7 +164,40 @@ object FacultyProfile {
 		</PublicationList>
         """
   }
-
+  def getBooksListXML(
+    isbn_code: String,
+    contributions: String,
+    editors: String
+  ): String = {
+    val xmlBuilder: StringBuilder = new StringBuilder
+    xmlBuilder.append(s"""
+        <PublicationListItem>
+        	<TitleBar>
+        		<TypographyText type="intro-text">
+        			$contributions
+        		</TypographyText>
+        		${hasField(
+              isbn_code,
+              s"""
+                <TypographyText type="intro-text">
+        			    ISBN: $isbn_code
+        		    </TypographyText>
+              """
+            )}
+        	</TitleBar>
+          """)
+    editors match {
+      case "" =>
+      case _: String => {
+        xmlBuilder.append(s"""
+            <TypographyText type="intro-text">
+        			$editors
+        		</TypographyText>""")
+      }
+    }
+    xmlBuilder.append(s"""</PublicationListItem>""")
+    xmlBuilder.result
+  }
   // publication list item types
   def hasField(
       value: String,
@@ -514,9 +547,11 @@ object FacultyProfile {
     val xmlStringForResearch: StringBuilder = new StringBuilder
     val projectList = utils.getListFromResponse(jsonResult, "project")
     val papersList = utils.getListFromResponse(jsonResult, "paper")
+    val booksList = utils.getListFromResponse(jsonResult, "book")
 
     var xmlStringOfProjects = ""
     var xmlStringOfPapers = ""
+    var xmlStringOfBooks = ""
 
     for (project <- projectList) {
       val projectMap = utils.getMapFromAny(project)
@@ -561,11 +596,24 @@ object FacultyProfile {
         volumes
       )
     }
+    for (book <- booksList) {
+      val bookMap = utils.getMapFromAny(book)
+      val editors: String = utils.getStringFromResponse(bookMap, "editors")
+      val contributions: String = utils.getStringFromResponse(bookMap, "contribution")
+      val isbnCode: String = utils.getStringFromResponse(bookMap, "isbnCode")
+      xmlStringOfBooks += getBooksListXML(
+        isbnCode,
+        contributions,
+        editors
+      )
+    }
 
     xmlStringOfProjects = getProjectTableXML("Projects", xmlStringOfProjects)
     xmlStringOfPapers = getPublicationListXML("Papers", xmlStringOfPapers)
+    xmlStringOfBooks = getPublicationListXML("Books", xmlStringOfBooks)
     if (!projectList.isEmpty) xmlStringForResearch.append(xmlStringOfProjects)
     if (!papersList.isEmpty) xmlStringForResearch.append(xmlStringOfPapers)
+    if (!booksList.isEmpty) xmlStringForResearch.append(xmlStringOfBooks)
     //TODO: book, paper, collaboration --> what are the different fields to be shown in the table
 
     if (xmlStringForResearch.length() > 0)
