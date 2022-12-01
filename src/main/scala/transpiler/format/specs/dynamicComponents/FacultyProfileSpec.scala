@@ -165,36 +165,52 @@ object FacultyProfile {
         """
   }
   def getBooksListXML(
-    isbn_code: String,
+    isbnCode: String,
     contributions: String,
-    editors: String
+    editors: String,
+    title: String,
+    year: String,
+    publisher: String,
+    pages: String,
+    volumes: String,
+    authors: String,
   ): String = {
     val xmlBuilder: StringBuilder = new StringBuilder
     xmlBuilder.append(s"""
         <PublicationListItem>
         	<TitleBar>
         		<TypographyText type="intro-text">
-        			$contributions
+        			$title
         		</TypographyText>
-        		${hasField(
-              isbn_code,
-              s"""
-                <TypographyText type="intro-text">
-        			    ISBN: $isbn_code
-        		    </TypographyText>
-              """
-            )}
+        		<TypographyText type="intro-text">
+        			${hasField(year, "Year:", ",")} ${hasField(isbnCode, "ISBN:")}
+        		</TypographyText>
         	</TitleBar>
           """)
-    editors match {
+    authors match {
       case "" =>
       case _: String => {
         xmlBuilder.append(s"""
             <TypographyText type="intro-text">
-        			$editors
+        			$authors ${hasField(publisher, "|")}
         		</TypographyText>""")
       }
     }
+
+    xmlBuilder.append(s"""
+    <TypographyText type="intro-text">
+      ${hasField(contributions, "Contribution:", ",")} 
+      ${hasField(
+      pages,
+      "Pages:",
+      ","
+    )} 
+      ${hasField(
+      volumes,
+      "Volumes:",
+    )}
+      </TypographyText>""")
+
     xmlBuilder.append(s"""</PublicationListItem>""")
     xmlBuilder.result
   }
@@ -207,7 +223,7 @@ object FacultyProfile {
     value match {
       case "" => ""
       case _: String => {
-        identifier + " " + seperator + " " + value
+        identifier + " " + value + " " + seperator
       }
     }
   }
@@ -374,6 +390,7 @@ object FacultyProfile {
       website: String,
       resume: String
   ): String = {
+    val modifiedEmail = email.replace("@", "[at]")
     s"""
     <FacultyProfCard>
 	<TwentyEightyContainer>
@@ -396,7 +413,7 @@ object FacultyProfile {
 					<Icon data-icon="email">
 					</Icon>
 					<TypographyText type="intro-text" link="mailto: $email">
-						$email
+						$modifiedEmail
 					</TypographyText>
 				</IconTypography>
 				<IconTypography>
@@ -601,10 +618,22 @@ object FacultyProfile {
       val editors: String = utils.getStringFromResponse(bookMap, "editors")
       val contributions: String = utils.getStringFromResponse(bookMap, "contribution")
       val isbnCode: String = utils.getStringFromResponse(bookMap, "isbnCode")
+      val authors: String = utils.getStringFromResponse(bookMap, "authors")
+      val publisher: String = utils.getStringFromResponse(bookMap, "publisher")
+      val year: String = utils.getStringFromResponse(bookMap, "year")
+      val pages: String = utils.getStringFromResponse(bookMap, "pages")
+      val volumes: String = utils.getStringFromResponse(bookMap, "volumes")
+      val title: String = utils.getStringFromResponse(bookMap, "title")
       xmlStringOfBooks += getBooksListXML(
-        isbnCode,
-        contributions,
-        editors
+        isbnCode=isbnCode,
+        contributions=contributions,
+        editors=editors,
+        title=title,
+        year=year,
+        publisher=publisher,
+        pages=pages,
+        volumes=volumes,
+        authors=authors,
       )
     }
 
