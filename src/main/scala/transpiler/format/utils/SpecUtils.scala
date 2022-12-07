@@ -29,7 +29,8 @@ object SpecUtils {
       "social-icon.js",
       "color_change.js",
       "header.js",
-      "menu.js"
+      "menu.js",
+      "search.js"
     )
 
   def importJS(jsFiles: ListSet[String]): Unit = {
