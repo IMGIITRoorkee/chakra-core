@@ -13,7 +13,11 @@ class TypographyTextType(cssClasses: List[String], id: String = "")
     component match {
       case typographySpec: TypographyText => {
         if (typographySpec.link.equals("")) {
-          super.writeHeader(component)
+          ioWriter.puts(
+            s"<$htmlTag class=\"${cssClasses
+              .filter(p => p != null && !p.equals(""))
+              .mkString(" ")} ${typographySpec.alignment}\" >"
+          )
         } else {
           ioWriter.puts(
             s"<$htmlTag class=\"${cssClasses
