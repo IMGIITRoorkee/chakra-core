@@ -839,9 +839,13 @@ object FacultyProfile {
       utils.getListFromResponse(jsonResult, "eventConferences")
     val eventGuestLecturesList =
       utils.getListFromResponse(jsonResult, "eventGuestLectures")
+    val eventSeminarsList =
+      utils.getListFromResponse(jsonResult, "eventSeminars")
+    val eventInvitationList = 
+      utils.getListFromResponse(jsonResult, "eventInvitation")
 
     val eventList =
-      eventShortTermCoursesList ++ eventConferencesList ++ eventGuestLecturesList
+      eventShortTermCoursesList ++ eventConferencesList ++ eventGuestLecturesList ++ eventSeminarsList ++ eventInvitationList
 
     val visitList = utils.getListFromResponse(jsonResult, "visit")
 
