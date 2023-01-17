@@ -112,7 +112,7 @@ object FacultyList {
       utils.getMapFromResponse(jsonResult, "contactInformation")
     )
     val email =
-      utils.getStringFromResponse(contactMap, "instituteWebmailAddress")
+      utils.getStringFromResponse(contactMap, "instituteWebmailAddress").replace("@", "[at]")
     val phone = getPhoneNumber(contactMap)
     val designation = utils.getStringFromResponse(jsonResult, "designation")
     val profileLink =
