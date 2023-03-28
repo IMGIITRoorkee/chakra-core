@@ -844,8 +844,10 @@ object FacultyProfile {
     val eventInvitationList = 
       utils.getListFromResponse(jsonResult, "eventInvitation")
 
-    val eventList =
+    var eventList =
       eventShortTermCoursesList ++ eventConferencesList ++ eventGuestLecturesList ++ eventSeminarsList ++ eventInvitationList
+
+    eventList = eventList.map(eventMap => (utils.getStringFromResponse(utils.getMapFromAny(eventMap), "priority").toInt, eventMap)).sortBy(_._1).map(_._2)
 
     val visitList = utils.getListFromResponse(jsonResult, "visit")
 
