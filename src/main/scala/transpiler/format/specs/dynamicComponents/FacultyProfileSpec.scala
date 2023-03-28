@@ -765,7 +765,7 @@ object FacultyProfile {
     val doctorateList =
       utils.getListFromResponse(jsonResult, "supervisionDoctorate")
 
-    val scholarList = utils.getListFromResponse(jsonResult, "associateScholars")
+    val scholarList = utils.getListFromResponse(jsonResult, "associatescholar")
 
     var xmlStringOfDoctorates = ""
     var xmlStringOfScholars = ""
