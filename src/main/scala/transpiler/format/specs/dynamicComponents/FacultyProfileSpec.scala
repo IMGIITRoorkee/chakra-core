@@ -385,7 +385,7 @@ object FacultyProfile {
       imageSrc: String,
       interests: String,
       email: String,
-      location: String,
+      location: String = "--",
       phone: String,
       website: String,
       resume: String
@@ -466,7 +466,7 @@ object FacultyProfile {
       website = utils.getStringFromResponse(jsonResult, "personalWebsite"),
       resume =
         s"https://channeli.in/${utils.getStringFromResponse(jsonResult, "resume")}",
-      location = "--"
+      location = utils.getStringFromResponse(jsonResult, "address")
     )
   }
 
