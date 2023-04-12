@@ -123,7 +123,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         Body.parseNode(xmlNode, children, innerText)
       case "Image" => Image.parseNode(xmlNode)
       case "FluidImage" =>
-        FluidImage.parseNode(xmlNode)
+        FluidImage.parseNode(xmlNode, children)
       case "Icon"       => Icon.parseNode(xmlNode)
       case "SocialIcon" => SocialIcon.parseNode(xmlNode)
       case "SocialIconContainer" =>

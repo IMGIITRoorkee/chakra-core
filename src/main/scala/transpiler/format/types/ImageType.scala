@@ -1,7 +1,7 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
-import transpiler.format.specs.{Component, ImageSpec, Icon}
+import transpiler.format.specs.{Component, ImageSpec, FluidImageSpec, Icon}
 import transpiler.format.CustomException
 import transpiler.format.specs.SocialIcon
 
@@ -23,6 +23,21 @@ class ImageType(cssClasses: List[String])
     ioWriter.dec
   }
 }
+class FluidImageType(cssClasses: List[String])
+    extends RawType(cssClasses) {
+
+      override def writeHeader(component: Component) = {
+        super.writeHeader(component)
+        ioWriter.inc
+        component match {
+          case fluidSpec: FluidImageSpec => 
+            ioWriter.puts(
+              s"<img src=\"${fluidSpec.src}\" alt=\"${fluidSpec.alt}\" />"
+            )
+        }
+        ioWriter.dec
+      }
+    }
 
 class IconType(cssClasses: List[String]) extends RawType(cssClasses) {
 

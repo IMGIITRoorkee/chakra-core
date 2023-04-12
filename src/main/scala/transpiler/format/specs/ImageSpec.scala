@@ -41,20 +41,24 @@ object Image {
   }
 }
 
-class FluidImage(innerText: String, src: String, alt: String)
-    extends ImageSpec(innerText, src, alt) {
+abstract class FluidImageSpec(innerText: String, val src: String, val alt: String, children: Seq[Component])
+    extends ParentNodeComponent(children) {}
+class FluidImage(innerText: String, src: String, alt: String, children: Seq[Component])
+    extends FluidImageSpec(innerText, src, alt, children) {
 
   override def componentName: String = "FluidImage"
 
   override def rawType: Option[RawType] = Some(
-    new ImageType(getCSSClasses(config.getCSSClasses(componentName)))
+    new FluidImageType(getCSSClasses(config.getCSSClasses(componentName)))
   )
+
+  override def validChildren = Seq("TypographyText")
 
 }
 
 object FluidImage {
 
-  def parseNode(xmlNode: xml.Node): FluidImage = {
+  def parseNode(xmlNode: xml.Node, children: Seq[Component]): FluidImage = {
 
     var src = utils.getAttrib(xmlNode, "src")
     if (utils.replaceAssets == true) {
@@ -67,7 +71,8 @@ object FluidImage {
     return new FluidImage(
       "",
       src,
-      utils.getAttrib(xmlNode, "alt", "There is an image here")
+      utils.getAttrib(xmlNode, "alt", "There is an image here"),
+      children
     )
 
   }
