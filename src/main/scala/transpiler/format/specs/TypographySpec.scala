@@ -48,6 +48,7 @@ class TypographyText(
     Seq(
       "section-heading",
       "sub-heading",
+      "sub-heading-blue",
       "intro-text",
       "one-liner-captions",
       "intro-text-light"

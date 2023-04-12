@@ -156,7 +156,7 @@ object FacultyProfile {
   ): String = {
     return s"""
     <TitleBar>
-			<TypographyText type="sub-heading" id="${title
+			<TypographyText type="sub-heading-blue" id="${title
       .toLowerCase()
       .replace(" ", "")}">
       $title
