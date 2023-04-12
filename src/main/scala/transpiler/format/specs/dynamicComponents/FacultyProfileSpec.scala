@@ -125,7 +125,7 @@ object FacultyProfile {
   ): String = {
     return s"""
     <TitleBar>
-			<TypographyText type="sub-heading" id="${heading
+			<TypographyText type="sub-heading-blue" id="${heading
       .toLowerCase()
       .replace(" ", "")}">
         $heading
@@ -331,7 +331,7 @@ object FacultyProfile {
     val xmlString = new StringBuilder
     xmlString.append(s"""
         <TitleBar>
-          <TypographyText type="sub-heading" id="${title
+          <TypographyText type="sub-heading-blue" id="${title
       .toLowerCase()
       .replace(" ", "")}">
             $title
@@ -438,7 +438,7 @@ object FacultyProfile {
 					</TypographyText>
 				</IconTypography>
 				<IconTypography>
-					<Icon data-icon="web_logo">
+					<Icon data-icon="website">
 					</Icon>
 					<TypographyText type="intro-text" link="$website">
 						$website
