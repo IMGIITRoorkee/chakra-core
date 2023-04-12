@@ -16,6 +16,7 @@ class FacultyProfileType(cssClasses: List[String]) extends RawType(cssClasses) {
             <div class="vertical-list">
                 <div class="vertical-list-head ui sub-heading" id="1" onclick="head_click(this.id)">Biosketch</div>
                 <div class="vertical-list-nest">
+                <div class = "ui one-liner-captions" onclick="content_click(this.id)">Interests</div>
                 <div class="ui one-liner-captions" onclick="content_click(this.id)">Educational
                         Details</div>
                 <div class="ui one-liner-captions" onclick="content_click(this.id)">Professional

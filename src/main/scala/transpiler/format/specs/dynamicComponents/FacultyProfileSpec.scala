@@ -387,6 +387,8 @@ object FacultyProfile {
   def getProfileXMLString(
       imageSrc: String,
       interests: String,
+      fullName: String,
+      designation: String,
       email: String,
       location: String = "--",
       phone: String,
@@ -406,10 +408,10 @@ object FacultyProfile {
 				Download Resume
 			</Button>
 			<TypographyText type="intro-text">
-				Interests
+				$fullName
 			</TypographyText>
 			<Description>
-				$interests
+				$designation
 			</Description>
 			<Info>
 				<IconTypography>
@@ -464,6 +466,8 @@ object FacultyProfile {
       imageSrc = utils.getStringFromResponse(jsonResult, "displayPicture"),
       interests =
         getFacultyInterests(utils.getListFromResponse(jsonResult, "interest")),
+      fullName = utils.getStringFromResponse(jsonResult, "fullName"),
+      designation = utils.getStringFromResponse(jsonResult, "designation"),
       email = email,
       phone = phone,
       website = utils.getStringFromResponse(jsonResult, "personalWebsite"),
@@ -479,6 +483,8 @@ object FacultyProfile {
   ): String = {
     val xmlStringForBioSketch: StringBuilder = new StringBuilder
 
+    val interests = getFacultyInterests(utils.getListFromResponse(jsonResult, "interest"))
+
     val educationList = utils.getListFromResponse(jsonResult, "education")
 
     val professionalBackgroundList =
@@ -490,6 +496,17 @@ object FacultyProfile {
     var xmlStringOfEducation = ""
     var xmlStringOfProfessionalBackground = ""
     var xmlStringOfOtherResponsibilities = ""
+    var xmlStringOfInterests = s"""
+    <TypographyText type="intro-text">
+				$interests
+		</TypographyText>
+    """
+
+    xmlStringOfInterests = getPublicationListXML("Interests", xmlStringOfInterests)
+
+    xmlStringForBioSketch.append(xmlStringOfInterests)
+    
+    
 
     for (edu <- educationList) {
       val eduMap = utils.getMapFromAny(edu)
