@@ -15,6 +15,10 @@ class ImageType(cssClasses: List[String])
     super.writeHeader(component)
     ioWriter.inc
     component match {
+      case fluidSpec: FluidImageSpec => 
+            ioWriter.puts(
+              s"<img src=\"${fluidSpec.src}\" alt=\"${fluidSpec.alt}\" />"
+            )
       case imageSpec: ImageSpec =>
         ioWriter.puts(
           s"<img src=\"${imageSpec.src}\" alt=\"${imageSpec.alt}\" />"
@@ -23,21 +27,6 @@ class ImageType(cssClasses: List[String])
     ioWriter.dec
   }
 }
-class FluidImageType(cssClasses: List[String])
-    extends RawType(cssClasses) {
-
-      override def writeHeader(component: Component) = {
-        super.writeHeader(component)
-        ioWriter.inc
-        component match {
-          case fluidSpec: FluidImageSpec => 
-            ioWriter.puts(
-              s"<img src=\"${fluidSpec.src}\" alt=\"${fluidSpec.alt}\" />"
-            )
-        }
-        ioWriter.dec
-      }
-    }
 
 class IconType(cssClasses: List[String]) extends RawType(cssClasses) {
 

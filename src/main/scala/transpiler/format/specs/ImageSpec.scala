@@ -49,7 +49,7 @@ class FluidImage(innerText: String, src: String, alt: String, children: Seq[Comp
   override def componentName: String = "FluidImage"
 
   override def rawType: Option[RawType] = Some(
-    new FluidImageType(getCSSClasses(config.getCSSClasses(componentName)))
+    new ImageType(getCSSClasses(config.getCSSClasses(componentName)))
   )
 
   override def validChildren = Seq("TypographyText")
