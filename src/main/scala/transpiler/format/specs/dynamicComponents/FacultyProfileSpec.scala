@@ -28,6 +28,9 @@ class FacultyProfile(
 
 object FacultyProfile {
 
+  var hasPapers:Boolean = false
+  var hasBooks:Boolean = false
+
   def parseNode(
       xmlNode: xml.Node
   ): FacultyProfile = {
@@ -563,12 +566,17 @@ object FacultyProfile {
 
     val xmlStringForResearch: StringBuilder = new StringBuilder
     val projectList = utils.getListFromResponse(jsonResult, "project")
-    val papersList = utils.getListFromResponse(jsonResult, "paper")
+    val publicationsList = utils.getListFromResponse(jsonResult, "paper")
     val booksList = utils.getListFromResponse(jsonResult, "book")
+    val miscellaneousList = utils.getListFromResponse(jsonResult, "miscellaneous")
 
     var xmlStringOfProjects = ""
-    var xmlStringOfPapers = ""
+    var xmlStringOfPublications = ""
     var xmlStringOfBooks = ""
+    var xmlStringOfMiscellaneous = ""
+
+
+    
 
     for (project <- projectList) {
       val projectMap = utils.getMapFromAny(project)
@@ -594,7 +602,7 @@ object FacultyProfile {
       )
       xmlStringOfProjects += xmlListItem
     }
-    for (paper <- papersList) {
+    for (paper <- publicationsList) {
       val paperMap = utils.getMapFromAny(paper)
       val title: String = utils.getStringFromResponse(paperMap, "title")
       val journal: String = utils.getStringFromResponse(paperMap, "journal")
@@ -603,7 +611,7 @@ object FacultyProfile {
       val year: String = utils.getStringFromResponse(paperMap, "year")
       val pages: String = utils.getStringFromResponse(paperMap, "pages")
       val volumes: String = utils.getStringFromResponse(paperMap, "volumes")
-      xmlStringOfPapers += getPublicationListItemXML5(
+      xmlStringOfPublications += getPublicationListItemXML5(
         year,
         title,
         authors,
@@ -638,13 +646,59 @@ object FacultyProfile {
     }
 
     xmlStringOfProjects = getProjectTableXML("Projects", xmlStringOfProjects)
-    xmlStringOfPapers = getPublicationListXML("Papers", xmlStringOfPapers)
+    xmlStringOfPublications = getPublicationListXML("Publications", xmlStringOfPublications)
     xmlStringOfBooks = getPublicationListXML("Books", xmlStringOfBooks)
+
     if (!projectList.isEmpty) xmlStringForResearch.append(xmlStringOfProjects)
-    if (!papersList.isEmpty) xmlStringForResearch.append(xmlStringOfPapers)
-    if (!booksList.isEmpty) xmlStringForResearch.append(xmlStringOfBooks)
+    if (!publicationsList.isEmpty) {
+      hasPapers = true
+      xmlStringForResearch.append(xmlStringOfPublications)
+    }
+    if (!booksList.isEmpty) {
+      hasBooks = true
+      xmlStringForResearch.append(xmlStringOfBooks)
+    }
     //TODO: book, paper, collaboration --> what are the different fields to be shown in the table
 
+    if(!hasPapers){
+      miscellaneousList.foreach { nodeMap =>
+        {
+          val miscellaneousMap = utils.getMapFromAny(nodeMap)
+          val heading = utils.getStringFromResponse(miscellaneousMap, "heading")
+          val description = utils
+            .getStringFromResponse(miscellaneousMap, "description")
+
+          if(heading.equals("Refereed Journal Papers")){
+            xmlStringOfMiscellaneous += getBase64edContent(
+              "Publications",
+              new String(Base64.getEncoder().encode(description.getBytes()))
+            )
+          }
+
+        }
+      }
+    }
+    if(!hasBooks){
+      miscellaneousList.foreach { nodeMap =>
+        {
+          val miscellaneousMap = utils.getMapFromAny(nodeMap)
+          val heading = utils.getStringFromResponse(miscellaneousMap, "heading")
+          val description = utils
+            .getStringFromResponse(miscellaneousMap, "description")
+
+          if(heading.equals("Books Authored")){
+            xmlStringOfMiscellaneous += getBase64edContent(
+              "Books",
+              new String(Base64.getEncoder().encode(description.getBytes()))
+            )
+          }
+
+        }
+      }
+    }
+    if(!xmlStringOfMiscellaneous.isEmpty()){
+      xmlStringForResearch.append(xmlStringOfMiscellaneous)
+    }
     if (xmlStringForResearch.length() > 0)
       getCurrentContentXMLString(
         "Research",
@@ -888,10 +942,12 @@ object FacultyProfile {
         val description = utils
           .getStringFromResponse(miscellaneousMap, "description")
 
-        xmlStringOfMiscellaneous += getBase64edContent(
-          heading,
-          new String(Base64.getEncoder().encode(description.getBytes()))
-        )
+        if((!heading.equals("Refereed Journal Papers") || hasPapers) && (!heading.equals("Books Authored") || hasBooks)){
+          xmlStringOfMiscellaneous += getBase64edContent(
+            heading,
+            new String(Base64.getEncoder().encode(description.getBytes()))
+          )
+        }
 
       }
     }
