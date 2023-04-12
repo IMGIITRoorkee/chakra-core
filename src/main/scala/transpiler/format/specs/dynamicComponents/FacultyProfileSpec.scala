@@ -495,7 +495,6 @@ object FacultyProfile {
 
     var xmlStringOfEducation = ""
     var xmlStringOfProfessionalBackground = ""
-    var xmlStringOfOtherResponsibilities = ""
     var xmlStringOfInterests = s"""
     <TypographyText type="intro-text">
 				$interests
@@ -548,23 +547,6 @@ object FacultyProfile {
 
     if (!professionalBackgroundList.isEmpty)
       xmlStringForBioSketch.append(xmlStringOfProfessionalBackground)
-
-    for (multiplePost <- otherResponsibilitiesList) {
-      val multiplePostMap = utils.getMapFromAny(multiplePost)
-      val xmlListItem: String = getModifiedPublicationListItemXML3(
-        startDate = utils.getStringFromResponse(multiplePostMap, "startDate"),
-        endDate = getEndDate(multiplePostMap),
-        organisation = utils.getStringFromResponse(multiplePostMap, "position"),
-        position = utils.getStringFromResponse(multiplePostMap, "organisation")
-      )
-      xmlStringOfOtherResponsibilities += xmlListItem
-    }
-    xmlStringOfOtherResponsibilities = getPublicationListXML(
-      "Administrative Positions",
-      xmlStringOfOtherResponsibilities
-    )
-    if (!otherResponsibilitiesList.isEmpty)
-      xmlStringForBioSketch.append(xmlStringOfOtherResponsibilities)
 
     if (xmlStringForBioSketch.length() > 0)
       getCurrentContentXMLString(
@@ -925,9 +907,13 @@ object FacultyProfile {
     val miscellaneousList =
       utils.getListFromResponse(jsonResult, "miscellaneous")
 
+    val otherResponsibilitiesList =
+      utils.getListFromResponse(jsonResult, "multiplePosts")
+
     var xmlStringOfEvents = ""
     var xmlStringOfVisits = ""
     var xmlStringOfMiscellaneous = ""
+    var xmlStringOfOtherResponsibilities = ""
 
     for (event <- eventList) {
 
@@ -969,6 +955,22 @@ object FacultyProfile {
       }
     }
 
+    for (multiplePost <- otherResponsibilitiesList) {
+      val multiplePostMap = utils.getMapFromAny(multiplePost)
+      val xmlListItem: String = getModifiedPublicationListItemXML3(
+        startDate = utils.getStringFromResponse(multiplePostMap, "startDate"),
+        endDate = getEndDate(multiplePostMap),
+        organisation = utils.getStringFromResponse(multiplePostMap, "position"),
+        position = utils.getStringFromResponse(multiplePostMap, "organisation")
+      )
+      xmlStringOfOtherResponsibilities += xmlListItem
+    }
+    xmlStringOfOtherResponsibilities = getPublicationListXML(
+      "Administrative Positions",
+      xmlStringOfOtherResponsibilities
+    )
+
+
     xmlStringOfEvents = getPublicationListXML(
       "Events",
       xmlStringOfEvents
@@ -980,6 +982,8 @@ object FacultyProfile {
 
     if (!eventList.isEmpty) xmlStringForMiscellaneous.append(xmlStringOfEvents)
     if (!visitList.isEmpty) xmlStringForMiscellaneous.append(xmlStringOfVisits)
+    if (!otherResponsibilitiesList.isEmpty)
+      xmlStringForMiscellaneous.append(xmlStringOfOtherResponsibilities)
     if (!miscellaneousList.isEmpty)
       xmlStringForMiscellaneous.append(xmlStringOfMiscellaneous)
 
