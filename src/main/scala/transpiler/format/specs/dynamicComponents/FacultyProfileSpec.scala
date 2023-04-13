@@ -41,6 +41,7 @@ object FacultyProfile {
       utils.getDataFromApi(req_url, Map(), "omniport")
 
     val profileContainer = getDataForProfileContainer(result)
+    val researchInterests = getInterestXML(result)
     val bioSketch = getBioSketchXML(result)
     val research = getResearchXML(result)
     val honoursAndAwards = getHonoursAndAwardsXML(result)
@@ -51,6 +52,7 @@ object FacultyProfile {
       s"<FirstContainer vertical-alignment=\"center\"></FirstContainer>"
     val listContainer = getListContainerXML(
       Array(
+        researchInterests,
         bioSketch,
         research,
         honoursAndAwards,
@@ -396,6 +398,29 @@ object FacultyProfile {
       resume: String
   ): String = {
     val modifiedEmail = email.replace("@", "[at]")
+    val modifiedDesignation = designation.split(" ").map(_.capitalize).mkString(" ")
+    var locationXML = ""
+    if(location.length() > 0)
+      locationXML = s"""
+        <IconTypography>
+					<Icon data-icon="location">
+					</Icon>
+					<TypographyText type="intro-text">
+						$location
+					</TypographyText>
+				</IconTypography>
+      """
+    var websiteXML = ""
+    if(website.length() > 0)
+      websiteXML = s"""
+        <IconTypography>
+					<Icon data-icon="website">
+					</Icon>
+					<TypographyText type="intro-text" link="$website">
+						$website
+					</TypographyText>
+				</IconTypography>
+      """
     s"""
     <FacultyProfCard>
 	<TwentyEightyContainer>
@@ -411,7 +436,7 @@ object FacultyProfile {
 				$fullName
 			</TypographyText>
 			<Description>
-				$designation
+				$modifiedDesignation
 			</Description>
 			<Info>
 				<IconTypography>
@@ -421,13 +446,7 @@ object FacultyProfile {
 						$modifiedEmail
 					</TypographyText>
 				</IconTypography>
-				<IconTypography>
-					<Icon data-icon="location">
-					</Icon>
-					<TypographyText type="intro-text">
-						$location
-					</TypographyText>
-				</IconTypography>
+				$locationXML
 			</Info>
 			<Info>
 				<IconTypography>
@@ -437,13 +456,7 @@ object FacultyProfile {
 						$phone
 					</TypographyText>
 				</IconTypography>
-				<IconTypography>
-					<Icon data-icon="website">
-					</Icon>
-					<TypographyText type="intro-text" link="$website">
-						$website
-					</TypographyText>
-				</IconTypography>
+				$websiteXML
 			</Info>
 		</SecondContainer>
 	</TwentyEightyContainer>
@@ -477,13 +490,31 @@ object FacultyProfile {
     )
   }
 
+  def getInterestXML(
+      jsonResult: Map[String, Any]
+  ): String = {
+    val interests = getFacultyInterests(utils.getListFromResponse(jsonResult, "interest"))
+
+    var xmlStringOfInterests = s"""
+    <Description>
+				$interests
+		</Description>
+    """
+
+    if (xmlStringOfInterests.length() > 0)
+      getCurrentContentXMLString(
+        "Research Interests",
+        xmlStringOfInterests,
+        true
+      )
+    else ""
+  }
+
   // bio-sketch
   def getBioSketchXML(
       jsonResult: Map[String, Any]
   ): String = {
     val xmlStringForBioSketch: StringBuilder = new StringBuilder
-
-    val interests = getFacultyInterests(utils.getListFromResponse(jsonResult, "interest"))
 
     val educationList = utils.getListFromResponse(jsonResult, "education")
 
@@ -495,17 +526,6 @@ object FacultyProfile {
 
     var xmlStringOfEducation = ""
     var xmlStringOfProfessionalBackground = ""
-    var xmlStringOfInterests = s"""
-    <TypographyText type="intro-text">
-				$interests
-		</TypographyText>
-    """
-
-    xmlStringOfInterests = getPublicationListXML("Interests", xmlStringOfInterests)
-
-    xmlStringForBioSketch.append(xmlStringOfInterests)
-    
-    
 
     for (edu <- educationList) {
       val eduMap = utils.getMapFromAny(edu)
