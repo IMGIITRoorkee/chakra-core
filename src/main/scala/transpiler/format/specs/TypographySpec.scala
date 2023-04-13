@@ -47,6 +47,7 @@ class TypographyText(
   override def validTypographyStyles: Seq[String] =
     Seq(
       "section-heading",
+      "section-heading-blue",
       "sub-heading",
       "sub-heading-blue",
       "intro-text",

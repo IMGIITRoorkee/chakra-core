@@ -111,7 +111,7 @@ object FacultyProfile {
       case false => ""
     }
     return s"""
-            <TypographyText type="section-heading" id="$id">
+            <TypographyText type="section-heading-blue" id="$id">
               $sectionHeading
             </TypographyText>
               $content
@@ -125,7 +125,7 @@ object FacultyProfile {
   ): String = {
     return s"""
     <TitleBar>
-			<TypographyText type="sub-heading-blue" id="${heading
+			<TypographyText type="sub-heading" id="${heading
       .toLowerCase()
       .replace(" ", "")}">
         $heading
@@ -156,7 +156,7 @@ object FacultyProfile {
   ): String = {
     return s"""
     <TitleBar>
-			<TypographyText type="sub-heading-blue" id="${title
+			<TypographyText type="sub-heading" id="${title
       .toLowerCase()
       .replace(" ", "")}">
       $title
@@ -331,7 +331,7 @@ object FacultyProfile {
     val xmlString = new StringBuilder
     xmlString.append(s"""
         <TitleBar>
-          <TypographyText type="sub-heading-blue" id="${title
+          <TypographyText type="sub-heading" id="${title
       .toLowerCase()
       .replace(" ", "")}">
             $title
