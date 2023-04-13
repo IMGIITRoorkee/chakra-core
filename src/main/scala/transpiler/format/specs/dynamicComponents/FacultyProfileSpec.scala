@@ -687,7 +687,7 @@ object FacultyProfile {
           val description = utils
             .getStringFromResponse(miscellaneousMap, "description")
 
-          if(heading.equals("Refereed Journal Papers")){
+          if( heading.contains("Paper") || heading.contains("Publication")){
             xmlStringOfMiscellaneous += getBase64edContent(
               "Publications",
               new String(Base64.getEncoder().encode(description.getBytes()))
@@ -705,7 +705,7 @@ object FacultyProfile {
           val description = utils
             .getStringFromResponse(miscellaneousMap, "description")
 
-          if(heading.equals("Books Authored")){
+          if(heading.contains("Book")){
             xmlStringOfMiscellaneous += getBase64edContent(
               "Books",
               new String(Base64.getEncoder().encode(description.getBytes()))
@@ -965,7 +965,7 @@ object FacultyProfile {
         val description = utils
           .getStringFromResponse(miscellaneousMap, "description")
 
-        if((!heading.equals("Refereed Journal Papers") || hasPapers) && (!heading.equals("Books Authored") || hasBooks)){
+        if(((!heading.contains("Paper") && !heading.contains("Publication")) || hasPapers) && (!heading.contains("Book") || hasBooks)){
           xmlStringOfMiscellaneous += getBase64edContent(
             heading,
             new String(Base64.getEncoder().encode(description.getBytes()))
