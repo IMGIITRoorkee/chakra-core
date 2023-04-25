@@ -55,7 +55,16 @@ class HeadType(cssClasses: List[String]) extends RawType(cssClasses) {
     utils.importCSS(utils.css)
     component match {
       case headComponent: Head => {
-        ioWriter.puts(s"<title>${headComponent.title}</title>")
+        ioWriter.puts(s"""
+        <title>${headComponent.title}</title>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-RC1ETXKLKQ"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-RC1ETXKLKQ');
+        </script>""")
       }
       case _ =>
         throw CustomException("HeadType write called from non-Head component!")
