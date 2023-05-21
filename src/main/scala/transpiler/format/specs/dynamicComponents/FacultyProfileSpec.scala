@@ -840,6 +840,8 @@ object FacultyProfile {
 
     val scholarList = utils.getListFromResponse(jsonResult, "associatescholar")
 
+    val projectList = utils.getListFromResponse(jsonResult, "supervisionProject")
+
     var xmlStringOfDoctorates = ""
     var xmlStringOfScholars = ""
 
@@ -855,6 +857,23 @@ object FacultyProfile {
         startDate = utils.getStringFromResponse(doctorateMap, "startDate"),
         endDate = getEndDate(doctorateMap),
         organisation = utils.getStringFromResponse(doctorateMap, "topic"),
+        position =
+          s"Other Supervisors: $nameOfOtherSupervisors, Scholar: $scholarsName"
+      )
+      xmlStringOfDoctorates += xmlListItem
+    }
+
+    for (project <- projectList) {
+      val projectMap = utils.getMapFromAny(project)
+      val scholarsName: String =
+        utils.getStringFromResponse(projectMap, "scholarsName")
+      val nameOfOtherSupervisors: String =
+        utils.getStringFromResponse(projectMap, "nameOfOtherSupervisors")
+
+      val xmlListItem: String = getModifiedPublicationListItemXML3(
+        startDate = utils.getStringFromResponse(projectMap, "startDate"),
+        endDate = getEndDate(projectMap),
+        organisation = utils.getStringFromResponse(projectMap, "topic"),
         position =
           s"Other Supervisors: $nameOfOtherSupervisors, Scholar: $scholarsName"
       )
