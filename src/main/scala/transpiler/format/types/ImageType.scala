@@ -17,7 +17,7 @@ class ImageType(cssClasses: List[String])
     component match {
       case fluidSpec: FluidImageSpec => 
             ioWriter.puts(
-              s"<img src=\"${fluidSpec.src}\" alt=\"${fluidSpec.alt}\" />"
+              s"<img src=\"${fluidSpec.src}\" alt=\"${fluidSpec.alt}\" contentLink=\"${fluidSpec.contentLink}\" />"
             )
       case imageSpec: ImageSpec =>
         ioWriter.puts(

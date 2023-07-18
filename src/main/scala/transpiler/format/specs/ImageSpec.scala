@@ -41,10 +41,22 @@ object Image {
   }
 }
 
-abstract class FluidImageSpec(innerText: String, val src: String, val alt: String, children: Seq[Component])
+abstract class FluidImageSpec(
+  innerText: String, 
+  val src: String, 
+  val alt: String,
+  children: Seq[Component],
+  val contentLink: String = "", 
+  )
     extends ParentNodeComponent(children) {}
-class FluidImage(innerText: String, src: String, alt: String, children: Seq[Component])
-    extends FluidImageSpec(innerText, src, alt, children) {
+class FluidImage(
+  innerText: String, 
+  src: String, 
+  alt: String, 
+  children: Seq[Component], 
+  contentLink: String = "",
+  )
+    extends FluidImageSpec(innerText, src, alt, children, contentLink) {
 
   override def componentName: String = "FluidImage"
 
@@ -72,7 +84,8 @@ object FluidImage {
       "",
       src,
       utils.getAttrib(xmlNode, "alt", "There is an image here"),
-      children
+      children,
+      utils.getAttrib(xmlNode, "contentLink"),
     )
 
   }
