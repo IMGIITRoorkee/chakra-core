@@ -1048,18 +1048,17 @@ object FacultyProfile {
   def shouldShowHeadingUnderMiscellaneous(
     heading: String,
   ) : Boolean = {
-    if ((!heading.contains("Paper") && !heading.contains(
+    if ((heading.contains("Paper") || heading.contains(
             "Publication"
-          )) || hasPapers){
-            return true
+          )) && hasPapers){
+            return false
           }
-    if(!heading.contains("Book") || hasBooks) {
-      return true
+    if(heading.contains("Book") && hasBooks) {
+      return false
     }
-    if (!heading.contains("Patent")){
-      return true
+    if (heading.contains("Patent")){
+      return false
     }
-    return false
+    return true
   }
-
 }
