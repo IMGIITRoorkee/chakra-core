@@ -1050,10 +1050,10 @@ object FacultyProfile {
   ) : Boolean = {
     if ((heading.contains("Paper") || heading.contains(
             "Publication"
-          )) && hasPapers){
+          )) && !hasPapers){
             return false
           }
-    if(heading.contains("Book") && hasBooks) {
+    if(heading.contains("Book") && !hasBooks) {
       return false
     }
     if (heading.contains("Patent")){
