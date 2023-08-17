@@ -39,24 +39,42 @@ object FacultyList {
         case ""      => true
         case "false" => false
       }
-
-      val show_ex_faculty: Boolean =
+    val show_ex_faculty: Boolean =
       utils.getAttrib(xmlNode, "show_ex_faculty") match {
         case "true"  => true
         case ""      => false
         case "false" => false
       }
-
+    val show_adjunct_faculty: Boolean =
+      utils.getAttrib(xmlNode, "show_adjunct_faculty") match {
+        case "true"  => true
+        case ""      => false
+        case "false" => false
+      }
+    val show_visiting_faculty: Boolean =
+      utils.getAttrib(xmlNode, "show_visiting_faculty") match {
+        case "true"  => true
+        case ""      => false
+        case "false" => false
+      }
+    val show_professor_of_practice: Boolean =
+      utils.getAttrib(xmlNode, "show_professor_of_practice") match {
+        case "true"  => true
+        case ""      => false
+        case "false" => false
+      }
     val response: Map[String, Any] =
       utils.getDataFromApi(
         s"faculty_list/",
         Map("dept_code" -> deptCode),
         "omniport"
       )
-
     val activeFaculty = utils.getListFromResponse(response, "activeFaculty")
     val retiredFaculty = utils.getListFromResponse(response, "retiredFaculty")
     val exFaculty = utils.getListFromResponse(response, "exFaculty")
+    val adjunctFaculty=utils.getListFromResponse(response,"adjunctFaculty")
+    val professorOfPractice=utils.getListFromResponse(response,"professorOfPractice")
+    val visitingFaculty=utils.getListFromResponse(response,"visitingFaculty")
     var titleBarXMLString: StringBuilder = new StringBuilder
 
     var children: Seq[ParentNodeComponent] = Seq()
@@ -75,7 +93,7 @@ object FacultyList {
             </TypographyText>
         </TitleBar>
         <FlexBox>
-            ${retiredFacultyXMLString(retiredFaculty)}
+            ${facultyXMLString(retiredFaculty)}
         </FlexBox>
         """
     }
@@ -88,7 +106,43 @@ object FacultyList {
             </TypographyText>
         </TitleBar>
         <FlexBox>
-            ${exFacultyXMLString(exFaculty)}
+            ${facultyXMLString(exFaculty)}
+        </FlexBox>
+      """
+    }
+    if (show_adjunct_faculty) {
+      xmlString = xmlString + s"""
+        <TitleBar>
+            <TypographyText type="section-heading">
+                Adjucnt Faculty
+            </TypographyText>
+        </TitleBar>
+        <FlexBox>
+            ${facultyXMLString(adjunctFaculty)}
+        </FlexBox>
+      """
+    }
+    if (show_visiting_faculty) {
+      xmlString = xmlString + s"""
+        <TitleBar>
+            <TypographyText type="section-heading">
+                Visiting Faculty
+            </TypographyText>
+        </TitleBar>
+        <FlexBox>
+            ${facultyXMLString(visitingFaculty)}
+        </FlexBox>
+      """
+    }
+     if (show_professor_of_practice) {
+      xmlString = xmlString + s"""
+        <TitleBar>
+            <TypographyText type="section-heading">
+                Professor Of Practice
+            </TypographyText>
+        </TitleBar>
+        <FlexBox>
+            ${facultyXMLString(professorOfPractice)}
         </FlexBox>
       """
     }
@@ -112,7 +166,10 @@ object FacultyList {
       utils.getMapFromResponse(jsonResult, "contactInformation")
     )
     val email =
-      utils.getStringFromResponse(contactMap, "instituteWebmailAddress").replace("@", "[at]")
+      utils
+        .getStringFromResponse(contactMap, "instituteWebmailAddress")
+        .replace("@", "[at]")
+    val address = utils.getStringFromResponse(jsonResult, "address")
     val phone = getPhoneNumber(contactMap)
     val designation = utils.getStringFromResponse(jsonResult, "designation")
     val profileLink =
@@ -130,6 +187,7 @@ object FacultyList {
       designation,
       profileLink,
       email,
+      address,
       phone,
       interests
     )
@@ -151,77 +209,54 @@ object FacultyList {
     return interests.mkString(", ").replaceAll("&", "&amp;")
   }
 
+  def getEmailString(email: String): String = {
+    if (email != "") {
+      return s"""<TypographyText type="intro-text">${email}</TypographyText>
+               <Icon data-icon="email"></Icon>"""
+    }
+    return "";
+
+  }
+
+  def getLocationString(location: String): String = {
+    if (location != "") {
+      return s"""<TypographyText type="intro-text">${location}</TypographyText>
+               <Icon data-icon="location"></Icon>"""
+    }
+    return "";
+
+  }
+
+  def getContactString(phone: String): String = {
+    if (phone != "") {
+      return s"""<TypographyText type="intro-text">${phone}</TypographyText>
+               <Icon data-icon="phone"></Icon>"""
+    }
+
+    return "";
+  }
+
   def facultyCardXMLTemplate(
       data: Array[String]
   ): String = {
     val xmlString = new StringBuilder
 
-    xmlString.append(
-      s"""<FacultyCard>
+    xmlString.append(s"""<FacultyCard>
         <Image src="https://channeli.in/${data(0)}"></Image>
         <Info>
             <TypographyText type="intro-text">${data(1)}</TypographyText>
-            <TypographyText type="intro-text-light">${data(2)}</TypographyText>
-            <TypographyText type="intro-text">${data(4)}</TypographyText>
-            <Icon data-icon="email"></Icon>
-            <TypographyText type="intro-text"></TypographyText>
-            <Icon data-icon="location">Blah</Icon>
-            <TypographyText type="intro-text">${data(5)}</TypographyText>
-            <Icon data-icon="phone"></Icon>
-        </Info>
-        <Description>${data(6)}</Description>
-        <TextLink link="${data(3)}">READ MORE</TextLink>
-        </FacultyCard>"""
-    )
+            <TypographyText type="intro-text-light">
+            ${data(2)}</TypographyText>""")
 
-    return xmlString.result()
-  }
-  def retiredFacultyCardXMLTemplate(
-      data: Array[String]
-  ): String = {
-    val xmlString = new StringBuilder
+    xmlString.append(getEmailString(data(4)));
+    xmlString.append(getLocationString(data(5)));
+    xmlString.append(getContactString(data(6)));
 
     xmlString.append(
-      s"""<FacultyCard>
-        <Image src="https://channeli.in/${data(0)}"></Image>
-        <Info>
-            <TypographyText type="intro-text">${data(1)}</TypographyText>
-            <TypographyText type="intro-text-light">${data(2)}</TypographyText>
-            <TypographyText type="intro-text">${data(4)}</TypographyText>
-            <Icon data-icon="email"></Icon>
-            <TypographyText type="intro-text"></TypographyText>
-            <Icon data-icon="location">Blah</Icon>
-            <TypographyText type="intro-text"></TypographyText>
-            <Icon data-icon="phone"></Icon>
-        </Info>
-        <Description>${data(6)}</Description>
-        <TextLink link="${data(3)}">READ MORE</TextLink>
-        </FacultyCard>"""
-    )
-
-    return xmlString.result()
-  }
-  def exFacultyCardXMLTemplate(
-      data: Array[String]
-  ): String = {
-    val xmlString = new StringBuilder
-
-    xmlString.append(
-      s"""<FacultyCard>
-        <Image src="https://channeli.in/${data(0)}"></Image>
-        <Info>
-            <TypographyText type="intro-text">${data(1)}</TypographyText>
-            <TypographyText type="intro-text-light">${data(2)}</TypographyText>
-            <TypographyText type="intro-text"></TypographyText>
-            <Icon data-icon="email"></Icon>
-            <TypographyText type="intro-text"></TypographyText>
-            <Icon data-icon="location">Blah</Icon>
-            <TypographyText type="intro-text"></TypographyText>
-            <Icon data-icon="phone"></Icon>
-        </Info>
-        <Description>${data(6)}</Description>
-        <TextLink link="${data(3)}">READ MORE</TextLink>
-        </FacultyCard>"""
+      s""""</Info>
+           <Description>${data(7)}</Description>
+           <TextLink link="${data(3)}">READ MORE</TextLink>
+           </FacultyCard>"""
     )
 
     return xmlString.result()
@@ -229,42 +264,12 @@ object FacultyList {
   def facultyXMLString(
       list: List[Any]
   ): StringBuilder = {
-
     var xmlString: StringBuilder = new StringBuilder
     list.foreach { faculty =>
       {
         var facMap = utils.getMapFromAny(faculty)
         val cardData: Array[String] = getDataForCard(facMap)
         xmlString.append(facultyCardXMLTemplate(cardData))
-      }
-    }
-    xmlString
-  }
-  def retiredFacultyXMLString(
-      list: List[Any]
-  ): StringBuilder = {
-
-    var xmlString: StringBuilder = new StringBuilder
-    list.foreach { faculty =>
-      {
-        var facMap = utils.getMapFromAny(faculty)
-        val cardData: Array[String] = getDataForCard(facMap)
-        xmlString.append(retiredFacultyCardXMLTemplate(cardData))
-      }
-    }
-    
-    xmlString
-  }
-  def exFacultyXMLString(
-      list: List[Any]
-  ): StringBuilder = {
-
-    var xmlString: StringBuilder = new StringBuilder
-    list.foreach { faculty =>
-      {
-        var facMap = utils.getMapFromAny(faculty)
-        val cardData: Array[String] = getDataForCard(facMap)
-        xmlString.append(exFacultyCardXMLTemplate(cardData))
       }
     }
     xmlString

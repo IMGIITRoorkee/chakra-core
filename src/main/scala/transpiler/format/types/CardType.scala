@@ -194,11 +194,16 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
                     ioWriter.puts(s"<div class=\"${className}\">")
                     ioWriter.inc
                   }
-                  infoSpec.getChildren(a).rawType match {
-                    case Some(childTypeObj) =>
-                      childTypeObj.write(infoSpec.getChildren(a))
-                    case _ =>
+
+                  val children = infoSpec.getChildren
+                  if (a < children.length) {
+                    children(a).rawType match {
+                      case Some(childTypeObj) =>
+                        childTypeObj.write(children(a))
+                      case _ =>
+                    }
                   }
+
                   if (Seq(0, 1, 3, 5, 7).contains(a)) {
                     ioWriter.dec
                     ioWriter.puts("</div>")
