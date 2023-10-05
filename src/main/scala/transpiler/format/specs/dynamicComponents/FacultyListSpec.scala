@@ -265,7 +265,18 @@ object FacultyList {
       list: List[Any]
   ): StringBuilder = {
     var xmlString: StringBuilder = new StringBuilder
-    list.foreach { faculty =>
+    val sortedList = list
+      .map(eventMap =>
+        (
+          utils
+            .getStringFromResponse(utils.getMapFromAny(eventMap), "fullName"),
+          eventMap
+        )
+      )
+      .sortBy(_._1)
+      .map(_._2)
+
+    sortedList.foreach { faculty =>
       {
         var facMap = utils.getMapFromAny(faculty)
         val cardData: Array[String] = getDataForCard(facMap)
