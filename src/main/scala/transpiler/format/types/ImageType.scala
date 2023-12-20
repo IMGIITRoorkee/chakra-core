@@ -21,7 +21,7 @@ class ImageType(cssClasses: List[String])
             )
       case imageSpec: ImageSpec =>
         ioWriter.puts(
-          s"<img src=\"${imageSpec.src}\" alt=\"${imageSpec.alt}\" />"
+          s"<img src=\"${imageSpec.src}\" alt=\"${imageSpec.alt}\" contentLink=\"${imageSpec.contentLink}\" />"
         )
     }
     ioWriter.dec

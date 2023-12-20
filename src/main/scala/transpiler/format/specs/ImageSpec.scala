@@ -6,11 +6,11 @@ import transpiler.format.types._
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 import transpiler.format.CustomException
 
-abstract class ImageSpec(innerText: String, val src: String, val alt: String)
+abstract class ImageSpec(innerText: String, val src: String, val alt: String, val contentLink: String = "")
     extends LeafNodeComponent(innerText) {}
 
-class Image(innerText: String, src: String, alt: String)
-    extends ImageSpec(innerText, src, alt) {
+class Image(innerText: String, src: String, alt: String, contentLink:String = "")
+    extends ImageSpec(innerText, src, alt, contentLink) {
 
   override def componentName: String = "Image"
 
@@ -35,7 +35,8 @@ object Image {
     return new Image(
       "",
       src,
-      utils.getAttrib(xmlNode, "alt", "There is an image here")
+      utils.getAttrib(xmlNode, "alt", "There is an image here"),
+      utils.getAttrib(xmlNode, "contentLink"),
     )
 
   }

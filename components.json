@@ -402,6 +402,9 @@
     "css_classes": [
       "ui",
       "image"
+    ],
+    "js_files": [
+      "image.js"
     ]
   },
   "FluidImage": {
