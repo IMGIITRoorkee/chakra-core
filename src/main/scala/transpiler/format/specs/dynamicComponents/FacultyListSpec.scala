@@ -79,81 +79,114 @@ object FacultyList {
 
     var children: Seq[ParentNodeComponent] = Seq()
     var xmlString: String = s"""
-    <FullWidthContainer>
         <FlexBox>
             ${facultyXMLString(activeFaculty)}
         </FlexBox>
 """
+    var xmlTree: XMLTree = XMLTree.fromString(xmlString)
+    children = children :+ xmlTree.generateCompleteSpec()
+
     if (show_retired_faculty) {
-      xmlString = xmlString +
+      xmlString =
         s"""
         <TitleBar>
             <TypographyText type="section-heading">
                 Retired Faculty
             </TypographyText>
         </TitleBar>
+        """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
+
+      xmlString = 
+        s"""
         <FlexBox>
             ${facultyXMLString(retiredFaculty)}
         </FlexBox>
         """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
     }
 
     if (show_ex_faculty) {
-      xmlString = xmlString + s"""
+      xmlString = s"""
         <TitleBar>
             <TypographyText type="section-heading">
                 Ex Faculty
             </TypographyText>
         </TitleBar>
+      """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
+
+      xmlString = s"""
         <FlexBox>
             ${facultyXMLString(exFaculty)}
         </FlexBox>
       """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
     }
+
     if (show_adjunct_faculty) {
-      xmlString = xmlString + s"""
+      xmlString = s"""
         <TitleBar>
             <TypographyText type="section-heading">
                 Adjucnt Faculty
             </TypographyText>
         </TitleBar>
+      """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
+
+      xmlString = s"""
         <FlexBox>
             ${facultyXMLString(adjunctFaculty)}
         </FlexBox>
       """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
     }
+
     if (show_visiting_faculty) {
-      xmlString = xmlString + s"""
+      xmlString = s"""
         <TitleBar>
             <TypographyText type="section-heading">
                 Visiting Faculty
             </TypographyText>
         </TitleBar>
+      """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
+
+      xmlString = s"""
         <FlexBox>
             ${facultyXMLString(visitingFaculty)}
         </FlexBox>
       """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
     }
      if (show_professor_of_practice) {
-      xmlString = xmlString + s"""
+      xmlString = s"""
         <TitleBar>
             <TypographyText type="section-heading">
                 Professor Of Practice
             </TypographyText>
         </TitleBar>
+      """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
+
+      xmlString = s"""
         <FlexBox>
             ${facultyXMLString(professorOfPractice)}
         </FlexBox>
       """
+      xmlTree = XMLTree.fromString(xmlString)
+      children = children :+ xmlTree.generateCompleteSpec()
     }
 
-    xmlString = xmlString +
-      """
-    </FullWidthContainer>
-    """
-
-    var xmlTree: XMLTree = XMLTree.fromString(xmlString)
-    children = children :+ xmlTree.generateCompleteSpec()
     return new FacultyList(children)
   }
   def getDataForCard(
