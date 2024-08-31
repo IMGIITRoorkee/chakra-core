@@ -284,4 +284,7 @@ object SpecUtils {
     }
   }
 
+  def formatCountryResponse(country: String): String = {
+    country.split("_").map(_.toLowerCase.capitalize).mkString(" ")
+  }
 }

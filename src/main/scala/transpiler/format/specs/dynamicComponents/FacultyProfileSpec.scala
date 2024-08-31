@@ -532,7 +532,7 @@ object FacultyProfile {
 
     for (edu <- educationList) {
       val eduMap = utils.getMapFromAny(edu)
-      val country = utils.getStringFromResponse(eduMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(eduMap, "country"))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(eduMap, "year"),
         endDate = "",
@@ -557,19 +557,18 @@ object FacultyProfile {
     for (professionalBackground <- professionalBackgroundList) {
       val professionalBackgroundMap =
         utils.getMapFromAny(professionalBackground)
-      val country = utils.getStringFromResponse(professionalBackgroundMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(professionalBackgroundMap, "country"))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate =
           utils.getStringFromResponse(professionalBackgroundMap, "startDate"),
         endDate = getEndDate(professionalBackgroundMap),
-        organisation =
-        if(country == "None") utils.getStringFromResponse(professionalBackgroundMap, "position")
+        organisation = utils.getStringFromResponse(professionalBackgroundMap, "position"),
+        position = 
+        if(country == "None") utils.getStringFromResponse(professionalBackgroundMap, "organisation")
         else Array(
-            utils.getStringFromResponse(professionalBackgroundMap, "position"),
-            utils.getStringFromResponse(professionalBackgroundMap, "country")
-          ).mkString(", "),
-        position = utils
-          .getStringFromResponse(professionalBackgroundMap, "organisation")
+            utils.getStringFromResponse(professionalBackgroundMap, "organisation"),
+            country
+        ).mkString(", ")
       )
       xmlStringOfProfessionalBackground += (xmlListItem)
     }
@@ -622,7 +621,7 @@ object FacultyProfile {
       val otherInvestigatingOfficers: String =
         utils.getStringFromResponse(projectMap, "otherInvestigatingOfficers")
       val startDate = utils.getStringFromResponse(projectMap, "startDate")
-      val country = utils.getStringFromResponse(projectMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(projectMap, "country"))
       val xmlListItem: String = getProjectTableRow(
         startDate = startDate,
         topic = topic,
@@ -760,7 +759,7 @@ object FacultyProfile {
 
     for (honour <- honourList) {
       val honourMap = utils.getMapFromAny(honour)
-      val country = utils.getStringFromResponse(honourMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(honourMap, "country"))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(honourMap, "year"),
         endDate = "",
@@ -782,7 +781,7 @@ object FacultyProfile {
     for (membership <- memberShipList) {
 
       val memMap = utils.getMapFromAny(membership)
-      val country = utils.getStringFromResponse(memMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(memMap, "country"))
 
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(memMap, "startDate"),
@@ -882,7 +881,7 @@ object FacultyProfile {
         utils.getStringFromResponse(doctorateMap, "scholarsName")
       val nameOfOtherSupervisors: String =
         utils.getStringFromResponse(doctorateMap, "nameOfOtherSupervisors")
-      val country = utils.getStringFromResponse(doctorateMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(doctorateMap, "country"))
 
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(doctorateMap, "startDate"),
@@ -905,7 +904,7 @@ object FacultyProfile {
         utils.getStringFromResponse(projectMap, "scholarsName")
       val nameOfOtherSupervisors: String =
         utils.getStringFromResponse(projectMap, "nameOfOtherSupervisors")
-      val country = utils.getStringFromResponse(projectMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(projectMap, "country"))
 
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(projectMap, "startDate"),
@@ -1009,24 +1008,24 @@ object FacultyProfile {
     for (event <- eventList) {
 
       val eventMap = utils.getMapFromAny(event)
-      val country = utils.getStringFromResponse(eventMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(eventMap, "country"))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(eventMap, "startDate"),
         endDate = getEndDate(eventMap),
-        organisation = utils.getStringFromResponse(eventMap, "name"),
-        position =
-        if(country == "None") utils.getStringFromResponse(eventMap, "sponsor")
+        organisation = 
+        if(country == "None") utils.getStringFromResponse(eventMap, "name")
         else Array(
-          utils.getStringFromResponse(eventMap, "sponsor"),
+          utils.getStringFromResponse(eventMap, "name"),
           country
-        ).mkString(", ")
+        ).mkString(", "),
+        position = utils.getStringFromResponse(eventMap, "sponsor")
       )
       xmlStringOfEvents += xmlListItem
     }
 
     for (visit <- visitList) {
       val visitMap = utils.getMapFromAny(visit)
-      val country = utils.getStringFromResponse(visitMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(visitMap, "country"))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(visitMap, "date"),
         endDate = "",
@@ -1060,7 +1059,7 @@ object FacultyProfile {
 
     for (multiplePost <- otherResponsibilitiesList) {
       val multiplePostMap = utils.getMapFromAny(multiplePost)
-      val country = utils.getStringFromResponse(multiplePostMap, "country")
+      val country = utils.formatCountryResponse(utils.getStringFromResponse(multiplePostMap, "country"))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(multiplePostMap, "startDate"),
         endDate = getEndDate(multiplePostMap),
