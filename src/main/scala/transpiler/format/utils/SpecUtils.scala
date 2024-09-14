@@ -287,4 +287,12 @@ object SpecUtils {
   def formatCountryResponse(country: String): String = {
     country.split("_").map(_.toLowerCase.capitalize).mkString(" ")
   }
+
+  def getCommaSeparatedString(items: Array[String]): String = {
+    var result: Array[String] = Array()
+    for(item <- items) {
+      if(item != "" && item != "null" && item != "None") result :+= item
+    }
+    result.mkString(", ")
+  } 
 }

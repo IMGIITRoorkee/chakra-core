@@ -532,16 +532,15 @@ object FacultyProfile {
 
     for (edu <- educationList) {
       val eduMap = utils.getMapFromAny(edu)
+      val institute = utils.getStringFromResponse(eduMap, "institute")
+      val city = utils.getStringFromResponse(eduMap, "city")
+      val state = utils.getStringFromResponse(eduMap, "state")
       val country = utils.formatCountryResponse(utils.getStringFromResponse(eduMap, "country"))
+      val organisationItem = utils.getCommaSeparatedString(Array(institute, city, state, country))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(eduMap, "year"),
         endDate = "",
-        organisation = 
-        if(country == "None") utils.getStringFromResponse(eduMap, "institute")
-        else Array(
-          utils.getStringFromResponse(eduMap, "institute"),
-          country
-        ).mkString(", "),
+        organisation = organisationItem,
         position = Array(
           utils.getStringFromResponse(eduMap, "degree"),
           utils.getStringFromResponse(eduMap, "field")
@@ -557,18 +556,17 @@ object FacultyProfile {
     for (professionalBackground <- professionalBackgroundList) {
       val professionalBackgroundMap =
         utils.getMapFromAny(professionalBackground)
+      val org = utils.getStringFromResponse(professionalBackgroundMap, "organisation")
+      val city = utils.getStringFromResponse(professionalBackgroundMap, "city")
+      val state = utils.getStringFromResponse(professionalBackgroundMap, "state")
       val country = utils.formatCountryResponse(utils.getStringFromResponse(professionalBackgroundMap, "country"))
+      val organisationItem = utils.getCommaSeparatedString(Array(org, city, state, country))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate =
           utils.getStringFromResponse(professionalBackgroundMap, "startDate"),
         endDate = getEndDate(professionalBackgroundMap),
         organisation = utils.getStringFromResponse(professionalBackgroundMap, "position"),
-        position = 
-        if(country == "None") utils.getStringFromResponse(professionalBackgroundMap, "organisation")
-        else Array(
-            utils.getStringFromResponse(professionalBackgroundMap, "organisation"),
-            country
-        ).mkString(", ")
+        position = organisationItem
       )
       xmlStringOfProfessionalBackground += (xmlListItem)
     }
@@ -621,19 +619,16 @@ object FacultyProfile {
       val otherInvestigatingOfficers: String =
         utils.getStringFromResponse(projectMap, "otherInvestigatingOfficers")
       val startDate = utils.getStringFromResponse(projectMap, "startDate")
+      val collaboratingInstitute = utils.getStringFromResponse(projectMap, "collaboratingInstitute")
       val country = utils.formatCountryResponse(utils.getStringFromResponse(projectMap, "country"))
+      val fundingAgencyItem = utils.getCommaSeparatedString(Array(fundingAgency, collaboratingInstitute, country))
       val xmlListItem: String = getProjectTableRow(
         startDate = startDate,
         topic = topic,
         field = field,
         description = description,
         financialOutlay = financialOutlay,
-        fundingAgency = 
-        if(country == "None") fundingAgency
-        else Array(
-          fundingAgency,
-          country
-        ).mkString(", "),
+        fundingAgency = fundingAgencyItem,
         otherInvestigatingOfficers = otherInvestigatingOfficers
       )
       xmlStringOfProjects += xmlListItem
@@ -759,16 +754,15 @@ object FacultyProfile {
 
     for (honour <- honourList) {
       val honourMap = utils.getMapFromAny(honour)
+      val placeOfAward = utils.getStringFromResponse(honourMap, "placeOfAward")
+      val city = utils.getStringFromResponse(honourMap, "city")
+      val org = utils.getStringFromResponse(honourMap, "organisation")
       val country = utils.formatCountryResponse(utils.getStringFromResponse(honourMap, "country"))
+      val organisationItem = utils.getCommaSeparatedString(Array(org, placeOfAward, city, country))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(honourMap, "year"),
         endDate = "",
-        organisation = 
-        if(country == "None") utils.getStringFromResponse(honourMap, "organisation")
-        else Array(
-          utils.getStringFromResponse(honourMap, "organisation"),
-          country
-        ).mkString(", "),
+        organisation = organisationItem,
         position = utils.getStringFromResponse(honourMap, "award")
       )
       xmlStringOfHonours += xmlListItem
@@ -881,17 +875,14 @@ object FacultyProfile {
         utils.getStringFromResponse(doctorateMap, "scholarsName")
       val nameOfOtherSupervisors: String =
         utils.getStringFromResponse(doctorateMap, "nameOfOtherSupervisors")
+      val topic = utils.getStringFromResponse(doctorateMap, "topic")
       val country = utils.formatCountryResponse(utils.getStringFromResponse(doctorateMap, "country"))
+      val organisationItem = utils.getCommaSeparatedString(Array(topic, country))
 
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(doctorateMap, "startDate"),
         endDate = getEndDate(doctorateMap),
-        organisation = 
-        if(country == "None") utils.getStringFromResponse(doctorateMap, "topic")
-        else Array(
-          utils.getStringFromResponse(doctorateMap, "topic"),
-          country
-        ).mkString(", "),
+        organisation = organisationItem,
         position =
           s"Other Supervisors: $nameOfOtherSupervisors, Scholar: $scholarsName"
       )
@@ -904,17 +895,14 @@ object FacultyProfile {
         utils.getStringFromResponse(projectMap, "scholarsName")
       val nameOfOtherSupervisors: String =
         utils.getStringFromResponse(projectMap, "nameOfOtherSupervisors")
+      val topic = utils.getStringFromResponse(projectMap, "topic")
       val country = utils.formatCountryResponse(utils.getStringFromResponse(projectMap, "country"))
+      val organisationItem = utils.getCommaSeparatedString(Array(topic, country))
 
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(projectMap, "startDate"),
         endDate = getEndDate(projectMap),
-        organisation = 
-        if(country == "None") utils.getStringFromResponse(projectMap, "topic")
-        else Array(
-          utils.getStringFromResponse(projectMap, "topic"),
-          country
-        ).mkString(", "),
+        organisation = organisationItem,
         position =
           s"Other Supervisors: $nameOfOtherSupervisors, Scholar: $scholarsName"
       )
@@ -1008,16 +996,13 @@ object FacultyProfile {
     for (event <- eventList) {
 
       val eventMap = utils.getMapFromAny(event)
+      val name = utils.getStringFromResponse(eventMap, "name")
       val country = utils.formatCountryResponse(utils.getStringFromResponse(eventMap, "country"))
+      val organisationItem = utils.getCommaSeparatedString(Array(name, country))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(eventMap, "startDate"),
         endDate = getEndDate(eventMap),
-        organisation = 
-        if(country == "None") utils.getStringFromResponse(eventMap, "name")
-        else Array(
-          utils.getStringFromResponse(eventMap, "name"),
-          country
-        ).mkString(", "),
+        organisation = organisationItem,
         position = utils.getStringFromResponse(eventMap, "sponsor")
       )
       xmlStringOfEvents += xmlListItem
@@ -1025,16 +1010,15 @@ object FacultyProfile {
 
     for (visit <- visitList) {
       val visitMap = utils.getMapFromAny(visit)
+      val place = utils.getStringFromResponse(visitMap, "place")
+      val city = utils.getStringFromResponse(visitMap, "city")
+      val state = utils.getStringFromResponse(visitMap, "state")
       val country = utils.formatCountryResponse(utils.getStringFromResponse(visitMap, "country"))
+      val organisationItem = utils.getCommaSeparatedString(Array(place, city, state, country))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(visitMap, "date"),
         endDate = "",
-        organisation = 
-        if(country == "None") utils.getStringFromResponse(visitMap, "place")
-        else Array(
-          utils.getStringFromResponse(visitMap, "place"),
-          country
-        ).mkString(", "),
+        organisation = organisationItem,
         position = utils.getStringFromResponse(visitMap, "purpose")
       )
       xmlStringOfVisits += xmlListItem
@@ -1059,17 +1043,16 @@ object FacultyProfile {
 
     for (multiplePost <- otherResponsibilitiesList) {
       val multiplePostMap = utils.getMapFromAny(multiplePost)
+      val org = utils.getStringFromResponse(multiplePostMap, "organisation")
+      val city = utils.getStringFromResponse(multiplePostMap, "city")
+      val state = utils.getStringFromResponse(multiplePostMap, "state")
       val country = utils.formatCountryResponse(utils.getStringFromResponse(multiplePostMap, "country"))
+      val organisationItem = utils.getCommaSeparatedString(Array(org, city, state, country))
       val xmlListItem: String = getModifiedPublicationListItemXML3(
         startDate = utils.getStringFromResponse(multiplePostMap, "startDate"),
         endDate = getEndDate(multiplePostMap),
         organisation = utils.getStringFromResponse(multiplePostMap, "position"),
-        position = 
-        if(country == "None") utils.getStringFromResponse(multiplePostMap, "organisation")
-        else Array(
-          utils.getStringFromResponse(multiplePostMap, "organisation"),
-          country
-        ).mkString(", ")
+        position = organisationItem
       )
       xmlStringOfOtherResponsibilities += xmlListItem
     }
