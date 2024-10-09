@@ -132,7 +132,7 @@ object FacultyList {
       xmlString = s"""
         <TitleBar>
             <TypographyText type="section-heading">
-                Adjucnt Faculty
+                Adjunct Faculty
             </TypographyText>
         </TitleBar>
       """
