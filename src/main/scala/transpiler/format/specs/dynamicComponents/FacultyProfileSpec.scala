@@ -30,6 +30,7 @@ object FacultyProfile {
 
   var hasPapers: Boolean = false
   var hasBooks: Boolean = false
+  var hasCollabs: Boolean = false
 
   def parseNode(
       xmlNode: xml.Node
@@ -241,10 +242,10 @@ object FacultyProfile {
     return s"""
         <PublicationListItem>
         	<TitleBar>
-        		<TypographyText type="intro-text">
+        		<TypographyText type="intro-text-light">
         			$organisation
         		</TypographyText>
-        		<TypographyText type="intro-text">
+        		<TypographyText type="intro-text-light">
         			$startDate $endDate
         		</TypographyText>
         	</TitleBar>
@@ -598,12 +599,14 @@ object FacultyProfile {
     val projectList = utils.getListFromResponse(jsonResult, "project")
     val publicationsList = utils.getListFromResponse(jsonResult, "paper")
     val booksList = utils.getListFromResponse(jsonResult, "book")
+    val collaborationsList = utils.getListFromResponse(jsonResult, "collaboration")
     val miscellaneousList =
       utils.getListFromResponse(jsonResult, "miscellaneous")
 
     var xmlStringOfProjects = ""
     var xmlStringOfPublications = ""
     var xmlStringOfBooks = ""
+    var xmlStringOfCollaborations = ""
     var xmlStringOfMiscellaneous = ""
 
     for (project <- projectList) {
@@ -677,10 +680,25 @@ object FacultyProfile {
       )
     }
 
+    for (collab <- collaborationsList) {
+      val collabMap = utils.getMapFromAny(collab)
+      val topic: String = utils.getStringFromResponse(collabMap, "topic")
+      val organisation: String = utils.getStringFromResponse(collabMap, "organisation")
+      val country: String = utils.formatCountryResponse(utils.getStringFromResponse(collabMap, "country"))
+      val city: String = utils.getStringFromResponse(collabMap, "city")
+      xmlStringOfCollaborations += getModifiedPublicationListItemXML3(
+        startDate = "",
+        endDate = "",
+        organisation = topic,
+        position = utils.getCommaSeparatedString(Array(organisation, city, country))
+      )
+    }
+
     xmlStringOfProjects = getProjectTableXML("Projects", xmlStringOfProjects)
     xmlStringOfPublications =
       getPublicationListXML("Publications", xmlStringOfPublications)
     xmlStringOfBooks = getPublicationListXML("Books", xmlStringOfBooks)
+    xmlStringOfCollaborations = getPublicationListXML("Collaborations", xmlStringOfCollaborations)
 
     if (!projectList.isEmpty) xmlStringForResearch.append(xmlStringOfProjects)
     if (!publicationsList.isEmpty) {
@@ -690,6 +708,10 @@ object FacultyProfile {
     if (!booksList.isEmpty) {
       hasBooks = true
       xmlStringForResearch.append(xmlStringOfBooks)
+    }
+    if (!collaborationsList.isEmpty) {
+      hasCollabs = true
+      xmlStringForResearch.append(xmlStringOfCollaborations)
     }
     //TODO: book, paper, collaboration --> what are the different fields to be shown in the table
 
@@ -712,6 +734,14 @@ object FacultyProfile {
           if (heading.contains("Book")) {
             xmlStringOfMiscellaneous += getBase64edContent(
               "Books",
+              new String(Base64.getEncoder().encode(description.getBytes()))
+            )
+          }
+        }
+        if (!hasCollabs) {
+          if (heading.contains("Collaboration")) {
+            xmlStringOfMiscellaneous += getBase64edContent(
+              "Collaborations",
               new String(Base64.getEncoder().encode(description.getBytes()))
             )
           }
@@ -1095,6 +1125,9 @@ object FacultyProfile {
             return false
           }
     if(heading.contains("Book") && !hasBooks) {
+      return false
+    }
+    if(heading.contains("Collaboration") && !hasCollabs) {
       return false
     }
     if (heading.contains("Patent")){
