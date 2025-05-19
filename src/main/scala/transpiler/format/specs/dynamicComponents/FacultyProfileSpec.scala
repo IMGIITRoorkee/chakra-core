@@ -414,10 +414,20 @@ object FacultyProfile {
       """
     var websiteXML = ""
     if (website.length() > 0) {
-      val websites = website.split(";").map(_.trim)
+      val websiteUrls = website.split(",").map(_.trim).filter(_.nonEmpty)
+
+      val escapedUrls = websiteUrls.map { site =>
+        site
+          .replace("&", "&amp;")
+          .replace("<", "&lt;")
+          .replace(">", "&gt;")
+          .replace("\"", "&quot;")
+          .replace("'", "&apos;")
+      }
+
       websiteXML = s"""
 <Info>
-  ${websites
+  ${escapedUrls
           .map(site => s"""
   <IconTypography>
     <Icon data-icon="website">
