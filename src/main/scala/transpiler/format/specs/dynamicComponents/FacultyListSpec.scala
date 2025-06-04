@@ -298,8 +298,17 @@ object FacultyList {
       list: List[Any]
   ): StringBuilder = {
     var xmlString: StringBuilder = new StringBuilder
+    val sortedList = list
+      .map(faculty =>
+        (
+          utils.getStringFromResponse(utils.getMapFromAny(faculty), "fullName").toLowerCase,
+          faculty
+        )
+      )
+      .sortBy(_._1)
+      .map(_._2)
 
-    list.foreach { faculty =>
+    sortedList.foreach { faculty =>
       {
         var facMap = utils.getMapFromAny(faculty)
         val cardData: Array[String] = getDataForCard(facMap)
