@@ -298,10 +298,14 @@ object FacultyList {
       list: List[Any]
   ): StringBuilder = {
     var xmlString: StringBuilder = new StringBuilder
+
+    def lastName(fullName: String): String =
+    fullName.trim.split("\\s+").lastOption.getOrElse("").toLowerCase
     val sortedList = list
       .map(faculty =>
         (
-          utils.getStringFromResponse(utils.getMapFromAny(faculty), "fullName").toLowerCase,
+          lastName(utils.getStringFromResponse(utils.getMapFromAny(faculty), "fullName")),
+
           faculty
         )
       )
