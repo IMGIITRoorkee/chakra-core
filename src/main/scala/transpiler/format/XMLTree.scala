@@ -20,7 +20,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
   def generateComponentSpec(
       xmlNode: xml.Node,
       menu: String = "",
-      header: String = ""
+      header: String = "",
+      footer: String = ""
   ): Component = {
 
     var children: Seq[Component] = Seq()
@@ -31,7 +32,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
           innerText = child.toString()
         } else {
           children =
-            children :+ generateComponentSpec(child, menu: String, header)
+            children :+ generateComponentSpec(child, menu, header, footer)
         }
 
       }
@@ -140,7 +141,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case "Iframe"          => Iframe.parseNode(xmlNode)
       case "ProfilePlaceholder" =>
         ProfilePlaceholder.parseNode(xmlNode, children)
-      case "Footer"     => Footer.parseNode(xmlNode)
+      case "Footer"     => Footer.parseNode(xmlNode, footer)
       case "Header"     => Header.parseNode(xmlNode, header)
       case "Breadcrumb" => Breadcrumb.parseNode(xmlNode, children)
       case "TitleBox"   => TitleBox.parseNode(xmlNode, children)
@@ -160,9 +161,10 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 
   def generateCompleteSpec(
       menu: String = "",
-      header: String = ""
+      header: String = "",
+      footer: String = ""
   ): ParentNodeComponent = {
-    generateComponentSpec(rootDocumentNode, menu, header) match {
+    generateComponentSpec(rootDocumentNode, menu, header, footer) match {
 
       case rootComponent: ParentNodeComponent => rootComponent
 

@@ -32,7 +32,8 @@ object Main {
       writeToStdout: Boolean = false,
       readFromStdin: Boolean = false,
       menu: String = "",
-      header: String = ""
+      header: String = "",
+      footer: String = ""
   )
 
   val builder = OParser.builder[ExecConfig]
@@ -75,6 +76,10 @@ object Main {
           .optional()
           .action((x, c) => c.copy(header = x))
           .text("Link for header-url"),
+        opt[String]('f', "footer")
+          .optional()
+          .action((x, c) => c.copy(footer = x))
+          .text("Link for custom footer-url (optional, uses default if not provided)"),
         checkConfig(c => {
           // We pattern match on outfile to make sure that
           // write-stdout and outfile are mutually exclusive options
@@ -109,7 +114,7 @@ object Main {
         }
 
         var componentSpec =
-          xmlTree.generateCompleteSpec(config.menu, config.header)
+          xmlTree.generateCompleteSpec(config.menu, config.header, config.footer)
         componentSpec.rawType match {
           case Some(typObj) => typObj.write(componentSpec)
           case None         =>

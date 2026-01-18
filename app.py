@@ -22,12 +22,17 @@ def transpiler_view():
     if params.get('secret_token', None) != SECRET_FLASK:
         raise "Invalid token"
 
+    # Build optional footer argument
+    footer_arg = ""
+    if params.get('footer'):
+        footer_arg = f"--footer '{params['footer']}'"
+
     if params.get('write_stdout', "False") == "True":
         _process = subprocess.Popen(f"./chakra-core \
             --write-stdout \
             -i \'{CODEBASE_PATH}{params['input_path']}\' \
             -c \'{params['transpiler_components_path']}\' \
-               -m \'{params['menu']}\' --header {params['header']}",
+               -m \'{params['menu']}\' --header {params['header']} {footer_arg}",
                                     stdout=subprocess.PIPE, shell=True,
                                     cwd=params['transpiler_path']
                                     )
@@ -43,7 +48,7 @@ def transpiler_view():
             -i \'{CODEBASE_PATH}{params['input_path']}\' \
             -o \'{CODEBASE_PATH}{params['output_path']}\' \
             -c \'{params['transpiler_components_path']}\' \
-                 -m \'{params['menu']}\' --header {params['header']}",
+                 -m \'{params['menu']}\' --header {params['header']} {footer_arg}",
                                     stdout=subprocess.PIPE, shell=True,
                                     cwd=params['transpiler_path']
                                     )
