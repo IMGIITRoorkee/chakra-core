@@ -24,8 +24,9 @@ def transpiler_view():
 
     # Build optional footer argument
     footer_arg = ""
-    if params.get('footer'):
-        footer_arg = f"--footer '{params['footer']}'"
+    footer_param = params.get('footer', '')
+    if footer_param:
+        footer_arg = f"--footer '{footer_param}'"
 
     if params.get('write_stdout', "False") == "True":
         _process = subprocess.Popen(f"./chakra-core \
