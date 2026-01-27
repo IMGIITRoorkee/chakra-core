@@ -29,8 +29,15 @@ def transpiler_view():
     # Support both GET (query params) and POST (JSON body) for backward compatibility
     # POST is preferred to avoid URL length limits on production (Nginx ~8KB limit)
     if request.method == "POST":
-        params = request.json or {}
-        log_debug(f"Using POST JSON body, keys: {list(params.keys())}")
+        raw_params = request.json or {}
+        log_debug(f"Using POST JSON body, keys: {list(raw_params.keys())}")
+        # URL-decode all POST parameters (they may come URL-encoded from the client)
+        params = {}
+        for key, value in raw_params.items():
+            if isinstance(value, str):
+                params[key] = urllib.parse.unquote(value)
+            else:
+                params[key] = value
     else:
         params = {}
         for key in request.args:
@@ -84,7 +91,9 @@ def transpiler_view():
     else:
         log_debug(f"⚠️  Skipping --footer (EMPTY - this is the bug!)")
 
-    if params.get('write_stdout', "False") == "True":
+    # Handle write_stdout as either boolean True or string "True"
+    write_stdout = params.get('write_stdout', False)
+    if write_stdout is True or write_stdout == "True":
         cmd = [
             "./chakra-core",
             "--write-stdout",
