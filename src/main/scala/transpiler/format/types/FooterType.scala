@@ -48,7 +48,7 @@ class FooterType(cssClasses: List[String]) extends CachedType(cssClasses) {
               footerHtml = replacePlaceholder(footerHtml, "CONTACT_NAME", contactName)
             }
           } catch {
-            case e: Exception => 
+            case e: Exception =>
               // If parsing fails, just use the template with default values
               footerHtml = replaceWithDefaults(footerHtml)
           }

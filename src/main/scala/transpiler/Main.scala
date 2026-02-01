@@ -79,7 +79,7 @@ object Main {
         opt[String]('f', "footer")
           .optional()
           .action((x, c) => c.copy(footer = x))
-          .text("Link for custom footer-url (optional, uses default if not provided)"),
+          .text("Base64 JSON footer config (optional; default placeholders used if not provided)"),
         checkConfig(c => {
           // We pattern match on outfile to make sure that
           // write-stdout and outfile are mutually exclusive options

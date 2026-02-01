@@ -1,4 +1,3 @@
-from asyncore import write
 from flask import Flask, request
 from flask_api import FlaskAPI
 import subprocess
@@ -13,30 +12,60 @@ SECRET_FLASK = os.environ.get("SECRET_FLASK", None)
 CODEBASE_PATH = os.environ.get("CODEBASE_PATH", None)
 
 
-@app.route("/", methods=["GET"])
+@app.route("/", methods=["GET", "POST"], strict_slashes=False)
 def transpiler_view():
-    params = {}
-    for key in request.args:
-        params[key] = urllib.parse.unquote(request.args.get(key))
+    # Support both GET (query params) and POST (JSON body) for backward compatibility
+    # POST is preferred to avoid URL length limits on production (Nginx ~8KB limit)
+    if request.method == "POST":
+        raw_params = request.json or {}
+        # URL-decode all POST parameters (they may come URL-encoded from the client)
+        params = {}
+        for key, value in raw_params.items():
+            if isinstance(value, str):
+                params[key] = urllib.parse.unquote(value)
+            else:
+                params[key] = value
+    else:
+        params = {}
+        for key in request.args:
+            params[key] = urllib.parse.unquote(request.args.get(key))
 
     if params.get('secret_token', None) != SECRET_FLASK:
-        raise "Invalid token"
+        raise Exception("Invalid token")
 
-    # Build optional footer argument
-    footer_arg = ""
+    # Build optional CLI args safely. If we pass `--header` with an empty value,
+    # scopt will consume the *next* token (often `--footer`) as the header value,
+    # making footer appear empty in Scala.
+    header_args = []
+    header_param = params.get('header', '')
+    if header_param:
+        header_args = ["--header", header_param]
+
+    footer_args = []
     footer_param = params.get('footer', '')
     if footer_param:
-        footer_arg = f"--footer '{footer_param}'"
+        footer_args = ["--footer", footer_param]
 
-    if params.get('write_stdout', "False") == "True":
-        _process = subprocess.Popen(f"./chakra-core \
-            --write-stdout \
-            -i \'{CODEBASE_PATH}{params['input_path']}\' \
-            -c \'{params['transpiler_components_path']}\' \
-               -m \'{params['menu']}\' --header {params['header']} {footer_arg}",
-                                    stdout=subprocess.PIPE, shell=True,
-                                    cwd=params['transpiler_path']
-                                    )
+    # Handle write_stdout as either boolean True or string "True"
+    write_stdout = params.get('write_stdout', False)
+    if write_stdout is True or write_stdout == "True":
+        cmd = [
+            "./chakra-core",
+            "--write-stdout",
+            "-i",
+            f"{CODEBASE_PATH}{params['input_path']}",
+            "-c",
+            params["transpiler_components_path"],
+            "-m",
+            params["menu"],
+        ] + header_args + footer_args
+
+        _process = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            cwd=params["transpiler_path"],
+        )
         stdoutdata, stderrdata = _process.communicate()
 
         if _process.returncode != 0:
@@ -45,16 +74,28 @@ def transpiler_view():
         return stdoutdata.decode('utf-8')
 
     else:
-        _process = subprocess.Popen(f"./chakra-core \
-            -i \'{CODEBASE_PATH}{params['input_path']}\' \
-            -o \'{CODEBASE_PATH}{params['output_path']}\' \
-            -c \'{params['transpiler_components_path']}\' \
-                 -m \'{params['menu']}\' --header {params['header']} {footer_arg}",
-                                    stdout=subprocess.PIPE, shell=True,
-                                    cwd=params['transpiler_path']
-                                    )
+        cmd = [
+            "./chakra-core",
+            "-i",
+            f"{CODEBASE_PATH}{params['input_path']}",
+            "-o",
+            f"{CODEBASE_PATH}{params['output_path']}",
+            "-c",
+            params["transpiler_components_path"],
+            "-m",
+            params["menu"],
+        ] + header_args + footer_args
 
-        _process.communicate()
+        _process = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            cwd=params["transpiler_path"],
+        )
+
+        stdoutdata, stderrdata = _process.communicate()
+
         if _process.returncode != 0:
             raise Exception("Error in generating html")
+
         return "published"
