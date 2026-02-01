@@ -108,20 +108,13 @@ abstract class CachedType(cssClasses: List[String], id: String = "")
   //TODO: Generalize this cache to any custom type
   implicit val memcachedCache: Cache[String] = MemcachedCache("localhost:11211")
 
-  // Debug logging helper
-  private def cacheDebugLog(msg: String): Unit = {
-    System.err.println(s"[CACHE DEBUG] $msg")
-  }
-
   def fetchFromAPI(
       url: String
   ): String = {
-    cacheDebugLog(s"Fetching from API URL: $url")
     val source = Source.fromURL(url)
     val strResponse: String =
       try source.mkString
       finally source.close()
-    cacheDebugLog(s"Fetched ${strResponse.length} chars from API")
     strResponse
   }
   def cacheResult(
@@ -129,7 +122,6 @@ abstract class CachedType(cssClasses: List[String], id: String = "")
       apiUrl: String,
       ttl: Int = 100
   ): String = {
-    cacheDebugLog(s"cacheResult called with key='$key', apiUrl='$apiUrl', ttl=$ttl minutes")
     try {
       val result =
         memcachedCache.caching(key)(ttl =
@@ -139,16 +131,12 @@ abstract class CachedType(cssClasses: List[String], id: String = "")
         )
       val output: String = result match {
         case Failure(exception) => {
-          cacheDebugLog(s"Cache FAILURE for key '$key': ${exception.getClass.getName}: ${exception.getMessage}")
           println(s"Error Caching Content: ${exception.getMessage()}")
           fetchFromAPI(apiUrl)
         }
         case Success(value) => {
-          cacheDebugLog(s"Cache SUCCESS for key '$key' - got value from cache or freshly fetched")
           value match {
-            case output: String => 
-              cacheDebugLog(s"Cached value length: ${output.length} chars")
-              output
+            case output: String => output
             case _ =>
               throw new CustomException(
                 s"Some Unexpected Error Occured during caching $key"
