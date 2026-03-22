@@ -10,6 +10,72 @@ load_dotenv()
 
 SECRET_FLASK = os.environ.get("SECRET_FLASK", None)
 CODEBASE_PATH = os.environ.get("CODEBASE_PATH", None)
+TRANSPILER_PATH = os.environ.get("TRANSPILER_PATH", None)
+TRANSPILER_BINARY_PATH = os.environ.get("TRANSPILER_BINARY_PATH", None)
+
+
+@app.route("/health", methods=["GET"], strict_slashes=False)
+def health_check():
+    # Keep this endpoint unauthenticated for orchestrator/load balancer checks.
+    return {"status": "ok", "service": "chakra-core"}, 200
+
+
+@app.route("/health/ready", methods=["GET"], strict_slashes=False)
+def readiness_check():
+    # Readiness checks runtime prerequisites required by the transpiler workflow.
+    errors = []
+
+    checks = {
+        "codebase_path": False,
+        "transpiler_path": None,
+        "transpiler_binary": False,
+    }
+
+    if not CODEBASE_PATH:
+        errors.append({"code": "CBS", "message": "CODEBASE_PATH is not set"})
+    else:
+        checks["codebase_path"] = os.path.isdir(CODEBASE_PATH)
+        if not checks["codebase_path"]:
+            errors.append({
+                "code": "CBD",
+                "message": f"CODEBASE_PATH does not exist: {CODEBASE_PATH}",
+            })
+
+    if TRANSPILER_PATH:
+        checks["transpiler_path"] = os.path.isdir(TRANSPILER_PATH)
+        if not checks["transpiler_path"]:
+            errors.append({
+                "code": "TPD",
+                "message": f"TRANSPILER_PATH does not exist: {TRANSPILER_PATH}",
+            })
+
+    binary_path = TRANSPILER_BINARY_PATH
+    if not binary_path and TRANSPILER_PATH:
+        binary_path = os.path.join(TRANSPILER_PATH, "chakra-core")
+    if not binary_path:
+        # Fallback to local project dir for deployments that place the binary here.
+        binary_path = os.path.join(os.path.dirname(__file__), "chakra-core")
+
+    checks["transpiler_binary"] = os.path.isfile(binary_path) and os.access(binary_path, os.X_OK)
+    if not checks["transpiler_binary"]:
+        errors.append({
+            "code": "TBN",
+            "message": f"Transpiler binary not found or not executable: {binary_path}",
+        })
+
+    if errors:
+        return {
+            "status": "not_ready",
+            "service": "chakra-core",
+            "errors": errors,
+            "checks": checks,
+        }, 503
+
+    return {
+        "status": "ok",
+        "service": "chakra-core",
+        "checks": checks,
+    }, 200
 
 
 @app.route("/", methods=["GET", "POST"], strict_slashes=False)
