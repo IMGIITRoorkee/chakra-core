@@ -1,5 +1,6 @@
 from flask import Flask, request
 from flask_api import FlaskAPI
+import hmac
 import subprocess
 import urllib.parse
 import os
@@ -10,6 +11,17 @@ load_dotenv()
 
 SECRET_FLASK = os.environ.get("SECRET_FLASK", None)
 CODEBASE_PATH = os.environ.get("CODEBASE_PATH", None)
+
+
+def _safe_path(relative: str, base: str):
+    """Return the full absolute path only if it stays within base. Returns None on traversal attempt."""
+    if not relative or not base:
+        return None
+    full = os.path.realpath(os.path.join(base, relative.lstrip('/')))
+    base_real = os.path.realpath(base)
+    if full != base_real and not full.startswith(base_real + os.sep):
+        return None
+    return full
 
 
 
@@ -76,7 +88,7 @@ def transpiler_view():
         for key in request.args:
             params[key] = urllib.parse.unquote(request.args.get(key))
 
-    if params.get('secret_token', None) != SECRET_FLASK:
+    if not SECRET_FLASK or not hmac.compare_digest(params.get('secret_token', ''), SECRET_FLASK):
         raise Exception("Invalid token")
 
     # Build optional CLI args safely. If we pass `--header` with an empty value,
@@ -94,12 +106,21 @@ def transpiler_view():
 
     # Handle write_stdout as either boolean True or string "True"
     write_stdout = params.get('write_stdout', False)
+    transpiler_path = params.get("transpiler_path", "")
+    if not transpiler_path or not os.path.isdir(transpiler_path):
+        raise Exception("Invalid transpiler_path")
+    transpiler_path = os.path.realpath(transpiler_path)
+
     if write_stdout is True or write_stdout == "True":
+        input_full = _safe_path(params.get('input_path', ''), CODEBASE_PATH)
+        if not input_full:
+            raise Exception("Invalid input_path")
+
         cmd = [
             "./chakra-core",
             "--write-stdout",
             "-i",
-            f"{CODEBASE_PATH}{params['input_path']}",
+            input_full,
             "-c",
             params["transpiler_components_path"],
             "-m",
@@ -110,7 +131,7 @@ def transpiler_view():
             cmd,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            cwd=params["transpiler_path"],
+            cwd=transpiler_path,
         )
         stdoutdata, stderrdata = _process.communicate()
 
@@ -120,12 +141,17 @@ def transpiler_view():
         return stdoutdata.decode('utf-8')
 
     else:
+        input_full = _safe_path(params.get('input_path', ''), CODEBASE_PATH)
+        output_full = _safe_path(params.get('output_path', ''), CODEBASE_PATH)
+        if not input_full or not output_full:
+            raise Exception("Invalid input_path or output_path")
+
         cmd = [
             "./chakra-core",
             "-i",
-            f"{CODEBASE_PATH}{params['input_path']}",
+            input_full,
             "-o",
-            f"{CODEBASE_PATH}{params['output_path']}",
+            output_full,
             "-c",
             params["transpiler_components_path"],
             "-m",
@@ -136,7 +162,7 @@ def transpiler_view():
             cmd,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            cwd=params["transpiler_path"],
+            cwd=transpiler_path,
         )
 
         stdoutdata, stderrdata = _process.communicate()
