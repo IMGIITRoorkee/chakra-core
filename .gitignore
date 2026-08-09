@@ -10,3 +10,9 @@ samples/
 sample/
 __pycache__/
 .env
+
+# Secrets: match any .env anywhere. The negation guards committed stencil
+# templates if this pattern is ever widened to *.env.
+.env
+.env.*
+!*stencil*
