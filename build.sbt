@@ -9,6 +9,8 @@ lazy val root = (project in file("."))
   .enablePlugins(JavaAppPackaging)
   .settings(
     name := "chakra-core",
+    // The transpiler writes into global singletons, so suites cannot share a JVM concurrently.
+    Test / parallelExecution := false,
     libraryDependencies += scalaTest % Test,
     libraryDependencies += scopt,
     libraryDependencies += scalaXml,

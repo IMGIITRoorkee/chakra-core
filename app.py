@@ -91,9 +91,7 @@ def transpiler_view():
     if not SECRET_FLASK or not hmac.compare_digest(params.get('secret_token', ''), SECRET_FLASK):
         raise Exception("Invalid token")
 
-    # Build optional CLI args safely. If we pass `--header` with an empty value,
-    # scopt will consume the *next* token (often `--footer`) as the header value,
-    # making footer appear empty in Scala.
+    # Omit --header entirely when empty; scopt would otherwise eat the next token as its value.
     header_args = []
     header_param = params.get('header', '')
     if header_param:

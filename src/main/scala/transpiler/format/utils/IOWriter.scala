@@ -23,7 +23,10 @@ object StringLanguageOutputWriter {
   def puts: Unit = sb.append("\n")
   def close = {}
 
-  def clear() = sb.clear()
+  def clear(): Unit = {
+    sb.clear()
+    indentLevel = 0
+  }
 
   /** Utility method that outputs several lines at once, splitting input by
     * newline. Useful to print out multi-line comments, as for docstrings.
