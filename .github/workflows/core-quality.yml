@@ -1,0 +1,71 @@
+name: core-quality
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  comments:
+    name: comment style
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Lint comments
+        run: |
+          git ls-files -z '*.scala' '*.sbt' '*.py' '*.sh' \
+            | xargs -0 python3 .github/scripts/comment_lint.py
+
+  python:
+    name: python syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Byte-compile the Flask shim
+        run: python3 -m py_compile app.py
+
+  test:
+    name: sbt test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: sbt/setup-sbt@v1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.ivy2/cache
+            ~/.sbt
+            ~/.cache/coursier
+          key: sbt-${{ runner.os }}-${{ hashFiles('build.sbt', 'project/**') }}
+          restore-keys: sbt-${{ runner.os }}-
+      # sbt test compiles main and test sources, so a separate compile job would
+      # only duplicate the dependency download.
+      - run: sbt -batch test
+
+  duplication:
+    name: duplication
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # Ratchet: the threshold sits just above today's level, so duplication
+      # cannot grow. Lower it as clones are removed.
+      - name: Copy-paste detection
+        run: >
+          npx --yes jscpd@4 .
+          --pattern "**/*.scala"
+          --ignore "**/target/**,**/project/target/**"
+          --min-lines 10 --min-tokens 70
+          --threshold 1
+          --reporters console

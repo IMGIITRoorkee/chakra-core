@@ -23,7 +23,7 @@ object SpecUtils {
   val rand = Random.alphanumeric
   // Pre Populate this ListSet only with the JS files you have to compulsarily load and that too
   // only if In a fixed order. And write it in the reverse order in which they are loaded.
-  var js: ListSet[String] =
+  private val defaultJs: ListSet[String] =
     ListSet(
       "icon-library.js",
       "social-icon.js",
@@ -33,10 +33,10 @@ object SpecUtils {
       "search.js"
     )
 
+  var js: ListSet[String] = defaultJs
+
   def importJS(jsFiles: ListSet[String]): Unit = {
     // TODO: Remove this randstr once we're stable with the Library in production
-    // We insert the script tags in reverse order of the ListSet, do NOT meddle too much with this
-    // Order in which the JS Files are loaded is VERY Important
     jsFiles.foldRight()((a, b) =>
       ioWriter.puts(
         s"<script src=\"${JSONConfig.getLibraryJSConfig()}${a}?rndstr='${rand take 10 mkString}'\"> </script>"
@@ -44,7 +44,16 @@ object SpecUtils {
     )
   }
 
-  var css: Set[String] = Set("index.css")
+  private val defaultCss: Set[String] = Set("index.css")
+
+  var css: Set[String] = defaultCss
+
+  // Restores the mutable transpile state that accumulates across a run.
+  def reset(): Unit = {
+    replaceAssets = false
+    js = defaultJs
+    css = defaultCss
+  }
 
   def importCSS(cssFiles: Set[String]): Unit = {
     {
@@ -103,7 +112,6 @@ object SpecUtils {
     val baseUrlMap = JSONConfig.getLibraryConfigMap("base_urls")
     val baseUrl = baseUrlMap(baseKey)
     val url = new StringBuilder
-    // First we build the base URL string
     // TODO: Use URIBuilder here
     url.append(
       s"$baseUrl/${URLEncoder.encode(apiName, "UTF-8").replace("+", "%20")}"

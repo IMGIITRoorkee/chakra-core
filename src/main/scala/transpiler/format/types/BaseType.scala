@@ -33,9 +33,7 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
 
   def htmlTag = "div"
 
-  // Filtering out the listif it contains "" or null beacuse of a
-  // option atribute not present in the XML Component to avoid blank
-  // spaces in class name and then converting List to String
+  // Empty and null CSS classes are dropped so the class attribute has no blank gaps.
   def writeHeader(component: Component): Unit = {
     val header: StringBuilder = new StringBuilder
     header.append(

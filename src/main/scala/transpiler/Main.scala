@@ -21,9 +21,7 @@ the filename to transpile into HTML/CSS here. Magic begins!!
  */
 object Main {
 
-  // This is the config class that is parsed from the command line
-  // arguments that the transpiler gets. Right now contains just a
-  // single filename
+  // Config parsed from the transpiler's command line arguments.
 
   case class ExecConfig(
       xmlFilename: String = "", // XML Filename input
