@@ -70,7 +70,7 @@ object StudentList {
   def parseNode(xmlNode: xml.Node): StudentList = {
     val branchName = utils.getAttrib(xmlNode, "branch")
     branchName match {
-      case "" => CustomException("Branch Name empty in Notice List")
+      case "" => throw CustomException("Branch Name empty in Student List")
       case _  =>
     }
     val queryParams = Seq(("branch_name" -> branchName)) ++ {

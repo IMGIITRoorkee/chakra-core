@@ -213,7 +213,7 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
                 ioWriter.dec
                 typObj.writeFooter()
               }
-              case None => CustomException("Type Matching returned None")
+              case None => throw CustomException("Type Matching returned None")
             }
           }
           case _ =>

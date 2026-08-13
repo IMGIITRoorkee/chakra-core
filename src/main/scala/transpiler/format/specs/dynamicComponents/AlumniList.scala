@@ -69,8 +69,8 @@ object AlumniList {
     val branchName = utils.getAttrib(xmlNode, "branch")
     val year = utils.getAttrib(xmlNode, "year")
     (branchName, year) match {
-      case ("", _) => CustomException("Branch Name empty in Alumni List")
-      case (_, "") => CustomException("Year empty in Alumni List")
+      case ("", _) => throw CustomException("Branch Name empty in Alumni List")
+      case (_, "") => throw CustomException("Year empty in Alumni List")
 
       case _ =>
     }

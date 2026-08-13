@@ -60,7 +60,7 @@ object NoticeList {
 
     // Banner Name must not be empty
     bannerName match {
-      case "" => CustomException("Banner Name empty in Notice List")
+      case "" => throw CustomException("Banner Name empty in Notice List")
       case _  =>
     }
 
