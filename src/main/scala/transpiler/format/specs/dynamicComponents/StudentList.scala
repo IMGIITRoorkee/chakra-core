@@ -30,7 +30,7 @@ object StudentList {
       .getStringFromResponse(json, "enrolmentNumber")}</TableValueCell>
         <TableValueCell>${utils
       .getStringFromResponse(json, "fullName")}</TableValueCell>
-      <TableValueCell>${branchName}</TableValueCell>
+      <TableValueCell>${utils.getXMLSafeString(branchName)}</TableValueCell>
         </TableRow>
         """)
     xmlString.result()
