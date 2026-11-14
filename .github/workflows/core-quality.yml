@@ -19,15 +19,15 @@ jobs:
             | xargs -0 python3 .github/scripts/comment_lint.py
 
   python:
-    name: python syntax
+    name: python 3.6 tests
     runs-on: ubuntu-latest
+    # Production runs app.py on Python 3.6, which setup-python no longer ships.
+    container: python:3.6
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Byte-compile the Flask shim
-        run: python3 -m py_compile app.py
+      - run: pip install -r requirements.txt
+      - name: Test the Flask shim
+        run: python -m unittest -v
 
   test:
     name: sbt test
