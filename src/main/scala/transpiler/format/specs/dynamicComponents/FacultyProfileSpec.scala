@@ -402,6 +402,11 @@ object FacultyProfile {
     val modifiedEmail = email.replace("@", "[at]")
     val modifiedDesignation =
       designation.split(" ").map(_.capitalize).mkString(" ")
+    val resumeXML =
+      if (resume.isEmpty) ""
+      else s"""<Button link="https://channeli.in$resume">
+				Download Resume
+			</Button>"""
     var locationXML = ""
     if (location.length() > 0)
       locationXML = s"""
@@ -449,9 +454,7 @@ object FacultyProfile {
 			</Image>
 		</FirstContainer>
 		<SecondContainer vertical-alignment=\"center\">
-			<Button link="$resume">
-				Download Resume
-			</Button>
+			$resumeXML
 			<TypographyText type="intro-text">
 				$fullName
 			</TypographyText>
@@ -504,8 +507,7 @@ object FacultyProfile {
       email = email,
       phone = phone,
       website = utils.getStringFromResponse(jsonResult, "personalWebsite"),
-      resume =
-        s"https://channeli.in/${utils.getStringFromResponse(jsonResult, "resume")}",
+      resume = utils.getStringFromResponse(jsonResult, "resume"),
       location = utils.getStringFromResponse(jsonResult, "address")
     )
   }
