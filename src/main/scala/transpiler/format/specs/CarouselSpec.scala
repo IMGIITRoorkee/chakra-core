@@ -26,7 +26,12 @@ object Carousel {
       children: Seq[Component]
   ): Carousel = {
 
-    return new Carousel(children)
+    // Only the first slide is visible at load; the rest download when the carousel reaches them.
+    val slides = children.zipWithIndex.map {
+      case (image: FluidImage, index) if index > 0 => image.withLazyLoad
+      case (child, _)                               => child
+    }
+    return new Carousel(slides)
 
   }
 

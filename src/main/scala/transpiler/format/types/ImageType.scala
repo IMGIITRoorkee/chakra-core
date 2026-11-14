@@ -15,16 +15,19 @@ class ImageType(cssClasses: List[String])
     super.writeHeader(component)
     ioWriter.inc
     component match {
-      case fluidSpec: FluidImageSpec => 
-            ioWriter.puts(
-              s"<img src=\"${fluidSpec.src}\" alt=\"${fluidSpec.alt}\" contentLink=\"${fluidSpec.contentLink}\" />"
-            )
+      case fluidSpec: FluidImageSpec =>
+        writeImg(fluidSpec.src, fluidSpec.alt, fluidSpec.contentLink, fluidSpec.lazyLoad)
       case imageSpec: ImageSpec =>
-        ioWriter.puts(
-          s"<img src=\"${imageSpec.src}\" alt=\"${imageSpec.alt}\" contentLink=\"${imageSpec.contentLink}\" />"
-        )
+        writeImg(imageSpec.src, imageSpec.alt, imageSpec.contentLink, lazyLoad = true)
     }
     ioWriter.dec
+  }
+
+  private def writeImg(src: String, alt: String, contentLink: String, lazyLoad: Boolean): Unit = {
+    val loading = if (lazyLoad) " loading=\"lazy\"" else ""
+    ioWriter.puts(
+      s"<img src=\"$src\" alt=\"$alt\" contentLink=\"$contentLink\"$loading decoding=\"async\" />"
+    )
   }
 }
 

@@ -1,0 +1,14 @@
+<FullWidthContainer>
+    <Carousel>
+        <FluidImage src="Alpha" alt="Bravo">
+        </FluidImage>
+        <FluidImage src="Charlie" alt="Delta">
+        </FluidImage>
+        <FluidImage src="Echo" alt="Foxtrot">
+        </FluidImage>
+    </Carousel>
+    <FluidImage src="Golf" alt="Hotel">
+    </FluidImage>
+    <Image src="India" alt="Juliet">
+    </Image>
+</FullWidthContainer>

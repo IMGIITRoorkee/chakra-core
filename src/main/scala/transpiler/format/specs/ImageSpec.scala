@@ -48,6 +48,7 @@ abstract class FluidImageSpec(
   val alt: String,
   children: Seq[Component],
   val contentLink: String = "", 
+  val lazyLoad: Boolean = false,
   )
     extends ParentNodeComponent(children) {}
 class FluidImage(
@@ -56,8 +57,12 @@ class FluidImage(
   alt: String, 
   children: Seq[Component], 
   contentLink: String = "",
+  lazyLoad: Boolean = false,
   )
-    extends FluidImageSpec(innerText, src, alt, children, contentLink) {
+    extends FluidImageSpec(innerText, src, alt, children, contentLink, lazyLoad) {
+
+  def withLazyLoad: FluidImage =
+    new FluidImage("", src, alt, getChildren, contentLink, lazyLoad = true)
 
   override def componentName: String = "FluidImage"
 
