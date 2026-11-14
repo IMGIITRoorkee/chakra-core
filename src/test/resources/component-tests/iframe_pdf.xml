@@ -1,0 +1,11 @@
+<SixtyFortyContainer>
+    <FirstContainer activeKeyword="sixtyforty" vertical-alignment="center">
+        <Iframe height="500px" title="" src="https://www.iitr.ac.in/sric/rnddoc/Newsletter_July26.pdf"></Iframe>
+        <Iframe height="500px" title="R&amp;D Newsletter" src="https://example.org/docs/Annual%20Report.PDF?v=2&amp;x=1#page=3"></Iframe>
+        <Iframe height="500px" title="" src="https://example.org/files/Fee%20Structure+2026.pdf"></Iframe>
+    </FirstContainer>
+    <SecondContainer activeKeyword="sixtyforty" vertical-alignment="center">
+        <Iframe height="500px" title="" src="https://example.org/files/100%.pdf"></Iframe>
+        <Iframe height="500px" title="viewer" src="https://docs.google.com/viewer?url=x.pdf"></Iframe>
+    </SecondContainer>
+</SixtyFortyContainer>

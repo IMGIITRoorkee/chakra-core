@@ -44,6 +44,7 @@ class ComponentGoldenSpec extends AnyFlatSpec with Matchers {
     "container" -> "",
     "iconCard" -> "",
     "iframe" -> "",
+    "iframe_pdf" -> "",
     "image-accordion" -> "",
     "images" -> "",
     "link" -> "",
