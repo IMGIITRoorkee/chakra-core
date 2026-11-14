@@ -77,32 +77,16 @@ class HeadType(cssClasses: List[String]) extends RawType(cssClasses) {
 class MetaType(cssClasses: List[String]) extends RawType(cssClasses) {
   override def htmlTag: String = "meta"
 
-  def makeAttribString(metaSpec: Meta): String = {
-    var attribString = StringBuilder.newBuilder
-
-    if (metaSpec.charset.equals("") == false) {
-      attribString.append(s"charset=\"${metaSpec.charset}\"")
-    }
-
-    if (metaSpec.name.equals("") == false) {
-      attribString.append(s"name=\"${metaSpec.name}\"")
-    }
-
-    if (metaSpec.property.equals("") == false) {
-      attribString.append(s"property=\"${metaSpec.property}\"")
-    }
-
-    if (metaSpec.content.equals("") == false) {
-      attribString.append(s"content=\"${metaSpec.content}\"")
-    }
-
-    if (metaSpec.httpEquiv.equals("") == false) {
-      attribString.append(s"httpEquiv=\"${metaSpec.httpEquiv}\"")
-    }
-
-    attribString.toString()
-
-  }
+  def makeAttribString(metaSpec: Meta): String =
+    Seq(
+      "charset" -> metaSpec.charset,
+      "name" -> metaSpec.name,
+      "property" -> metaSpec.property,
+      "content" -> metaSpec.content,
+      "http-equiv" -> metaSpec.httpEquiv
+    ).collect {
+      case (attrib, value) if value.nonEmpty => s"$attrib=\"$value\""
+    }.mkString(" ")
 
   override def writeHeader(component: Component): Unit = {
 

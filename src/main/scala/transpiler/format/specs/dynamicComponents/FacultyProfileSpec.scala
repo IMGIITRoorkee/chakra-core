@@ -5,6 +5,7 @@ import transpiler.format.specs.{ParentNodeComponent, Component}
 import transpiler.format.types.FacultyProfileType
 import transpiler.format.types._
 import transpiler.format.XMLTree
+import java.nio.charset.StandardCharsets.UTF_8
 import java.util.Base64
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 
@@ -763,7 +764,7 @@ object FacultyProfile {
           if (heading.contains("Paper") || heading.contains("Publication")) {
             xmlStringOfMiscellaneous += getBase64edContent(
               "Publications",
-              new String(Base64.getEncoder().encode(description.getBytes()))
+              Base64.getEncoder().encodeToString(description.getBytes(UTF_8))
             )
           }
         }
@@ -771,7 +772,7 @@ object FacultyProfile {
           if (heading.contains("Book")) {
             xmlStringOfMiscellaneous += getBase64edContent(
               "Books",
-              new String(Base64.getEncoder().encode(description.getBytes()))
+              Base64.getEncoder().encodeToString(description.getBytes(UTF_8))
             )
           }
         }
@@ -779,7 +780,7 @@ object FacultyProfile {
           if (heading.contains("Collaboration")) {
             xmlStringOfMiscellaneous += getBase64edContent(
               "Collaborations",
-              new String(Base64.getEncoder().encode(description.getBytes()))
+              Base64.getEncoder().encodeToString(description.getBytes(UTF_8))
             )
           }
         }
@@ -787,7 +788,7 @@ object FacultyProfile {
         if (heading.contains("Patent")) {
           xmlStringOfMiscellaneous += getBase64edContent(
             "Patents",
-            new String(Base64.getEncoder().encode(description.getBytes()))
+            Base64.getEncoder().encodeToString(description.getBytes(UTF_8))
           )
         }
       }
@@ -1119,7 +1120,7 @@ object FacultyProfile {
         if (shouldShowHeadingUnderMiscellaneous(heading)) {
           xmlStringOfMiscellaneous += getBase64edContent(
             heading,
-            new String(Base64.getEncoder().encode(description.getBytes()))
+            Base64.getEncoder().encodeToString(description.getBytes(UTF_8))
           )
         }
 

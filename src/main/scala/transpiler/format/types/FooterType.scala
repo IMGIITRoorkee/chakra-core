@@ -9,6 +9,7 @@ import transpiler.format.utils.{
 }
 import transpiler.format.CustomException
 
+import java.nio.charset.StandardCharsets.UTF_8
 import java.util.Base64
 import org.json4s._
 import org.json4s.jackson.JsonMethods._
@@ -32,7 +33,7 @@ class FooterType(cssClasses: List[String]) extends CachedType(cssClasses) {
         // Parse footer config and replace placeholders
         if (footerSpec.footerConfig.nonEmpty) {
           try {
-            val decodedConfig = new String(Base64.getDecoder.decode(footerSpec.footerConfig))
+            val decodedConfig = new String(Base64.getDecoder.decode(footerSpec.footerConfig), UTF_8)
             val config = parse(decodedConfig).extract[Map[String, Any]]
             
             val contactPhone = config.getOrElse("contact_phone", "").toString

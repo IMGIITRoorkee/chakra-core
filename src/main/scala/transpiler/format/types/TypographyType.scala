@@ -20,7 +20,7 @@ class TypographyTextType(cssClasses: List[String], id: String = "")
           id match {
             case "" =>
             case _ =>
-              element.append(s"id=\"$id\"")
+              element.append(s" id=\"$id\"")
           }
           element.append(s">")
           ioWriter.puts(element.result)

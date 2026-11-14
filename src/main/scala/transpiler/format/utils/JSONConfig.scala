@@ -18,7 +18,7 @@ object JSONConfig {
 
   def createConfig(fileName: String): Unit = {
 
-    val fileContents = Source.fromFile(fileName).getLines.mkString
+    val fileContents = Source.fromFile(fileName, "UTF-8").getLines.mkString
 
     configMap = jsonStrToMap(fileContents)
 

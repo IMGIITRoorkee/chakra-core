@@ -11,6 +11,7 @@ import transpiler.format.CustomException
 import transpiler.format.XMLTree
 import scala.collection.mutable.LinkedHashMap
 import scala.collection.mutable.HashMap
+import java.nio.charset.StandardCharsets.UTF_8
 import java.util.Base64
 
 class Menu(
@@ -35,7 +36,8 @@ object Menu {
   ): Menu = {
     val link = utils.getAttrib(xmlNode, "link")
     val menu_json = new String(
-      Base64.getDecoder().decode(menu.getBytes())
+      Base64.getDecoder().decode(menu),
+      UTF_8
     )
     val xmlString = new StringBuilder
     xmlString.append(s"<FlexBox>")

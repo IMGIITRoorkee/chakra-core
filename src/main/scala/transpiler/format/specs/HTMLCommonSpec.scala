@@ -121,8 +121,10 @@ object Head {
 
     val viewportMeta =
       new Meta("", "", "width=device-width, initial-scale=1.0", "", "viewport", "")
+    // Charset leads the head so the declaration lands in the first 1024 bytes.
+    val charsetMeta = new Meta("", "utf-8", "", "", "", "")
     return new Head(
-      children ++ Seq(viewportMeta),
+      Seq(charsetMeta) ++ children ++ Seq(viewportMeta),
       innerText,
       utils.getAttrib(xmlNode, "title")
     )

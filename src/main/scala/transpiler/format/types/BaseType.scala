@@ -41,7 +41,7 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
     )
     id match {
       case "" =>
-      case _  => header.append(s"id=\"$id\"")
+      case _  => header.append(s" id=\"$id\"")
     }
     header.append(s">")
     ioWriter.puts(header.result)
@@ -109,7 +109,7 @@ abstract class CachedType(cssClasses: List[String], id: String = "")
   def fetchFromAPI(
       url: String
   ): String = {
-    val source = Source.fromURL(url)
+    val source = Source.fromURL(url, "UTF-8")
     val strResponse: String =
       try source.mkString
       finally source.close()

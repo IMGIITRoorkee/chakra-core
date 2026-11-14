@@ -1,6 +1,6 @@
 package transpiler
 
-import java.io.File
+import java.io.PrintStream
 import java.io.PrintWriter
 
 import scopt.OParser
@@ -119,10 +119,11 @@ object Main {
         }
 
         if (config.writeToStdout == true) {
-          System.out.println(ioWriter.result)
+          // Both output paths pin UTF-8; the JVM default follows the locale.
+          new PrintStream(System.out, true, "UTF-8").println(ioWriter.result)
           System.exit(0)
         }
-        val writer = new PrintWriter(new File(config.outFilename))
+        val writer = new PrintWriter(config.outFilename, "UTF-8")
         writer.write(ioWriter.result)
         writer.close
         println(

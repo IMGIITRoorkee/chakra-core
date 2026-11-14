@@ -3,6 +3,7 @@ package transpiler.format.types
 import transpiler.format.specs.Component
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
 import transpiler.format.specs.Content
+import java.nio.charset.StandardCharsets.UTF_8
 import java.util.Base64
 import transpiler.format.CustomException
 
@@ -36,7 +37,8 @@ class ContentType(cssClasses: List[String]) extends RawType(cssClasses) {
         content.isBase64 match {
           case true => {
             var contentString: String = new String(
-              Base64.getDecoder().decode(content.getInnerText.getBytes())
+              Base64.getDecoder().decode(content.getInnerText),
+              UTF_8
             )
             replaceMap.foreach {
               case (key, value) => {

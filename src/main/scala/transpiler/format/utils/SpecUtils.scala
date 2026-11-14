@@ -152,7 +152,7 @@ object SpecUtils {
     var data = ""
     if (entity != null) {
       val inputStream = entity.getContent
-      data = io.Source.fromInputStream(inputStream).getLines.mkString
+      data = io.Source.fromInputStream(inputStream, "UTF-8").getLines.mkString
       inputStream.close
     }
     client.getConnectionManager.shutdown
