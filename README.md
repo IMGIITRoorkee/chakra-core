@@ -92,3 +92,12 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
 - Header and Footer not included as possible children because they would be inserted from their respective specfiles
 
 - Using components.json instead of yaml because scala doesn't have a native yaml parser we need to use native java class for the same.
+# Student List
+
+`<StudentList branch="..." year="..." program="..."/>` renders a table of the students Channel i returns from `student_list/`.
+
+| Attribute | Required | Meaning |
+| --- | --- | --- |
+| `branch` | yes | Channel i branch name, sent as `branch_name`. It must match Channel i exactly, so it cannot be used to rename a department. |
+| `year` | no | Year of study, sent as `year`. |
+| `program` | no | Text shown in the PROGRAM column. Blank or missing shows `branch`. Set it when the Channel i branch name is out of date, for example after a department is renamed. |
