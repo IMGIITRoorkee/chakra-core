@@ -21,7 +21,7 @@ class StudentList(children: List[Component])
 
 object StudentList {
 
-  def getStudentXML(json: Map[String, Any], branchName: String): String = {
+  def getStudentXML(json: Map[String, Any], program: String): String = {
     val xmlString = new StringBuilder
 
     xmlString.append(s"""
@@ -30,14 +30,14 @@ object StudentList {
       .getStringFromResponse(json, "enrolmentNumber")}</TableValueCell>
         <TableValueCell>${utils
       .getStringFromResponse(json, "fullName")}</TableValueCell>
-      <TableValueCell>${utils.getXMLSafeString(branchName)}</TableValueCell>
+      <TableValueCell>${utils.getXMLSafeString(program)}</TableValueCell>
         </TableRow>
         """)
     xmlString.result()
 
   }
 
-  def getStudentListXML(students: List[Any], branchName: String): String = {
+  def getStudentListXML(students: List[Any], program: String): String = {
 
     val xmlString = new StringBuilder
 
@@ -55,7 +55,7 @@ object StudentList {
     students.foreach { student =>
       student match {
         case s: Map[String, Any] @unchecked =>
-          xmlString.append(getStudentXML(s, branchName))
+          xmlString.append(getStudentXML(s, program))
         case _ =>
       }
 
@@ -66,6 +66,12 @@ object StudentList {
     xmlString.result()
 
   }
+
+  def programLabel(xmlNode: xml.Node): String =
+    utils.getAttrib(xmlNode, "program").trim match {
+      case ""      => utils.getAttrib(xmlNode, "branch")
+      case program => program
+    }
 
   def parseNode(xmlNode: xml.Node): StudentList = {
     val branchName = utils.getAttrib(xmlNode, "branch")
@@ -92,7 +98,7 @@ object StudentList {
     val xmlTree = XMLTree.fromString(
       getStudentListXML(
         utils.getListFromResponse(response, "studentList"),
-        branchName
+        programLabel(xmlNode)
       )
     )
 
