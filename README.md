@@ -101,3 +101,18 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
 | `branch` | yes | Channel i branch name, sent as `branch_name`. It must match Channel i exactly, so it cannot be used to rename a department. |
 | `year` | no | Year of study, sent as `year`. |
 | `program` | no | Text shown in the PROGRAM column. Blank or missing shows `branch`. Set it when the Channel i branch name is out of date, for example after a department is renamed. |
+
+# Faculty List
+
+`<FacultyList department_code="..."/>` renders the faculty cards Channel i returns from `faculty_list/`, one section per group, in the order below.
+
+| Attribute | Default | Section |
+| --- | --- | --- |
+| `show_active_faculty` | `true` | Current faculty, without a heading |
+| `show_retired_faculty` | `true` | Retired Faculty |
+| `show_ex_faculty` | `false` | Ex Faculty |
+| `show_adjunct_faculty` | `false` | Adjunct Faculty |
+| `show_visiting_faculty` | `false` | Visiting Faculty |
+| `show_professor_of_practice` | `false` | Professor Of Practice |
+
+To place other content between two sections, use two lists around it: the first with only the current faculty, the second with `show_active_faculty="false"`.
