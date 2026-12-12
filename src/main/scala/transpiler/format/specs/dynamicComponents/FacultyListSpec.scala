@@ -32,6 +32,12 @@ object FacultyList {
       case code => code
     }
 
+    val show_active_faculty: Boolean =
+      utils.getAttrib(xmlNode, "show_active_faculty") match {
+        case "true"  => true
+        case ""      => true
+        case "false" => false
+      }
     // weather to show or not the retired faculties. (by default true)
     val show_retired_faculty: Boolean =
       utils.getAttrib(xmlNode, "show_retired_faculty") match {
@@ -84,7 +90,9 @@ object FacultyList {
         </FlexBox>
 """
     var xmlTree: XMLTree = XMLTree.fromString(xmlString)
-    children = children :+ xmlTree.generateCompleteSpec()
+    if (show_active_faculty) {
+      children = children :+ xmlTree.generateCompleteSpec()
+    }
 
     if (show_retired_faculty) {
       xmlString =
