@@ -1,0 +1,9 @@
+<HTML>
+    <Head title="अनुसंधान"></Head>
+    <Body>
+        <FlexBox>
+            <TypographyText type="section-heading">अनुसंधान एवं विकास</TypographyText>
+            <TypographyText type="intro-text">जल संसाधन विकास एवं प्रबंधन विभाग</TypographyText>
+        </FlexBox>
+    </Body>
+</HTML>

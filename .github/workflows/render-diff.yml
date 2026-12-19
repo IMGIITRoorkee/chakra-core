@@ -1,0 +1,62 @@
+name: render-diff
+
+# Renders a fixed set of pages with the base branch and with the PR, and reports what changed.
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'build.sbt'
+      - 'project/**'
+      - 'components.json'
+      - '.github/scripts/render_diff.py'
+      - '.github/workflows/render-diff.yml'
+      - '.github/actions/setup-sbt/**'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: render diff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-sbt
+      - name: Build the base branch and this PR
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add "$RUNNER_TEMP/base" "$BASE_SHA"
+          for tree in "$RUNNER_TEMP/base" "$PWD"; do
+            (cd "$tree" && sbt -batch dist && unzip -q -o target/universal/chakra-core-0.2.0-SNAPSHOT.zip -d target/universal/)
+          done
+      - name: Render every fixture with both builds
+        run: |
+          mkdir -p "$RUNNER_TEMP/render-diff-comment"
+          python3 .github/scripts/render_diff.py \
+            --base-bin "$RUNNER_TEMP/base/target/universal/chakra-core-0.2.0-SNAPSHOT/bin/chakra-core" \
+            --head-bin target/universal/chakra-core-0.2.0-SNAPSHOT/bin/chakra-core \
+            --base-components "$RUNNER_TEMP/base/components.json" \
+            --head-components components.json \
+            --corpus src/test/resources/component-tests \
+            --corpus src/test/resources/render-diff \
+            --summary "$RUNNER_TEMP/render-diff-comment/summary.md"
+      - name: Save the summary for the PR comment
+        if: always()
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/render-diff-comment"
+          echo "$PR_NUMBER" > "$RUNNER_TEMP/render-diff-comment/pr-number"
+          if [ -f "$RUNNER_TEMP/render-diff-comment/summary.md" ]; then
+            cat "$RUNNER_TEMP/render-diff-comment/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: render-diff-comment
+          path: ${{ runner.temp }}/render-diff-comment
+          retention-days: 7

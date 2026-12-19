@@ -1,0 +1,11 @@
+<HTML>
+    <Head title="Research &amp; Development"></Head>
+    <Body>
+        <FlexBox>
+            <TypographyText type="section-heading">Research &amp; Development</TypographyText>
+            <TypographyText type="sub-heading">Sponsored projects</TypographyText>
+            <TypographyText type="intro-text">Projects funded in 2025 &lt; 2026.</TypographyText>
+            <Icon name="filter_list" height="16px" width="16px"></Icon>
+        </FlexBox>
+    </Body>
+</HTML>
