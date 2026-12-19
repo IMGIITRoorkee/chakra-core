@@ -26,6 +26,7 @@ class ButtonType(cssClasses: List[String]) extends RawType(cssClasses) {
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )
+      case other => unexpected(other)
     }
   }
 }

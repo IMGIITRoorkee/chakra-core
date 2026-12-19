@@ -33,6 +33,7 @@ class TypographyTextType(cssClasses: List[String], id: String = "")
         }
 
       }
+      case other => unexpected(other)
     }
   }
 
@@ -51,6 +52,7 @@ class TypographyLinkType(cssClasses: List[String])
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )
+      case other => unexpected(other)
     }
   }
 

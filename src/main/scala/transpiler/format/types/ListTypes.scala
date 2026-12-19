@@ -20,6 +20,7 @@ class ListItemType(cssClasses: List[String]) extends RawType(cssClasses) {
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" onclick=\"{window.location = '${listItemSpec.link}'}\">"
         )
+      case other => unexpected(other)
     }
   }
 
@@ -39,6 +40,7 @@ class NoticeItemType(cssClasses: List[String]) extends RawType(cssClasses) {
             .mkString(" ")}\" onclick=\"window.open('${noticeItemSpec.link}')\">"
         )
       }
+      case other => unexpected(other)
     }
 
   }
@@ -100,6 +102,7 @@ class EventItemType(cssClasses: List[String]) extends RawType(cssClasses) {
         ioWriter.dec
 
       }
+      case other => unexpected(other)
     }
 
   }
@@ -128,6 +131,7 @@ class BulletedListType(cssClasses: List[String]) extends ListType(cssClasses) {
         ioWriter.puts(s"<$htmlTag class=\"${cssClasses
           .filter(p => p != null && !p.equals(""))
           .mkString(" ")}\" data-icon=\"${bulletedListSpec.dataIcon}\"  >")
+      case other => unexpected(other)
     }
 
   }

@@ -34,6 +34,19 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
   def htmlTag = "div"
 
   // Empty and null CSS classes are dropped so the class attribute has no blank gaps.
+  // A component of the wrong kind fails with both names instead of a bare MatchError.
+  protected def unexpected(component: Component): Nothing =
+    throw CustomException(
+      s"${getClass.getSimpleName} cannot render <${component.componentName}>"
+    )
+
+  // Renderers that read children by position check the count first.
+  protected def requireChildren(component: ParentNodeComponent, count: Int): Unit =
+    if (component.getChildren.length < count)
+      throw CustomException(
+        s"<${component.componentName}> needs at least $count ${if (count == 1) "child" else "children"}, found ${component.getChildren.length}"
+      )
+
   def writeHeader(component: Component): Unit = {
     val header: StringBuilder = new StringBuilder
     header.append(

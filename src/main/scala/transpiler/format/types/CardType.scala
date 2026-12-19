@@ -40,12 +40,14 @@ class NumberedCardType(cssClasses: List[String]) extends RawType(cssClasses) {
         ioWriter.puts("</div>")
 
         // Description
+        requireChildren(numberCardSpec, 1)
         var child = numberCardSpec.getChildren(0)
         child.rawType match {
           case Some(typObj) => typObj.write(child)
           case None         => throw CustomException("Type Object Not found")
         }
       }
+      case other => unexpected(other)
     }
 
     ioWriter.dec
@@ -88,6 +90,7 @@ class SpotlightCardType(cssClasses: List[String]) extends CardType(cssClasses) {
         ioWriter.puts(
           s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" onclick=\"{window.location = '${spotlightSpec.link}'}\" >"
         )
+      case other => unexpected(other)
     }
 
   }
@@ -95,6 +98,7 @@ class SpotlightCardType(cssClasses: List[String]) extends CardType(cssClasses) {
 
     component match {
       case miniImageCardComponent: SpotlightCard => {
+        requireChildren(miniImageCardComponent, 1)
         var child = miniImageCardComponent.getChildren(0)
         child.rawType match {
           case Some(typObj) => typObj.write(child)
@@ -120,6 +124,7 @@ class CompleteInfoCardType(cssClasses: List[String])
     ioWriter.inc
     component match {
       case completeInfoCard: CompleteInfoCard => {
+        requireChildren(completeInfoCard, 3)
 
         ioWriter.puts("<div class=\"flex\">")
         ioWriter.inc
@@ -163,6 +168,7 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
 
     component match {
       case facultyCardComponent: FacultyCard => {
+        requireChildren(facultyCardComponent, 2)
         var child = facultyCardComponent.getChildren(0)
         child.rawType match {
           case Some(typObj) => typObj.write(child)
@@ -254,6 +260,7 @@ class QuoteCardType(cssClasses: List[String]) extends CardType(cssClasses) {
     ioWriter.inc
     component match {
       case quoteCard: QuoteCard => {
+        requireChildren(quoteCard, 5)
         var i = 0
         for (i <- 0 until 5) {
           if (i == 0) {
@@ -294,6 +301,7 @@ class ContactCardType(cssClasses: List[String]) extends CardType(cssClasses) {
     ioWriter.inc
     component match {
       case contactCard: ContactCard => {
+        requireChildren(contactCard, 8)
         var i = 0
         for (i <- 0 until 8) {
           if (i == 3) {

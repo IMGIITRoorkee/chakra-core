@@ -14,6 +14,7 @@ class ProfilePlaceholderType(cssClasses: List[String])
           s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" onclick=\"window.open('${profilePlaceholderSpec.link}')\">"
         )
       }
+      case other => unexpected(other)
     }
   }
 

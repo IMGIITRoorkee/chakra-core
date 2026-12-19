@@ -26,6 +26,7 @@ abstract class DividedContainerType(cssClasses: List[String])
 
     component match {
       case dividedContainerSpec: DividedContainerSpec => {
+        requireChildren(dividedContainerSpec, 2)
 
         ioWriter.inc
 
@@ -43,6 +44,7 @@ abstract class DividedContainerType(cssClasses: List[String])
         ioWriter.dec
 
       }
+      case other => unexpected(other)
     }
 
     ioWriter.dec
@@ -64,6 +66,7 @@ class FirstContainerType(cssClasses: List[String])
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )
+      case other => unexpected(other)
     }
   }
 }
@@ -79,6 +82,7 @@ class SecondContainerType(cssClasses: List[String])
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )
+      case other => unexpected(other)
     }
   }
 }
@@ -117,12 +121,17 @@ class TabContainerType(cssClasses: List[String])
           {
             child match {
               case tabsSpec: Tab => {
+                requireChildren(tabsSpec, 1)
                 tabsSpec.rawType match {
                   case Some(value) => value.write(tabsSpec)
                   case _ => throw CustomException("Tabs Type Not found!")
                 }
                 contentList = contentList ++ List(tabsSpec.getChildren(0))
               }
+              case stray =>
+                throw CustomException(
+                  s"<TabContainer> only takes <Tab> children, found <${stray.componentName}>"
+                )
             }
           }
         }
@@ -142,6 +151,7 @@ class TabContainerType(cssClasses: List[String])
         ioWriter.puts(s"</div>")
 
       }
+      case other => unexpected(other)
     }
 
   }

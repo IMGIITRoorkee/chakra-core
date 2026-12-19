@@ -21,6 +21,7 @@ class IframeType(cssClasses: List[String]) extends RawType(cssClasses) {
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" src=\"${iframeSpec.src}\" height=\"${iframeSpec.height}\" title=\"${iframeSpec.title}\" loading=\"lazy\">"
         )
+      case other => unexpected(other)
     }
   }
 

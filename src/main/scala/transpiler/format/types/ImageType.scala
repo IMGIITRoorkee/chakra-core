@@ -19,6 +19,7 @@ class ImageType(cssClasses: List[String])
         writeImg(fluidSpec.src, fluidSpec.alt, fluidSpec.contentLink, fluidSpec.lazyLoad)
       case imageSpec: ImageSpec =>
         writeImg(imageSpec.src, imageSpec.alt, imageSpec.contentLink, lazyLoad = true)
+      case other => unexpected(other)
     }
     ioWriter.dec
   }
@@ -44,6 +45,7 @@ class IconType(cssClasses: List[String]) extends RawType(cssClasses) {
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )
+      case other => unexpected(other)
     }
   }
 
@@ -61,6 +63,7 @@ class SocialIconType(cssClasses: List[String]) extends RawType(cssClasses) {
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )
+      case other => unexpected(other)
     }
   }
 }

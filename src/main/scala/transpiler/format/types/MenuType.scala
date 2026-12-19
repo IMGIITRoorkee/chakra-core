@@ -111,6 +111,7 @@ class MenuItemType(
     var menuItems: Seq[Component] =
       for ((x, i) <- menuItem.getChildren.zipWithIndex if i >= 1) yield x
 
+    requireChildren(menuItem, 1)
     val menuLink = menuItem.getChildren(0);
     menuLink match {
       case linkSpec @ (_: TypographyText | _: IconTypography) => {
@@ -119,6 +120,10 @@ class MenuItemType(
         linkSpec.rawType.get.write(menuLink)
         ioWriter.puts(s"</a>")
       }
+      case other =>
+        throw CustomException(
+          s"<MenuItem> must start with <TypographyText> or <IconTypography>, found <${other.componentName}>"
+        )
     }
 
     if (!menuItems.isEmpty) {
