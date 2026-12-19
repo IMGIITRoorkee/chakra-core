@@ -4,6 +4,8 @@ import scala.xml
 import transpiler.format.specs.LeafNodeComponent
 import transpiler.format.types._
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
+import transpiler.format.utils.HtmlSafe
+import scala.util.matching.Regex
 
 class Description(
     innerText: String,
@@ -21,9 +23,15 @@ class Description(
 }
 
 object Description {
+  // Inner text arrives escaped by scala-xml, which only ever writes these four entities.
+  private def unescapeText(escaped: String): String =
+    escaped.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&amp;", "&")
+
   def parseNode(xmlNode: xml.Node, innerText: String): Description = {
       var regexlink ="\\[([^\\]]+)\\]\\(([^\\)]+)\\)".r
-      var modifiedinnerText = regexlink.replaceAllIn(innerText,"<span class=\"ui link inline blue\"><a class=\"link-content\" href=\"$2\">$1</a></span>")
+      var modifiedinnerText = regexlink.replaceAllIn(innerText, m => Regex.quoteReplacement(
+        s"<span class=\"ui link inline blue\"><a class=\"link-content\" href=\"${HtmlSafe.urlAttr(unescapeText(m.group(2)))}\">${m.group(1)}</a></span>"
+      ))
       var regexbold  =  "\\*\\*([^*]+)\\*\\*".r
       modifiedinnerText = regexbold.replaceAllIn(modifiedinnerText ,"<strong>$1</strong>")
       var regexitlaics = "\\*([^*]+)\\*".r 
