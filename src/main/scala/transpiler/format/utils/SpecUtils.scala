@@ -3,8 +3,10 @@ package transpiler.format.utils
 import scala.collection.immutable.ListSet
 import scala.language.postfixOps
 
+import org.apache.http.client.config.RequestConfig
 import org.apache.http.client.methods.HttpGet
-import org.apache.http.impl.client.DefaultHttpClient
+import org.apache.http.impl.client.HttpClients
+import org.apache.http.util.EntityUtils
 import org.json4s._
 import org.json4s.jackson.JsonMethods._
 
@@ -134,36 +136,46 @@ object SpecUtils {
       }
     }
 
-    val httpGet = new HttpGet(url.result())
-
     // We add the Auth header required by our omniport API here!
-    httpGet.addHeader(
-      "Authorization",
-      JSONConfig.getLibraryConfig("secret_token")
+    val data = getStringFromUrl(
+      url.result(),
+      Map("Authorization" -> JSONConfig.getLibraryConfig("secret_token"))
     )
-
-    val client = new DefaultHttpClient
-    val response = client.execute(httpGet)
-    // Check if the request returned a 200 Status or not, else throw an error
-    if (response.getStatusLine().toString().contains("200") == false) {
-      throw CustomException(
-        s"Error Making the request to $url, Status line is ${response.getStatusLine().toString()}"
-      )
-
-    }
-    val entity = response.getEntity
-    var data = ""
-    if (entity != null) {
-      val inputStream = entity.getContent
-      data = io.Source.fromInputStream(inputStream, "UTF-8").getLines.mkString
-      inputStream.close
-    }
-    client.getConnectionManager.shutdown
 
     implicit val formats = org.json4s.DefaultFormats
 
     parse(data).extract[Map[String, Any]]
 
+  }
+
+  // GETs a URL and returns the body; any non-2xx status throws, and the client is always closed.
+  def getStringFromUrl(
+      url: String,
+      headers: Map[String, String] = Map(),
+      connectTimeoutMs: Int = 3000,
+      socketTimeoutMs: Int = 10000
+  ): String = {
+    val requestConfig = RequestConfig
+      .custom()
+      .setConnectTimeout(connectTimeoutMs)
+      .setConnectionRequestTimeout(connectTimeoutMs)
+      .setSocketTimeout(socketTimeoutMs)
+      .build()
+    val client = HttpClients.custom().setDefaultRequestConfig(requestConfig).build()
+    try {
+      val httpGet = new HttpGet(url)
+      headers.foreach { case (name, value) => httpGet.addHeader(name, value) }
+      val response = client.execute(httpGet)
+      try {
+        if (response.getStatusLine.getStatusCode / 100 != 2) {
+          throw CustomException(
+            s"Error Making the request to $url, Status line is ${response.getStatusLine}"
+          )
+        }
+        val entity = response.getEntity
+        if (entity == null) "" else EntityUtils.toString(entity, "UTF-8")
+      } finally response.close()
+    } finally client.close()
   }
 
   // Helper methods to get data from parsed JSON Response.
