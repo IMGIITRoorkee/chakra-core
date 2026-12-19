@@ -183,9 +183,17 @@ object XMLTree {
 
     var xmlFile = xml.XML.loadFile(xmlFilename)
     // Scala XML treats every newline as a Text Node So we trim it
-    var xmlNode = xml.Utility.trim(xmlFile)
+    var xmlNode = withPageLang(xml.Utility.trim(xmlFile), HTML.langForPath(xmlFilename))
     return new XMLTree(xmlNode, xmlNode.child.length)
   }
+
+  // A lang set in the page XML wins over the one the file's folder implies.
+  def withPageLang(root: xml.Node, lang: String): xml.Node = root match {
+    case html: xml.Elem if html.label == "HTML" && utils.getAttrib(html, "lang").trim.isEmpty =>
+      html % new xml.UnprefixedAttribute("lang", lang, xml.Null)
+    case other => other
+  }
+
   def fromString(xmlString: String): XMLTree = {
 
     var xmlFile = xml.XML.loadString(xmlString)

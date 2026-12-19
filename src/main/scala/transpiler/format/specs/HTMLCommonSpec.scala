@@ -28,7 +28,16 @@ object HTML {
       innerText: String
   ): HTML = {
 
-    return new HTML(children, innerText, utils.getAttrib(xmlNode, "lang"))
+    val lang = utils.getAttrib(xmlNode, "lang").trim
+    return new HTML(children, innerText, if (lang.isEmpty) defaultLang else lang)
+  }
+
+  val defaultLang = "en"
+
+  // Hindi pages are published from the Hindi folder directly under the XML root.
+  def langForPath(path: String): String = {
+    val folders = path.split("[/\\\\]").toSeq
+    if (folders.sliding(2).contains(Seq("XML", "Hindi"))) "hi" else defaultLang
   }
 
 }
