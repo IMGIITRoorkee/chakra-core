@@ -7,6 +7,7 @@ import transpiler.format.utils.{
   StringLanguageOutputWriter => ioWriter,
   SpecUtils => utils
 }
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.CustomException
 
 class HTMLType(cssClasses: List[String]) extends RawType(cssClasses) {
@@ -20,7 +21,7 @@ class HTMLType(cssClasses: List[String]) extends RawType(cssClasses) {
     // So which method should be preferred? TypeCast or case match?
     component match {
       case htmlSpec: HTML =>
-        ioWriter.puts(s"<$htmlTag lang=\"${htmlSpec.lang}\">")
+        ioWriter.puts(s"<$htmlTag lang=\"${HtmlSafe.attr(htmlSpec.lang)}\">")
       case other => unexpected(other)
     }
 
@@ -56,7 +57,7 @@ class HeadType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case headComponent: Head => {
         ioWriter.puts(s"""
-        <title>${headComponent.title}</title>
+        <title>${HtmlSafe.text(headComponent.title)}</title>
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-RC1ETXKLKQ"></script>
         <script>
@@ -85,7 +86,7 @@ class MetaType(cssClasses: List[String]) extends RawType(cssClasses) {
       "content" -> metaSpec.content,
       "http-equiv" -> metaSpec.httpEquiv
     ).collect {
-      case (attrib, value) if value.nonEmpty => s"$attrib=\"$value\""
+      case (attrib, value) if value.nonEmpty => s"$attrib=\"${HtmlSafe.attr(value)}\""
     }.mkString(" ")
 
   override def writeHeader(component: Component): Unit = {

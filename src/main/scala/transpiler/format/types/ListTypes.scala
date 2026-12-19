@@ -1,6 +1,7 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.specs.{
   Component,
   ListItem,
@@ -16,9 +17,7 @@ class ListItemType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case listItemSpec: ListItem =>
         ioWriter.puts(
-          s"<$htmlTag class=\"${cssClasses
-            .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" onclick=\"{window.location = '${listItemSpec.link}'}\">"
+          s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\" onclick=\"{window.location = '${HtmlSafe.scriptUrlAttr(listItemSpec.link)}'}\">"
         )
       case other => unexpected(other)
     }
@@ -35,9 +34,7 @@ class NoticeItemType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case noticeItemSpec: NoticeItem => {
         ioWriter.puts(
-          s"<$htmlTag class=\"${cssClasses
-            .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" onclick=\"window.open('${noticeItemSpec.link}')\">"
+          s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\" onclick=\"window.open('${HtmlSafe.scriptUrlAttr(noticeItemSpec.link)}')\">"
         )
       }
       case other => unexpected(other)
@@ -84,17 +81,17 @@ class EventItemType(cssClasses: List[String]) extends RawType(cssClasses) {
       case eventItemSpec: EventItem => {
         ioWriter.inc
         ioWriter.puts(
-          s"<div class=\"event-item\" onclick=\"window.open('${eventItemSpec.link}')\">"
+          s"<div class=\"event-item\" onclick=\"window.open('${HtmlSafe.scriptUrlAttr(eventItemSpec.link)}')\">"
         )
         ioWriter.inc
 
         ioWriter.puts("<div class=\"date\">")
         ioWriter.inc
         ioWriter.puts(
-          s"<div class=\"ui section-heading\">${eventItemSpec.day}</div>"
+          s"<div class=\"ui section-heading\">${HtmlSafe.text(eventItemSpec.day)}</div>"
         )
         ioWriter.puts(
-          s"<div class=\"ui sub-heading\">${eventItemSpec.month}</div>"
+          s"<div class=\"ui sub-heading\">${HtmlSafe.text(eventItemSpec.month)}</div>"
         )
         ioWriter.dec
         ioWriter.puts("</div>")
@@ -128,9 +125,7 @@ class BulletedListType(cssClasses: List[String]) extends ListType(cssClasses) {
 
     component match {
       case bulletedListSpec: BulletedList =>
-        ioWriter.puts(s"<$htmlTag class=\"${cssClasses
-          .filter(p => p != null && !p.equals(""))
-          .mkString(" ")}\" data-icon=\"${bulletedListSpec.dataIcon}\"  >")
+        ioWriter.puts(s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\" data-icon=\"${HtmlSafe.attr(bulletedListSpec.dataIcon)}\"  >")
       case other => unexpected(other)
     }
 

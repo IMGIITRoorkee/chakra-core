@@ -3,6 +3,7 @@ package transpiler.format.types
 import transpiler.format.specs.Component
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.specs.{
   Component,
   ParentNodeComponent,
@@ -50,11 +51,11 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
   def writeHeader(component: Component): Unit = {
     val header: StringBuilder = new StringBuilder
     header.append(
-      s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\""
+      s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\""
     )
     id match {
       case "" =>
-      case _  => header.append(s" id=\"$id\"")
+      case _  => header.append(s" id=\"${HtmlSafe.attr(id)}\"")
     }
     header.append(s">")
     ioWriter.puts(header.result)

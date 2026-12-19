@@ -1,6 +1,7 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.specs.{Component, ImageSpec, FluidImageSpec, Icon}
 import transpiler.format.CustomException
 import transpiler.format.specs.SocialIcon
@@ -27,7 +28,7 @@ class ImageType(cssClasses: List[String])
   private def writeImg(src: String, alt: String, contentLink: String, lazyLoad: Boolean): Unit = {
     val loading = if (lazyLoad) " loading=\"lazy\"" else ""
     ioWriter.puts(
-      s"<img src=\"$src\" alt=\"$alt\" contentLink=\"$contentLink\"$loading decoding=\"async\" />"
+      s"<img src=\"${HtmlSafe.attr(src)}\" alt=\"${HtmlSafe.attr(alt)}\" contentLink=\"${HtmlSafe.urlAttr(contentLink)}\"$loading decoding=\"async\" />"
     )
   }
 }
@@ -40,10 +41,7 @@ class IconType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case iconSpec: Icon =>
         ioWriter.puts(
-          s"<$htmlTag data-icon=\"${iconSpec.dataIcon}\" height=\"${iconSpec.dataIconSize}\" width=\"${iconSpec.dataIconSize}\" alt=\"${xml.Utility
-            .escape(iconSpec.alt)}\" class=\"${cssClasses
-            .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" >"
+          s"<$htmlTag data-icon=\"${HtmlSafe.attr(iconSpec.dataIcon)}\" height=\"${HtmlSafe.attr(iconSpec.dataIconSize)}\" width=\"${HtmlSafe.attr(iconSpec.dataIconSize)}\" alt=\"${HtmlSafe.attr(iconSpec.alt)}\" class=\"${HtmlSafe.classAttr(cssClasses)}\" >"
         )
       case other => unexpected(other)
     }
@@ -59,9 +57,7 @@ class SocialIconType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case iconSpec: SocialIcon =>
         ioWriter.puts(
-          s"<$htmlTag href=\"${iconSpec.link}\" class=\"${cssClasses
-            .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" >"
+          s"<$htmlTag href=\"${HtmlSafe.urlAttr(iconSpec.link)}\" class=\"${HtmlSafe.classAttr(cssClasses)}\" >"
         )
       case other => unexpected(other)
     }

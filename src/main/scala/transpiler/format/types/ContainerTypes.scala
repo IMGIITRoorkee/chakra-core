@@ -1,6 +1,7 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.specs.{
   ParentNodeComponent,
   Component,
@@ -62,9 +63,7 @@ class FirstContainerType(cssClasses: List[String])
     component match {
       case firstContainerSpec: FirstContainer =>
         ioWriter.puts(
-          s"<$htmlTag style=\"justify-content:${firstContainerSpec.verticalAlignment};\" class=\"${cssClasses
-            .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" >"
+          s"<$htmlTag style=\"justify-content:${HtmlSafe.cssKeywordAttr(firstContainerSpec.verticalAlignment)};\" class=\"${HtmlSafe.classAttr(cssClasses)}\" >"
         )
       case other => unexpected(other)
     }
@@ -78,9 +77,7 @@ class SecondContainerType(cssClasses: List[String])
     component match {
       case secondContainerSpec: SecondContainer =>
         ioWriter.puts(
-          s"<$htmlTag style=\"justify-content:${secondContainerSpec.verticalAlignment};\" class=\"${cssClasses
-            .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" >"
+          s"<$htmlTag style=\"justify-content:${HtmlSafe.cssKeywordAttr(secondContainerSpec.verticalAlignment)};\" class=\"${HtmlSafe.classAttr(cssClasses)}\" >"
         )
       case other => unexpected(other)
     }

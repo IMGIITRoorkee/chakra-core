@@ -3,6 +3,7 @@ package transpiler.format.types
 import transpiler.format.types.RawType
 import transpiler.format.specs.Component
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 
 class TableType(cssClasses: List[String]) extends RawType(cssClasses) {
   override def writeHeader(component: Component): Unit = {
@@ -56,7 +57,7 @@ class TableHeadCellType(cssClasses: List[String]) extends RawType(cssClasses) {
   override def htmlTag: String = "td"
   override def writeHeader(component: Component): Unit = {
     ioWriter.puts(
-      s"<$htmlTag class=\"${cssClasses.mkString(" ")}\" onClick=\"sortTable(this)\">"
+      s"<$htmlTag class=\"${HtmlSafe.attr(cssClasses.mkString(" "))}\" onClick=\"sortTable(this)\">"
     )
   }
 }

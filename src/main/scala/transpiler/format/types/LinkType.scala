@@ -4,6 +4,7 @@ import transpiler.format.types.RawType
 import transpiler.format.specs.Component
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.specs.Button
 import transpiler.format.CustomException
 import transpiler.format.specs.TextLink
@@ -22,9 +23,7 @@ class ButtonType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case buttonSpec: Button =>
         ioWriter.puts(
-          s"<$htmlTag href=\"${buttonSpec.link}\" class=\"${cssClasses
-            .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" >"
+          s"<$htmlTag href=\"${HtmlSafe.urlAttr(buttonSpec.link)}\" class=\"${HtmlSafe.classAttr(cssClasses)}\" >"
         )
       case other => unexpected(other)
     }
@@ -37,7 +36,7 @@ class SimpleLinkType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case textLinkSpec: TextLink => {
         ioWriter.puts(
-          s"<a href=\"${textLinkSpec.link}\" class=\"link-content\">"
+          s"<a href=\"${HtmlSafe.urlAttr(textLinkSpec.link)}\" class=\"link-content\">"
         )
         ioWriter.puts(component.getInnerText)
         ioWriter.puts("</a>")
@@ -45,7 +44,7 @@ class SimpleLinkType(cssClasses: List[String]) extends RawType(cssClasses) {
 
       case arrowLinkSpec: ArrowLink => {
         ioWriter.puts(
-          s"<a href=\"${arrowLinkSpec.link}\" class=\"link-content\">"
+          s"<a href=\"${HtmlSafe.urlAttr(arrowLinkSpec.link)}\" class=\"link-content\">"
         )
         ioWriter.puts(component.getInnerText)
         ioWriter.puts("</a>")
@@ -74,7 +73,7 @@ class ArrowLinkType(cssClasses: List[String]) extends RawType(cssClasses) {
         ioWriter.puts("<div class=\"arrow-link\">")
         ioWriter.inc
         ioWriter.puts(
-          s"<a class=\"arrowlink-text\" href=\"${buttonSpec.link}\">"
+          s"<a class=\"arrowlink-text\" href=\"${HtmlSafe.urlAttr(buttonSpec.link)}\">"
         )
         ioWriter.inc
         ioWriter.puts(

@@ -1,6 +1,7 @@
 package transpiler.format.types
 
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.specs.{
   ParentNodeComponent,
   Component,
@@ -34,7 +35,7 @@ class NumberedCardType(cssClasses: List[String]) extends RawType(cssClasses) {
 
     component match {
       case numberCardSpec: NumberedCard => {
-        ioWriter.puts(s"${numberCardSpec.title}")
+        ioWriter.puts(HtmlSafe.text(numberCardSpec.title))
         ioWriter.puts("</div>")
         ioWriter.dec
         ioWriter.puts("</div>")
@@ -88,7 +89,7 @@ class SpotlightCardType(cssClasses: List[String]) extends CardType(cssClasses) {
     component match {
       case spotlightSpec: SpotlightCard =>
         ioWriter.puts(
-          s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")}\" onclick=\"{window.location = '${spotlightSpec.link}'}\" >"
+          s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\" onclick=\"{window.location = '${HtmlSafe.scriptUrlAttr(spotlightSpec.link)}'}\" >"
         )
       case other => unexpected(other)
     }
@@ -109,7 +110,7 @@ class SpotlightCardType(cssClasses: List[String]) extends CardType(cssClasses) {
         }
 
         ioWriter.puts(
-          s"<div class=\"caption\">${miniImageCardComponent.caption}</div>"
+          s"<div class=\"caption\">${HtmlSafe.text(miniImageCardComponent.caption)}</div>"
         )
       }
       case _ =>

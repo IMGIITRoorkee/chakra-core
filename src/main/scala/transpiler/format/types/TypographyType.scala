@@ -2,6 +2,7 @@ package transpiler.format.types
 
 import transpiler.format.specs.{Component, TypographyLink, TypographyText}
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 
 abstract class TypographyType(cssClasses: List[String], id: String = "")
     extends RawType(cssClasses, id) {}
@@ -21,20 +22,18 @@ class TypographyTextType(cssClasses: List[String], id: String = "")
         if (typographySpec.link.equals("")) {
           val element: StringBuilder = new StringBuilder
           element.append(
-            s"<$htmlTag class=\"${cssClasses.filter(p => p != null && !p.equals("")).mkString(" ")} ${typographySpec.alignment}\""
+            s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)} ${HtmlSafe.attr(typographySpec.alignment)}\""
           )
           id match {
             case "" =>
             case _ =>
-              element.append(s" id=\"$id\"")
+              element.append(s" id=\"${HtmlSafe.attr(id)}\"")
           }
           element.append(s">")
           ioWriter.puts(element.result)
         } else {
           ioWriter.puts(
-            s"<$htmlTag class=\"${cssClasses
-              .filter(p => p != null && !p.equals(""))
-              .mkString(" ")}\" onclick=\"window.open('${typographySpec.link}')\">"
+            s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\" onclick=\"window.open('${HtmlSafe.scriptUrlAttr(typographySpec.link)}')\">"
           )
         }
 
@@ -54,9 +53,7 @@ class TypographyLinkType(cssClasses: List[String])
     component match {
       case typographyLinkSpec: TypographyLink =>
         ioWriter.puts(
-          s"<$htmlTag href=\"${typographyLinkSpec.href}\" class=\"${cssClasses
-            .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" >"
+          s"<$htmlTag href=\"${HtmlSafe.urlAttr(typographyLinkSpec.href)}\" class=\"${HtmlSafe.classAttr(cssClasses)}\" >"
         )
       case other => unexpected(other)
     }

@@ -4,10 +4,10 @@ import java.net.URLDecoder
 import java.nio.charset.StandardCharsets.UTF_8
 
 import scala.util.Try
-import scala.xml.Utility.escape
 
 import transpiler.format.specs.{Component, Iframe}
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 
 class IframeType(cssClasses: List[String]) extends RawType(cssClasses) {
 
@@ -17,9 +17,7 @@ class IframeType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case iframeSpec: Iframe =>
         ioWriter.puts(
-          s"<$htmlTag class=\"${cssClasses
-            .filter(p => p != null && !p.equals(""))
-            .mkString(" ")}\" src=\"${iframeSpec.src}\" height=\"${iframeSpec.height}\" title=\"${iframeSpec.title}\" loading=\"lazy\">"
+          s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\" src=\"${HtmlSafe.urlAttr(iframeSpec.src)}\" height=\"${HtmlSafe.attr(iframeSpec.height)}\" title=\"${HtmlSafe.attr(iframeSpec.title)}\" loading=\"lazy\">"
         )
       case other => unexpected(other)
     }
@@ -31,7 +29,7 @@ class IframeType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case iframeSpec: Iframe if isPdf(iframeSpec.src) =>
         ioWriter.puts(
-          s"<a class=\"ui button iframe-pdf-link\" href=\"${escape(iframeSpec.src)}\" target=\"_blank\" rel=\"noopener\">Open PDF: ${escape(pdfName(iframeSpec))}</a>"
+          s"<a class=\"ui button iframe-pdf-link\" href=\"${HtmlSafe.urlAttr(iframeSpec.src)}\" target=\"_blank\" rel=\"noopener\">Open PDF: ${HtmlSafe.text(pdfName(iframeSpec))}</a>"
         )
       case _ =>
     }
