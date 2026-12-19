@@ -199,51 +199,52 @@ object SpecUtils {
     getXMLSafeString(x)
   }
 
+  // The five XML entities and numeric references, decoded before escaping so escaping is idempotent.
+  private val xmlEntityRef =
+    """&(amp|lt|gt|quot|apos|#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6});""".r
+
+  private def isXmlChar(codePoint: Int): Boolean =
+    codePoint == 0x9 || codePoint == 0xa || codePoint == 0xd ||
+      (codePoint >= 0x20 && codePoint <= 0xd7ff) ||
+      (codePoint >= 0xe000 && codePoint <= 0xfffd) ||
+      (codePoint >= 0x10000 && codePoint <= 0x10ffff)
+
+  private def decodeXmlEntity(name: String): String = name match {
+    case "amp"  => "&"
+    case "lt"   => "<"
+    case "gt"   => ">"
+    case "quot" => "\""
+    case "apos" => "'"
+    case ref =>
+      val codePoint =
+        if (ref.startsWith("#x") || ref.startsWith("#X"))
+          Integer.parseInt(ref.drop(2), 16)
+        else Integer.parseInt(ref.drop(1))
+      if (isXmlChar(codePoint)) new String(Character.toChars(codePoint))
+      else ""
+  }
+
+  // Every & < > " ' is escaped, so the result is safe in XML text and in either kind of quoted attribute.
   def getXMLSafeString(
       unsafeStr: String
   ): String = {
-    var matchReplaceAbleCharacters: List[(Regex, String)] = List()
-    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
-      (
-        """&(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
-        "&amp;"
-      )
+    val decoded = xmlEntityRef.replaceAllIn(
+      unsafeStr,
+      m => Regex.quoteReplacement(decodeXmlEntity(m.group(1)))
     )
-    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
-      (
-        """<(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
-        "&lt;"
-      )
-    )
-    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
-      (
-        """>(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
-        "&gt;"
-      )
-    )
-    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
-      (
-        """"(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
-        "&quot;"
-      )
-    )
-    matchReplaceAbleCharacters = matchReplaceAbleCharacters :+ (
-      (
-        """'(?![a-z0-9]+;|#[0-9]{1,6};|#x[0-9a-fA-F]{1,6};)""".r,
-        "&apos;"
-      )
-    )
-
-    var pass1: String = unsafeStr
-    matchReplaceAbleCharacters.foreach {
-      case (key, value) => {
-        pass1 = key.replaceAllIn(pass1, value)
-      }
+    val escaped = new StringBuilder
+    decoded.foreach {
+      case '&'  => escaped.append("&amp;")
+      case '<'  => escaped.append("&lt;")
+      case '>'  => escaped.append("&gt;")
+      case '"'  => escaped.append("&quot;")
+      case '\'' => escaped.append("&apos;")
+      case c    => escaped.append(c)
     }
     // unicode characters will be added as it fails into this character class
     val invalidUnicodeChars =
       """[\u0000-\u0008\u000B\u000C\u000E-\u001F]+""".r
-    invalidUnicodeChars.replaceAllIn(pass1, "")
+    invalidUnicodeChars.replaceAllIn(escaped.result(), "")
   }
   // This method returns a List field from Response
   def getListFromResponse(
