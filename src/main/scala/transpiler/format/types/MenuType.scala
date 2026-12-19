@@ -9,6 +9,7 @@ import transpiler.format.specs.{
   TypographyText
 }
 import transpiler.format.utils.{StringLanguageOutputWriter => ioWriter}
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.CustomException
 import transpiler.format.specs.dynamicComponents.{Menu, MenuItem}
 
@@ -115,7 +116,7 @@ class MenuItemType(
     val menuLink = menuItem.getChildren(0);
     menuLink match {
       case linkSpec @ (_: TypographyText | _: IconTypography) => {
-        ioWriter.puts(s"<a href=\"${getLink(menuItem)}\">")
+        ioWriter.puts(s"<a href=\"${HtmlSafe.urlAttr(getLink(menuItem))}\">")
         ioWriter.inc
         linkSpec.rawType.get.write(menuLink)
         ioWriter.puts(s"</a>")
