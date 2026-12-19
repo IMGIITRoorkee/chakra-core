@@ -102,6 +102,11 @@ class TokenTest(AppTestCase):
         with self.assertRaisesRegex(Exception, "Invalid token"):
             self.client.get("/", query_string=self.params(secret_token="wrong"))
 
+    def test_non_json_post_has_no_token(self):
+        # A body that is not JSON carries no params, so it fails the token check rather than answering 415
+        with self.assertRaisesRegex(Exception, "Invalid token"):
+            self.client.post("/", data="secret_token=" + TOKEN, content_type="text/plain")
+
 
 class PathValidationTest(AppTestCase):
     def test_input_path_traversal_rejected(self):

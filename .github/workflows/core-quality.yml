@@ -19,10 +19,10 @@ jobs:
             | xargs -0 python3 .github/scripts/comment_lint.py
 
   python:
-    name: python 3.6 tests
+    name: python 3.12 tests
     runs-on: ubuntu-latest
-    # Production runs app.py on Python 3.6, which setup-python no longer ships.
-    container: python:3.6
+    # Same interpreter as the chakra-core container image
+    container: python:3.12
     steps:
       - uses: actions/checkout@v4
       - run: pip install -r requirements.txt
@@ -43,7 +43,7 @@ jobs:
     name: backend contract
     runs-on: ubuntu-latest
     # Serve app.py on the production interpreter; the JDK and sbt install into the container.
-    container: python:3.6
+    container: python:3.12
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-sbt

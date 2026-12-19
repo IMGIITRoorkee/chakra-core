@@ -1,12 +1,11 @@
 from flask import Flask, request
-from flask_api import FlaskAPI
 import hmac
 import subprocess
 import urllib.parse
 import os
 from dotenv import load_dotenv
 
-app = FlaskAPI(__name__)
+app = Flask(__name__)
 load_dotenv()
 
 SECRET_FLASK = os.environ.get("SECRET_FLASK", None)
@@ -75,7 +74,8 @@ def transpiler_view():
     # Support both GET (query params) and POST (JSON body) for backward compatibility
     # POST is preferred to avoid URL length limits on production (Nginx ~8KB limit)
     if request.method == "POST":
-        raw_params = request.json or {}
+        # silent: a body that is not JSON means no params (Flask 3 would answer 415), as under Flask-API
+        raw_params = request.get_json(silent=True) or {}
         # URL-decode all POST parameters (they may come URL-encoded from the client)
         params = {}
         for key, value in raw_params.items():
