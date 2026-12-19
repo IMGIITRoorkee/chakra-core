@@ -39,12 +39,16 @@ class IconType(cssClasses: List[String]) extends RawType(cssClasses) {
     component match {
       case iconSpec: Icon =>
         ioWriter.puts(
-          s"<$htmlTag data-icon=\"${iconSpec.dataIcon}\" height=\"${iconSpec.dataIconSize}\" width=\"${iconSpec.dataIconSize}\" class=\"${cssClasses
+          s"<$htmlTag data-icon=\"${iconSpec.dataIcon}\" height=\"${iconSpec.dataIconSize}\" width=\"${iconSpec.dataIconSize}\" alt=\"${xml.Utility
+            .escape(iconSpec.alt)}\" class=\"${cssClasses
             .filter(p => p != null && !p.equals(""))
             .mkString(" ")}\" >"
         )
     }
   }
+
+  // img is a void element, so it takes no end tag.
+  override def writeFooter(): Unit = {}
 }
 
 class SocialIconType(cssClasses: List[String]) extends RawType(cssClasses) {

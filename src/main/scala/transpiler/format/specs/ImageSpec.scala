@@ -98,7 +98,9 @@ object FluidImage {
 
 }
 
-class Icon(val dataIcon: String, val dataIconSize: String) extends LeafNodeComponent {
+// An icon with no alt is decorative, so screen readers skip it.
+class Icon(val dataIcon: String, val dataIconSize: String, val alt: String = "")
+    extends LeafNodeComponent {
 
   override def componentName: String = "Icon"
 
@@ -161,7 +163,11 @@ object Icon {
 
   def parseNode(xmlNode: xml.Node): Icon = {
 
-    return new Icon(utils.getAttrib(xmlNode, "data-icon"),utils.getAttrib(xmlNode, "data-icon-size"))
+    return new Icon(
+      utils.getAttrib(xmlNode, "data-icon"),
+      utils.getAttrib(xmlNode, "data-icon-size"),
+      utils.getAttrib(xmlNode, "alt")
+    )
 
   }
 
