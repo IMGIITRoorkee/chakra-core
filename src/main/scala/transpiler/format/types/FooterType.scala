@@ -7,14 +7,18 @@ import transpiler.format.utils.{
   JSONConfig,
   StringLanguageOutputWriter => ioWriter
 }
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.CustomException
 
 import java.nio.charset.StandardCharsets.UTF_8
 import java.util.Base64
 import org.json4s._
 import org.json4s.jackson.JsonMethods._
+import scala.util.matching.Regex
 
 class FooterType(cssClasses: List[String]) extends CachedType(cssClasses) {
+
+  import FooterType.replacePlaceholder
 
   implicit val formats = org.json4s.DefaultFormats
 
@@ -64,17 +68,20 @@ class FooterType(cssClasses: List[String]) extends CachedType(cssClasses) {
     }
   }
   
-  // Replace placeholder with value, or use default if value is empty
-  private def replacePlaceholder(html: String, placeholder: String, value: String): String = {
-    val pattern = s"\\{\\{${placeholder}\\|([^}]*)\\}\\}".r
-    pattern.replaceAllIn(html, m => {
-      if (value.nonEmpty && value != "null") value else m.group(1)
-    })
-  }
-  
   // Replace all placeholders with their default values
   private def replaceWithDefaults(html: String): String = {
     val pattern = "\\{\\{([A-Z_]+)\\|([^}]*)\\}\\}".r
     pattern.replaceAllIn(html, m => m.group(2))
+  }
+}
+
+object FooterType {
+
+  // Replace placeholder with value, or use default if value is empty
+  private[transpiler] def replacePlaceholder(html: String, placeholder: String, value: String): String = {
+    val pattern = s"\\{\\{${placeholder}\\|([^}]*)\\}\\}".r
+    pattern.replaceAllIn(html, m => {
+      Regex.quoteReplacement(if (value.nonEmpty && value != "null") HtmlSafe.text(value) else m.group(1))
+    })
   }
 }
