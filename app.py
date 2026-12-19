@@ -3,13 +3,24 @@ import hmac
 import subprocess
 import urllib.parse
 import os
+import signal
+import uuid
 from dotenv import load_dotenv
 
 app = Flask(__name__)
 load_dotenv()
 
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+
 SECRET_FLASK = os.environ.get("SECRET_FLASK", None)
 CODEBASE_PATH = os.environ.get("CODEBASE_PATH", None)
+# Read from server config only; transpiler_path and transpiler_components_path in a request are ignored.
+TRANSPILER_PATH = os.environ.get("TRANSPILER_PATH") or os.path.join(
+    APP_DIR, "target", "universal", "chakra-core-0.2.0-SNAPSHOT", "bin")
+TRANSPILER_COMPONENTS_PATH = os.environ.get("TRANSPILER_COMPONENTS_PATH") or os.path.join(
+    APP_DIR, "components.json")
+TRANSPILER_TIMEOUT = int(os.environ.get("TRANSPILER_TIMEOUT") or 60)
+STDERR_LOG_LIMIT = 8000
 
 
 def _safe_path(relative: str, base: str):
@@ -22,6 +33,43 @@ def _safe_path(relative: str, base: str):
         return None
     return full
 
+
+def _transpiler_binary():
+    return os.path.join(os.path.realpath(TRANSPILER_PATH), "chakra-core")
+
+
+def _run_transpiler(args):
+    """Run the transpiler; return (stdout, None) or (None, error response) with stderr logged under a reference."""
+    binary = _transpiler_binary()
+    process = subprocess.Popen(
+        [binary] + args,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        cwd=os.path.dirname(binary),
+        start_new_session=True,
+    )
+    reference = uuid.uuid4().hex[:12]
+    try:
+        stdoutdata, stderrdata = process.communicate(timeout=TRANSPILER_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        # Kill the whole group: the launcher script may have forked the JVM.
+        os.killpg(process.pid, signal.SIGKILL)
+        _, stderrdata = process.communicate()
+        app.logger.error(
+            "Transpile %s timed out after %ss: %s",
+            reference, TRANSPILER_TIMEOUT, _stderr_tail(stderrdata))
+        return None, (f"Transpiler timed out (reference {reference})", 504)
+
+    if process.returncode != 0:
+        app.logger.error(
+            "Transpile %s exited %s: %s", reference, process.returncode, _stderr_tail(stderrdata))
+        return None, (f"Error in generating html (reference {reference})", 500)
+
+    return stdoutdata, None
+
+
+def _stderr_tail(stderrdata):
+    return (stderrdata or b"").decode("utf-8", "replace")[-STDERR_LOG_LIMIT:]
 
 
 @app.route("/health", methods=["GET"], strict_slashes=False)
@@ -37,7 +85,7 @@ def readiness_check():
 
     checks = {
         "codebase_path": False,
-    
+        "transpiler": False,
     }
 
     if not CODEBASE_PATH:
@@ -50,10 +98,14 @@ def readiness_check():
                 "message": f"CODEBASE_PATH does not exist: {CODEBASE_PATH}",
             })
 
-   
+    checks["transpiler"] = os.access(_transpiler_binary(), os.X_OK) and os.path.isfile(
+        TRANSPILER_COMPONENTS_PATH)
+    if not checks["transpiler"]:
+        errors.append({
+            "code": "TRN",
+            "message": "Transpiler binary or components file not found; check TRANSPILER_PATH and TRANSPILER_COMPONENTS_PATH",
+        })
 
-   
-  
     if errors:
         return {
             "status": "not_ready",
@@ -104,37 +156,25 @@ def transpiler_view():
 
     # Handle write_stdout as either boolean True or string "True"
     write_stdout = params.get('write_stdout', False)
-    transpiler_path = params.get("transpiler_path", "")
-    if not transpiler_path or not os.path.isdir(transpiler_path):
-        raise Exception("Invalid transpiler_path")
-    transpiler_path = os.path.realpath(transpiler_path)
 
     if write_stdout is True or write_stdout == "True":
         input_full = _safe_path(params.get('input_path', ''), CODEBASE_PATH)
         if not input_full:
             raise Exception("Invalid input_path")
 
-        cmd = [
-            "./chakra-core",
+        args = [
             "--write-stdout",
             "-i",
             input_full,
             "-c",
-            params["transpiler_components_path"],
+            TRANSPILER_COMPONENTS_PATH,
             "-m",
             params["menu"],
         ] + header_args + footer_args
 
-        _process = subprocess.Popen(
-            cmd,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            cwd=transpiler_path,
-        )
-        stdoutdata, stderrdata = _process.communicate()
-
-        if _process.returncode != 0:
-            raise Exception(f"Error in generating html, {stderrdata}")
+        stdoutdata, error = _run_transpiler(args)
+        if error:
+            return error
 
         return stdoutdata.decode('utf-8')
 
@@ -144,28 +184,19 @@ def transpiler_view():
         if not input_full or not output_full:
             raise Exception("Invalid input_path or output_path")
 
-        cmd = [
-            "./chakra-core",
+        args = [
             "-i",
             input_full,
             "-o",
             output_full,
             "-c",
-            params["transpiler_components_path"],
+            TRANSPILER_COMPONENTS_PATH,
             "-m",
             params["menu"],
         ] + header_args + footer_args
 
-        _process = subprocess.Popen(
-            cmd,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            cwd=transpiler_path,
-        )
-
-        stdoutdata, stderrdata = _process.communicate()
-
-        if _process.returncode != 0:
-            raise Exception("Error in generating html")
+        _, error = _run_transpiler(args)
+        if error:
+            return error
 
         return "published"
