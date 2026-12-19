@@ -37,6 +37,12 @@ sbt:cms-transpiler>dist
 
 This packs the executable into a zip file present in `target/universal` directory.
 
+# Library asset URLs
+
+Pages link the component library's CSS and JS at `css_host` and `js_host` from `components.json`. Every page links the same URL for a file, so browsers and CDNs keep one cached copy for the whole site.
+
+Set `LibraryConfig.asset_version` (for example the chakra-library commit, `git rev-parse --short HEAD`) to add `?v=<asset_version>` to those URLs. Pages published after the change ask for the new files even when an old copy is still cached. Leave it empty for plain URLs. Pages carry the version they were published with, so a long `immutable` cache on the library is only safe if every page is republished when the version changes.
+
 # Development Guidelines
 
 This project is written in Scala2, so follow Scala 2 syntax. Proper tests should be added for each of the component added to the transpiler.

@@ -48,6 +48,10 @@ object JSONConfig {
 
   }
 
+  // Empty when the key is missing, for settings an older components.json may not have.
+  def getOptionalLibraryConfig(key: String): String =
+    getListStr(asMapStr(configMap("LibraryConfig")), key).headOption.getOrElse("").trim
+
   def getLibraryConfigMap(key: String): Map[String, Any] = {
     var componentConfig = configMap("LibraryConfig")
 

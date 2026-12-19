@@ -1,7 +1,6 @@
 package transpiler.format.utils
 
 import scala.collection.immutable.ListSet
-import scala.util.Random
 import scala.language.postfixOps
 
 import org.apache.http.client.methods.HttpGet
@@ -20,7 +19,6 @@ object SpecUtils {
 
   var replaceAssets: Boolean = false
 
-  val rand = Random.alphanumeric
   // Pre Populate this ListSet only with the JS files you have to compulsarily load and that too
   // only if In a fixed order. And write it in the reverse order in which they are loaded.
   private val defaultJs: ListSet[String] =
@@ -35,11 +33,17 @@ object SpecUtils {
 
   var js: ListSet[String] = defaultJs
 
+  // Every page links the same URL for an asset, so browsers and CDNs can share one cached copy.
+  def assetQuery(): String =
+    JSONConfig.getOptionalLibraryConfig("asset_version") match {
+      case ""      => ""
+      case version => s"?v=${URLEncoder.encode(version, "UTF-8")}"
+    }
+
   def importJS(jsFiles: ListSet[String]): Unit = {
-    // TODO: Remove this randstr once we're stable with the Library in production
     jsFiles.foldRight()((a, b) =>
       ioWriter.puts(
-        s"<script src=\"${JSONConfig.getLibraryJSConfig()}${a}?rndstr='${rand take 10 mkString}'\"> </script>"
+        s"<script src=\"${JSONConfig.getLibraryJSConfig()}${a}${assetQuery()}\"> </script>"
       )
     )
   }
@@ -57,11 +61,10 @@ object SpecUtils {
 
   def importCSS(cssFiles: Set[String]): Unit = {
     {
-      // TODO: Remove this random id once we're stable with the Library in production
       cssFiles.foreach(cssFile =>
         ioWriter.puts(
           s"<link rel=\"stylesheet\" href=\"${JSONConfig
-            .getLibraryCSSConfig()}${cssFile}?id='${rand take 10 mkString}'\">"
+            .getLibraryCSSConfig()}${cssFile}${assetQuery()}\">"
         )
       )
     }
