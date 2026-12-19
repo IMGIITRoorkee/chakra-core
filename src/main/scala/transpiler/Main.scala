@@ -8,6 +8,8 @@ import java.lang.Runtime.Version
 import scala.xml._
 
 import format.XMLTree
+import transpiler.format.CustomException
+import transpiler.format.specs.Component
 import transpiler.format.specs.ParentNodeComponent
 import transpiler.format.specs.LeafNodeComponent
 
@@ -97,6 +99,24 @@ object Main {
     OParser.parse(parser, args, ExecConfig())
   }
 
+  // Throws rather than return an empty page, so a publish fails instead of syncing a blank file.
+  def render(componentSpec: Component): String = {
+    componentSpec.rawType match {
+      case Some(typObj) => typObj.write(componentSpec)
+      case None =>
+        throw CustomException(
+          s"No renderer for the root <${componentSpec.componentName}>, nothing to write"
+        )
+    }
+    val html = ioWriter.result
+    if (html.trim.isEmpty) {
+      throw CustomException(
+        s"The root <${componentSpec.componentName}> rendered no HTML"
+      )
+    }
+    html
+  }
+
   def main(args: Array[String]): Unit = {
     var execConfig = parseCommandLine(args) match {
       case Some(config) => {
@@ -113,18 +133,15 @@ object Main {
 
         var componentSpec =
           xmlTree.generateCompleteSpec(config.menu, config.header, config.footer)
-        componentSpec.rawType match {
-          case Some(typObj) => typObj.write(componentSpec)
-          case None         =>
-        }
+        val html = render(componentSpec)
 
         if (config.writeToStdout == true) {
           // Both output paths pin UTF-8; the JVM default follows the locale.
-          new PrintStream(System.out, true, "UTF-8").println(ioWriter.result)
+          new PrintStream(System.out, true, "UTF-8").println(html)
           System.exit(0)
         }
         val writer = new PrintWriter(config.outFilename, "UTF-8")
-        writer.write(ioWriter.result)
+        writer.write(html)
         writer.close
         println(
           s"Your XML has been transpiled and saved at ${config.outFilename}"
