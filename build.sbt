@@ -17,6 +17,7 @@ lazy val root = (project in file("."))
     libraryDependencies += json4s,
     libraryDependencies += json4sJackson,
     libraryDependencies += httpClient,
+    libraryDependencies += htmlSanitizer,
     libraryDependencies += "com.github.cb372" %% "scalacache-memcached" % "0.28.0"
   )
 

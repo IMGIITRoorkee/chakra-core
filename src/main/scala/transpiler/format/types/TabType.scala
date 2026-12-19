@@ -6,6 +6,7 @@ import transpiler.format.specs.Content
 import java.nio.charset.StandardCharsets.UTF_8
 import java.util.Base64
 import transpiler.format.CustomException
+import org.owasp.html.{PolicyFactory, Sanitizers}
 
 class TabType(cssClasses: List[String]) extends RawType(cssClasses) {
 
@@ -21,7 +22,20 @@ class TabType(cssClasses: List[String]) extends RawType(cssClasses) {
   }
 
 }
+
+object ContentType {
+  // Base64 content carries rich text from Channel-i, so only formatting markup and http, https and mailto links survive.
+  val richTextPolicy: PolicyFactory = Sanitizers.FORMATTING
+    .and(Sanitizers.BLOCKS)
+    .and(Sanitizers.LINKS)
+    .and(Sanitizers.TABLES)
+    .and(Sanitizers.IMAGES)
+    .and(Sanitizers.STYLES)
+}
+
 class ContentType(cssClasses: List[String]) extends RawType(cssClasses) {
+  import ContentType.richTextPolicy
+
   val replaceMap: Map[String, String] =
     Map("&lt;" -> "<", "&gt;" -> ">", "&quot;" -> "\"", "&apos;" -> "'");
   override def write(
@@ -45,7 +59,7 @@ class ContentType(cssClasses: List[String]) extends RawType(cssClasses) {
                 contentString = contentString.replaceAll(key, value)
               }
             }
-            contentString
+            richTextPolicy.sanitize(contentString)
           }
           case false =>
             content.getInnerText
