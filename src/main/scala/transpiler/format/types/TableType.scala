@@ -45,7 +45,6 @@ class TableType(cssClasses: List[String]) extends RawType(cssClasses) {
     ioWriter.puts("<br/>")
     ioWriter.dec
     ioWriter.puts("</div>")
-    // TODO add JS file path
   }
 }
 

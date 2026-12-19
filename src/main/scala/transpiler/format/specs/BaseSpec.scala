@@ -30,8 +30,6 @@ abstract class ParentNodeComponent(
     return validChildren.contains(child.componentName)
   }
 
-  // def getInnerText: String = innerText
-
   def isChildrenValid(): Boolean = {
     children.foreach { child =>
       {

@@ -63,7 +63,6 @@ class SimpleLinkType(cssClasses: List[String]) extends RawType(cssClasses) {
 
 }
 
-// TBD
 class ArrowLinkType(cssClasses: List[String]) extends RawType(cssClasses) {
   override def write(component: Component): Unit = {
     writeHeader(component)
