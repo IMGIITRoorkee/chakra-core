@@ -122,3 +122,5 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
 | `show_professor_of_practice` | `false` | Professor Of Practice |
 
 To place other content between two sections, use two lists around it: the first with only the current faculty, the second with `show_active_faculty="false"`.
+
+Set `show_description="false"` to leave the research-interest description off every card in the list. The READ MORE link stays. It defaults to `true`.

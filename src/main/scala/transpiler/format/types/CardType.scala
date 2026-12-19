@@ -220,24 +220,19 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
         }
         ioWriter.dec
         ioWriter.puts("</div>")
-        if (facultyCardComponent.getChildren.length == 4) {
+        // The body holds the optional Description and the READ MORE link.
+        val bodyChildren = facultyCardComponent.getChildren.drop(2)
+        if (bodyChildren.nonEmpty) {
           ioWriter.puts("<div class=\"body\">")
           ioWriter.inc
-          child = facultyCardComponent.getChildren(2)
-          child.rawType match {
-            case Some(typObj) => typObj.write(child)
-            case None =>
-              throw CustomException(
-                s"Type Object Not found for ${child.componentName}"
-              )
-          }
-          child = facultyCardComponent.getChildren(3)
-          child.rawType match {
-            case Some(typObj) => typObj.write(child)
-            case None =>
-              throw CustomException(
-                s"Type Object Not found for ${child.componentName}"
-              )
+          bodyChildren.foreach { bodyChild =>
+            bodyChild.rawType match {
+              case Some(typObj) => typObj.write(bodyChild)
+              case None =>
+                throw CustomException(
+                  s"Type Object Not found for ${bodyChild.componentName}"
+                )
+            }
           }
           ioWriter.dec
           ioWriter.puts("</div>")

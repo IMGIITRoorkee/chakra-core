@@ -16,7 +16,7 @@ class FacultyListSpec extends AnyFlatSpec with Matchers with BeforeAndAfterAll {
 
   private val response =
     """{
-      "activeFaculty": [{"fullName": "Active Person"}],
+      "activeFaculty": [{"fullName": "Active Person", "interest": ["Catalysis"], "profileLink": "https://example.org/active"}],
       "retiredFaculty": [{"fullName": "Retired Person"}],
       "professorOfPractice": [{"fullName": "Practice Person"}]
     }"""
@@ -86,5 +86,23 @@ class FacultyListSpec extends AnyFlatSpec with Matchers with BeforeAndAfterAll {
     order shouldBe order.sorted
     "Active Person".r.findAllIn(html).length shouldBe 1
     "Retired Person".r.findAllIn(html).length shouldBe 1
+  }
+
+  private val readMore = """<a href="https://example.org/active" class="link-content">"""
+
+  it should "show card descriptions when show_description is missing" in {
+    val html = render("""<FacultyList department_code="doms" show_retired_faculty="false"/>""")
+    html should include("Catalysis")
+    html.indexOf("Catalysis") should be < html.indexOf(readMore)
+    render("""<FacultyList department_code="doms" show_retired_faculty="false" show_description="true"/>""") shouldEqual html
+  }
+
+  it should "leave out card descriptions but keep READ MORE when show_description is false" in {
+    val html = render("""<FacultyList department_code="doms" show_retired_faculty="false" show_description="false"/>""")
+    html should not include "Catalysis"
+    html should not include "ui description"
+    html should include("<div class=\"body\">")
+    html should include(readMore)
+    html should include("READ MORE")
   }
 }

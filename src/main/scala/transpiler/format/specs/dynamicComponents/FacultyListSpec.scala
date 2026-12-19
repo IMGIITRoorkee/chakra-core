@@ -69,6 +69,12 @@ object FacultyList {
         case ""      => false
         case "false" => false
       }
+    val show_description: Boolean =
+      utils.getAttrib(xmlNode, "show_description") match {
+        case "true"  => true
+        case ""      => true
+        case "false" => false
+      }
     val response: Map[String, Any] =
       utils.getDataFromApi(
         s"faculty_list/",
@@ -86,7 +92,7 @@ object FacultyList {
     var children: Seq[ParentNodeComponent] = Seq()
     var xmlString: String = s"""
         <FlexBox>
-            ${facultyXMLString(activeFaculty)}
+            ${facultyXMLString(activeFaculty, show_description)}
         </FlexBox>
 """
     var xmlTree: XMLTree = XMLTree.fromString(xmlString)
@@ -109,7 +115,7 @@ object FacultyList {
       xmlString = 
         s"""
         <FlexBox>
-            ${facultyXMLString(retiredFaculty)}
+            ${facultyXMLString(retiredFaculty, show_description)}
         </FlexBox>
         """
       xmlTree = XMLTree.fromString(xmlString)
@@ -129,7 +135,7 @@ object FacultyList {
 
       xmlString = s"""
         <FlexBox>
-            ${facultyXMLString(exFaculty)}
+            ${facultyXMLString(exFaculty, show_description)}
         </FlexBox>
       """
       xmlTree = XMLTree.fromString(xmlString)
@@ -149,7 +155,7 @@ object FacultyList {
 
       xmlString = s"""
         <FlexBox>
-            ${facultyXMLString(adjunctFaculty)}
+            ${facultyXMLString(adjunctFaculty, show_description)}
         </FlexBox>
       """
       xmlTree = XMLTree.fromString(xmlString)
@@ -169,7 +175,7 @@ object FacultyList {
 
       xmlString = s"""
         <FlexBox>
-            ${facultyXMLString(visitingFaculty)}
+            ${facultyXMLString(visitingFaculty, show_description)}
         </FlexBox>
       """
       xmlTree = XMLTree.fromString(xmlString)
@@ -188,7 +194,7 @@ object FacultyList {
 
       xmlString = s"""
         <FlexBox>
-            ${facultyXMLString(professorOfPractice)}
+            ${facultyXMLString(professorOfPractice, show_description)}
         </FlexBox>
       """
       xmlTree = XMLTree.fromString(xmlString)
@@ -278,7 +284,8 @@ object FacultyList {
   }
 
   def facultyCardXMLTemplate(
-      data: Array[String]
+      data: Array[String],
+      showDescription: Boolean = true
   ): String = {
     val xmlString = new StringBuilder
 
@@ -293,9 +300,11 @@ object FacultyList {
     xmlString.append(getLocationString(data(5)));
     xmlString.append(getContactString(data(6)));
 
+    val description =
+      if (showDescription) s"<Description>${data(7)}</Description>" else ""
     xmlString.append(
       s""""</Info>
-           <Description>${data(7)}</Description>
+           $description
            <TextLink link="${data(3)}">READ MORE</TextLink>
            </FacultyCard>"""
     )
@@ -303,7 +312,8 @@ object FacultyList {
     return xmlString.result()
   }
   def facultyXMLString(
-      list: List[Any]
+      list: List[Any],
+      showDescription: Boolean = true
   ): StringBuilder = {
     var xmlString: StringBuilder = new StringBuilder
 
@@ -324,7 +334,7 @@ object FacultyList {
       {
         var facMap = utils.getMapFromAny(faculty)
         val cardData: Array[String] = getDataForCard(facMap)
-        xmlString.append(facultyCardXMLTemplate(cardData))
+        xmlString.append(facultyCardXMLTemplate(cardData, showDescription))
       }
     }
     xmlString
