@@ -1054,9 +1054,12 @@ object FacultyProfile {
     eventList = eventList
       .map(eventMap =>
         (
+          // A missing or non-numeric priority sorts last instead of failing the page.
           utils
             .getStringFromResponse(utils.getMapFromAny(eventMap), "priority")
-            .toInt,
+            .trim
+            .toIntOption
+            .getOrElse(Int.MaxValue),
           eventMap
         )
       )
