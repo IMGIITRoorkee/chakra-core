@@ -6,6 +6,7 @@ import transpiler.format.types.FacultyListType
 import transpiler.format.types._
 import transpiler.format.XMLTree
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
+import transpiler.format.utils.HtmlSafe
 import transpiler.format.CustomException
 
 class FacultyList(children: Seq[Component])
@@ -253,7 +254,7 @@ object FacultyList {
   def getFacultyInterests(
       interests: List[Any]
   ): String = {
-    return interests.mkString(", ").replaceAll("&", "&amp;")
+    return HtmlSafe.text(interests.mkString(", "))
   }
 
   def getEmailString(email: String): String = {
