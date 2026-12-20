@@ -12,6 +12,7 @@ TOKEN = "test-secret"
 STUB_HTML = "<html><body>stub</body></html>"
 # Prints known HTML, then one argv entry per line so tests can assert the exact command.
 STUB_SCRIPT = "#!/bin/sh\nprintf '%s\\n' '" + STUB_HTML + "' \"$@\"\n"
+HEADER_URL = "https://example.org/header.html"
 
 
 class AppTestCase(unittest.TestCase):
@@ -55,7 +56,7 @@ class AppTestCase(unittest.TestCase):
             "transpiler_components_path": "components.json",
             "transpiler_path": "/srv/chakra-core/bin",
             "menu": "bWVudQ==",
-            "header": "aGVhZGVy",
+            "header": HEADER_URL,
             "footer": "Zm9vdGVy",
         }
         params.update(overrides)
@@ -63,6 +64,13 @@ class AppTestCase(unittest.TestCase):
 
     def post(self, **overrides):
         return self.client.post("/", json=self.params(**overrides))
+
+    def post_with_header_token(self, headers=None, **overrides):
+        params = self.params(**overrides)
+        del params["secret_token"]
+        if headers is None:
+            headers = {"X-Transpiler-Token": TOKEN}
+        return self.client.post("/", json=params, headers=headers)
 
     def stub_argv(self, response):
         self.assertEqual(response.status_code, 200)
@@ -122,6 +130,55 @@ class TokenTest(AppTestCase):
         with self.assertRaisesRegex(Exception, "Invalid token"):
             self.client.get("/", query_string=self.params(secret_token="wrong"))
 
+    def test_token_header_accepted_without_a_warning(self):
+        with self.assertNoLogs(shim.app.logger, "WARNING"):
+            self.stub_argv(self.post_with_header_token())
+
+    def test_bearer_token_accepted(self):
+        self.stub_argv(self.post_with_header_token(headers={"Authorization": "Bearer " + TOKEN}))
+
+    def test_wrong_token_header_rejected(self):
+        with self.assertRaisesRegex(Exception, "Invalid token"):
+            self.post_with_header_token(headers={"X-Transpiler-Token": "wrong"})
+
+    def test_wrong_bearer_token_rejected(self):
+        with self.assertRaisesRegex(Exception, "Invalid token"):
+            self.post_with_header_token(headers={"Authorization": "Bearer wrong"})
+
+    def test_token_header_takes_precedence_over_body(self):
+        with self.assertRaisesRegex(Exception, "Invalid token"):
+            self.client.post("/", json=self.params(), headers={"X-Transpiler-Token": "wrong"})
+
+    def test_body_token_still_accepted_with_a_deprecation_warning(self):
+        with self.assertLogs(shim.app.logger, "WARNING") as logs:
+            self.stub_argv(self.post())
+        self.assertIn("deprecated", logs.output[0])
+        self.assertNotIn(TOKEN, logs.output[0])
+
+    def test_query_string_token_rejected_over_get(self):
+        with self.assertRaisesRegex(Exception, "Invalid token"):
+            self.client.get("/", query_string=self.params())
+
+    def test_query_string_token_rejected_over_post(self):
+        params = self.params()
+        del params["secret_token"]
+        with self.assertRaisesRegex(Exception, "Invalid token"):
+            self.client.post("/", json=params, query_string={"secret_token": TOKEN})
+
+    def test_get_accepted_with_token_header(self):
+        params = self.params()
+        del params["secret_token"]
+        response = self.client.get("/", query_string=params, headers={"X-Transpiler-Token": TOKEN})
+        self.stub_argv(response)
+
+    def test_non_string_body_token_rejected(self):
+        with self.assertRaisesRegex(Exception, "Invalid token"):
+            self.post(secret_token=12345)
+
+    def test_non_ascii_token_rejected(self):
+        with self.assertRaisesRegex(Exception, "Invalid token"):
+            self.post(secret_token="t\u00f6ken")
+
     def test_non_json_post_has_no_token(self):
         # A body that is not JSON carries no params, so it fails the token check rather than answering 415
         with self.assertRaisesRegex(Exception, "Invalid token"):
@@ -148,6 +205,95 @@ class PathValidationTest(AppTestCase):
         self.assertEqual(argv[argv.index("-c") + 1], self.components)
 
 
+class HeaderUrlTest(AppTestCase):
+    def assert_refused(self, header, **overrides):
+        marker = os.path.join(self.tmp.name, "ran")
+        self.write_stub(self.transpiler, "#!/bin/sh\ntouch %s\n" % marker)
+        response = self.post(header=header, **overrides)
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(os.path.exists(marker))
+
+    def test_https_header_accepted(self):
+        argv = self.stub_argv(self.post(header="https://example.org/h.html"))
+        self.assertEqual(argv[argv.index("--header") + 1], "https://example.org/h.html")
+
+    def test_http_header_accepted(self):
+        argv = self.stub_argv(self.post(header="http://example.org/h.html"))
+        self.assertEqual(argv[argv.index("--header") + 1], "http://example.org/h.html")
+
+    def test_file_header_refused(self):
+        self.assert_refused("file:///etc/hostname")
+
+    def test_file_header_refused_in_publish_mode(self):
+        self.assert_refused("file:///etc/hostname", write_stdout=False, output_path="HTML/index.html")
+
+    def test_url_encoded_file_header_refused(self):
+        self.assert_refused("file%3A%2F%2F%2Fetc%2Fhostname")
+
+    def test_other_header_schemes_refused(self):
+        for header in (
+            "FILE:///etc/hostname",
+            " file:///etc/hostname",
+            "url:file:///etc/hostname",
+            "jar:file:///tmp/a.jar!/a",
+            "ftp://example.org/h.html",
+            "//example.org/h.html",
+            "/etc/hostname",
+            "https://",
+            "https:///etc/hostname",
+            "aGVhZGVy",
+        ):
+            with self.subTest(header=header):
+                self.assert_refused(header)
+
+    def test_non_string_header_refused(self):
+        self.assert_refused(["https://example.org/h.html"])
+
+    def test_missing_header_omitted(self):
+        argv = self.stub_argv(self.post(header=None))
+        self.assertNotIn("--header", argv)
+
+
+class BackendRequestTest(AppTestCase):
+    """The request generate_html in chakra-backend sends today: a JSON POST with the token in the body."""
+
+    def backend_params(self, **overrides):
+        params = {
+            "write_stdout": True,
+            "input_path": "XML/index.xml",
+            "output_path": "",
+            "transpiler_components_path": "%2Fsrv%2Fchakra-core%2Fcomponents.json",
+            "transpiler_path": "%2Fsrv%2Fchakra-core%2Fbin",
+            "menu": "W10=",
+            "header": "https://example.org/header.html",
+            "footer": "eyJjb250YWN0X25hbWUiOiAiIn0=",
+            "secret_token": TOKEN,
+        }
+        params.update(overrides)
+        return params
+
+    def test_preview_request_succeeds(self):
+        argv = self.stub_argv(self.client.post("/", json=self.backend_params()))
+        self.assertEqual(argv, [
+            "--write-stdout",
+            "-i", os.path.join(os.path.realpath(self.codebase), "XML/index.xml"),
+            "-c", self.components,
+            "-m", "W10=",
+            "--header", "https://example.org/header.html",
+            "--footer", "eyJjb250YWN0X25hbWUiOiAiIn0=",
+        ])
+
+    def test_publish_request_succeeds(self):
+        response = self.client.post(
+            "/", json=self.backend_params(write_stdout=False, output_path="HTML/index.html"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_data(as_text=True), "published")
+
+    def test_request_for_a_page_without_a_header_succeeds(self):
+        argv = self.stub_argv(self.client.post("/", json=self.backend_params(header=None)))
+        self.assertNotIn("--header", argv)
+
+
 class TranspileTest(AppTestCase):
     def test_write_stdout_returns_transpiler_html(self):
         argv = self.stub_argv(self.post())
@@ -156,7 +302,7 @@ class TranspileTest(AppTestCase):
             "-i", os.path.join(os.path.realpath(self.codebase), "XML/index.xml"),
             "-c", self.components,
             "-m", "bWVudQ==",
-            "--header", "aGVhZGVy",
+            "--header", HEADER_URL,
             "--footer", "Zm9vdGVy",
         ])
 
