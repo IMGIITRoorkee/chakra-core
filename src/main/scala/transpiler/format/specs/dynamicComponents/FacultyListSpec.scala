@@ -268,7 +268,9 @@ object FacultyList {
 
   def getLocationString(location: String): String = {
     if (location != "") {
-      return s"""<TypographyText type="intro-text">${location}</TypographyText>
+      val unbrokenLocation =
+        location.replaceAll("""(?i)\b(IIT)\s+(Roorkee)\b""", "$1&#160;$2")
+      return s"""<TypographyText type="intro-text">${unbrokenLocation}</TypographyText>
                <Icon data-icon="location"></Icon>"""
     }
     return "";
