@@ -4,13 +4,18 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   comments:
     name: comment style
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.11'
       - name: Lint comments
@@ -24,7 +29,9 @@ jobs:
     # Same interpreter as the chakra-core container image
     container: python:3.12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - run: pip install -r requirements.txt
       - name: Test the Flask shim
         run: python -m unittest -v
@@ -33,7 +40,9 @@ jobs:
     name: sbt test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup-sbt
       # sbt test compiles main and test sources, so a separate compile job would
       # only duplicate the dependency download.
@@ -45,7 +54,9 @@ jobs:
     # Serve app.py on the production interpreter; the JDK and sbt install into the container.
     container: python:3.12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup-sbt
       - run: pip install -r requirements.txt
       - name: Package the transpiler
@@ -57,9 +68,10 @@ jobs:
     name: duplication
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       # Ratchet: the threshold sits just above today's level, so duplication
       # cannot grow. Lower it as clones are removed.
@@ -71,3 +83,17 @@ jobs:
           --min-lines 10 --min-tokens 70
           --threshold 1
           --reporters console
+
+  # The one check a branch rule needs to require: it fails when any job above fails.
+  all-checks:
+    name: all checks
+    if: always()
+    needs: [comments, python, test, contract, duplication]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every job passed or was skipped
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$RESULTS" | jq -e 'all(.[]; .result == "success" or .result == "skipped")' > /dev/null

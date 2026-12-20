@@ -51,4 +51,45 @@ class ContentSanitizerSpec extends AnyFlatSpec with Matchers {
     html should include("""<a href="https://patents.google.com/patent/IN123" rel="nofollow">IN123</a>""")
     html should include("<br />")
   }
+
+  it should "keep named entities as characters instead of showing their names" in {
+    val html = renderOmniport(
+      "<p>Line&nbsp;one &ndash; &ldquo;two&rdquo; caf&eacute; R&amp;D</p><p>&nbsp;</p>"
+    )
+    html should not include "&amp;nbsp;"
+    html should not include "&amp;ndash;"
+    html should not include "&amp;ldquo;"
+    html should not include "&amp;eacute;"
+    html should include("Line\u00a0one \u2013 \u201ctwo\u201d caf\u00e9 R&amp;D")
+  }
+
+  it should "keep text that spells out a tag as text" in {
+    val html = renderOmniport("<p>Use &amp;lt;script&amp;gt; carefully, 2 &lt; 3</p>")
+    html should not include "<script"
+    html should include("&lt;script&gt;")
+  }
+
+  it should "keep merged cells, table borders and new-tab links" in {
+    val html = renderOmniport(
+      """<table border="1" cellpadding="5" cellspacing="0" width="100%"><tr><th colspan="2">H</th></tr>""" +
+        """<tr><td rowspan="2" width="50%">A</td><td>B</td></tr></table>""" +
+        """<a href="https://example.org/paper" target="_blank">Paper</a>"""
+    )
+    html should include("""colspan="2"""")
+    html should include("""rowspan="2"""")
+    html should include("""border="1"""")
+    html should include("""cellpadding="5"""")
+    html should include("""target="_blank"""")
+    html should include("noopener")
+  }
+
+  it should "refuse table and link attribute values that are not plain layout" in {
+    val html = renderOmniport(
+      """<table border="1 onmouseover=alert(1)"><tr><td colspan="javascript:alert(1)">A</td></tr></table>""" +
+        """<a href="https://example.org" target="evil">x</a>"""
+    )
+    html should not include "alert(1)"
+    html should not include "onmouseover"
+    html should not include "target=\"evil\""
+  }
 }

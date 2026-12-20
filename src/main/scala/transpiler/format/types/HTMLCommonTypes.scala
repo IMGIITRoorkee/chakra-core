@@ -17,8 +17,6 @@ class HTMLType(cssClasses: List[String]) extends RawType(cssClasses) {
   override def writeHeader(component: Component): Unit = {
 
     ioWriter.puts("<!DOCTYPE html>")
-    // The structure of transpiler makes ir difficult for incorrect cast.
-    // So which method should be preferred? TypeCast or case match?
     component match {
       case htmlSpec: HTML =>
         ioWriter.puts(s"<$htmlTag lang=\"${HtmlSafe.attr(htmlSpec.lang)}\">")
