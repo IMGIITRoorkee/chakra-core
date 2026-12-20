@@ -10,7 +10,9 @@ import java.util.Base64
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
 
 class FacultyProfile(
-    children: Seq[Component]
+  children: Seq[Component],
+  val fullName: String = "",
+  val designation: String = ""
 ) extends ParentNodeComponent(children) {
 
   override def componentName = "FacultyProfile"
@@ -73,8 +75,13 @@ object FacultyProfile {
     children =
       children :+ XMLTree.fromString(listContainer).generateCompleteSpec()
 
+    val fullName = utils.getStringFromResponse(result, "fullName")
+    val designation = utils.getStringFromResponse(result, "designation")
+
     return new FacultyProfile(
-      children
+      children,
+      fullName = fullName,
+      designation = designation
     )
   }
 
