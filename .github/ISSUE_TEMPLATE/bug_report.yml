@@ -1,0 +1,40 @@
+name: Bug report
+description: A component renders wrong HTML, or a page fails to transpile.
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which component
+      placeholder: ImageCard, Tabs, FacultyList, StudentList, ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a fresh local setup and name the commit you tested (`git rev-parse --short HEAD`).
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, screenshots or recording
+      description: Paste error output in a code block, or drag images or a video here. Remove tokens and passwords first.
+  - type: input
+    id: environment
+    attributes:
+      label: Java, sbt and Python versions
+      placeholder: Temurin 11, sbt 1.5.5, Python 3.12, ...
+    validations:
+      required: true
