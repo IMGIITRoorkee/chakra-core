@@ -1,5 +1,6 @@
 from flask import Flask, request
 import hmac
+import re
 import subprocess
 import urllib.parse
 import os
@@ -21,6 +22,8 @@ TRANSPILER_COMPONENTS_PATH = os.environ.get("TRANSPILER_COMPONENTS_PATH") or os.
     APP_DIR, "components.json")
 TRANSPILER_TIMEOUT = int(os.environ.get("TRANSPILER_TIMEOUT") or 60)
 STDERR_LOG_LIMIT = 8000
+TOKEN_HEADER = "X-Transpiler-Token"
+WEB_URL_PREFIX = re.compile(r"https?://[^/?#\s]", re.IGNORECASE)
 
 
 def _safe_path(relative: str, base: str):
@@ -32,6 +35,37 @@ def _safe_path(relative: str, base: str):
     if full != base_real and not full.startswith(base_real + os.sep):
         return None
     return full
+
+
+def _request_token(params):
+    """Return the token from the request headers, else from a POST body (deprecated)."""
+    token = request.headers.get(TOKEN_HEADER)
+    if token is not None:
+        return token
+    authorization = request.headers.get("Authorization", "")
+    if authorization[:7].lower() == "bearer ":
+        return authorization[7:].strip()
+    if request.method == "POST" and params.get('secret_token') is not None:
+        app.logger.warning(
+            "secret_token in the request body is deprecated; send the %s header instead", TOKEN_HEADER)
+        return params.get('secret_token')
+    return None
+
+
+def _token_matches(token):
+    if not SECRET_FLASK or not isinstance(token, str):
+        return False
+    return hmac.compare_digest(token.encode("utf-8"), SECRET_FLASK.encode("utf-8"))
+
+
+def _is_web_url(value):
+    """True only for an absolute http or https URL with a host."""
+    if not isinstance(value, str) or not WEB_URL_PREFIX.match(value):
+        return False
+    try:
+        return bool(urllib.parse.urlsplit(value).hostname)
+    except ValueError:
+        return False
 
 
 def _transpiler_binary():
@@ -140,13 +174,15 @@ def transpiler_view():
         for key in request.args:
             params[key] = urllib.parse.unquote(request.args.get(key))
 
-    if not SECRET_FLASK or not hmac.compare_digest(params.get('secret_token', ''), SECRET_FLASK):
+    if not _token_matches(_request_token(params)):
         raise Exception("Invalid token")
 
     # Omit --header entirely when empty; scopt would otherwise eat the next token as its value.
     header_args = []
     header_param = params.get('header', '')
     if header_param:
+        if not _is_web_url(header_param):
+            return "header must be an http or https URL", 400
         header_args = ["--header", header_param]
 
     footer_args = []
