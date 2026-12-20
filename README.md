@@ -11,7 +11,7 @@ The structure of the new CMS is also documented here.
 
 ## CMS Structure
 
-This new CMS structure is built around the idea of the modular design of the [new IIT Roorkee website](www.iitr.ac.in). <br>
+This new CMS structure is built around the idea of the modular design of the [new IIT Roorkee website](https://www.iitr.ac.in). <br>
 The new design contains a [UI kit](https://www.figma.com/file/unmea392Qh2oQch8ucnBRi/IITR-UI-Kit) which has different components, such as **Cards**, **Containers**, **Tabs** etc and every component of every webpage is one of the elements of this UI Kit.
 
 Largely, a website can be thought of as a large m-way tree.
@@ -28,7 +28,7 @@ Thus the new CMS has 4 components:
 
 This is a standard scala projecct (version 2.13.6) based on sbt (version 1.5.4).
 
-- To install scala and sbt, follow this [link](https://docs.scala-lang.org/getting-started/index.html)
+- To install scala and sbt, follow this [link](https://docs.scala-lang.org/getting-started/install-scala.html)
 - Run the following commands on your terminal from inside the project directory
 ```bash
 sbt
@@ -79,7 +79,7 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
         - `writeText` - This method writes the inner Text of the component. Need not be overriden in most cases.
         - `write` - This is the main method which is called by the transpiler on every component's type to write its HTML. Override this if required (as will for many components).
 
-- The formmatting is done using [https://scalameta.org/scalafmt/docs/installation.html](scalafmt) version 3.0.5
+- The formmatting is done using [scalafmt](https://scalameta.org/scalafmt/docs/installation.html) version 3.0.5
 
 # Transpiler Structure
 
@@ -87,7 +87,7 @@ This project is written in Scala2, so follow Scala 2 syntax. Proper tests should
 
 - This is parsed to our structure then.
 
-- All the Components in the [https://github.com/IMGIITRoorkee/cms-component-library/blob/staging/structure.md](Component-Library) are represented by a base `Component` trait.
+- All the Components in the [Component-Library](https://github.com/IMGIITRoorkee/chakra-library/blob/staging/structure.md) are represented by a base `Component` trait.
 
 - Two base classes are extended from it. `ParentNodeComponent` for Components which can be in any level of Document Tree, and `LeafNodeComponent` which are leaf nodes in the tree i.e don't have any children
 
