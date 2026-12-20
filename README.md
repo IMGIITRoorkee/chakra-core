@@ -1,4 +1,23 @@
-# CMS Transpiler
+# Chakra core
+
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
+
+The transpiler of Chakra, the content management system that runs [iitr.ac.in](https://iitr.ac.in): a Scala program that turns a page's XML into static HTML, and `app.py`, the small Flask service the backend calls to run it.
+A MergeFest 2026 project by IMG, IIT Roorkee: to take part, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Chakra is five repos:
+
+| Repo | What it is |
+| --- | --- |
+| [chakra-frontend](https://github.com/IMGIITRoorkee/chakra-frontend) | The editor (Next.js) where departments build and publish their pages |
+| [chakra-backend](https://github.com/IMGIITRoorkee/chakra-backend) | The API (Django): page data, publishing, file manager, sign-in |
+| [chakra-core](https://github.com/IMGIITRoorkee/chakra-core) | This repo: the transpiler (Scala) that turns a page's XML into static HTML |
+| [chakra-library](https://github.com/IMGIITRoorkee/chakra-library) | The styles, scripts and header/footer fragments every page loads |
+| [chakra-docker](https://github.com/IMGIITRoorkee/chakra-docker) | The Docker stack, and the setup guide for running all of Chakra locally |
+
+**Set up:** to run the whole of Chakra on your laptop, follow the [setup guide in chakra-docker](https://github.com/IMGIITRoorkee/chakra-docker#readme). To work on the transpiler alone, see [Setup in CONTRIBUTING.md](CONTRIBUTING.md#setup).
+
+**Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) explains how to register for MergeFest, claim an issue with `/claim`, and open a pull request. Report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 This is the core transpiler of CMS, used to convert XMLs (based on our specification) into corresponding HTMLs.
 The structure of the new CMS is also documented here.
