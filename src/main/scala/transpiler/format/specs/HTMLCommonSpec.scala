@@ -1,6 +1,7 @@
 package transpiler.format.specs
 
 import transpiler.format.specs.{ParentNodeComponent, LeafNodeComponent}
+import transpiler.format.specs.dynamicComponents.FacultyProfile
 import transpiler.format.types._
 import transpiler.format.CustomException
 import transpiler.format.utils.{JSONConfig => config, SpecUtils => utils}
@@ -28,8 +29,59 @@ object HTML {
       innerText: String
   ): HTML = {
 
+    // If this page contains a FacultyProfile, override the Head's title/description
+    // using the fresh data from Omniport present on the FacultyProfile component.
+    def findFacultyIn(comp: Component): Option[FacultyProfile] = comp match {
+      case fp: FacultyProfile => Some(fp)
+      case p: ParentNodeComponent =>
+        p.getChildren.view.flatMap(findFacultyIn).headOption
+      case _ => None
+    }
+
+    val facultyOpt: Option[FacultyProfile] = children.view.flatMap(findFacultyIn).headOption
+
+    val newChildren: Seq[Component] = (facultyOpt, children.find(_.componentName == "Head")) match {
+      case (Some(fac), Some(h)) =>
+        val originalHead = h.asInstanceOf[Head]
+
+        // build overriding meta tags
+        val metaTitle = new Meta("", "", fac.fullName, "", "title", "")
+        val metaDesc = new Meta("", "", fac.designation, "", "description", "")
+        val ogTitle = new Meta("", "", fac.fullName, "", "", "og:title")
+        val ogDesc = new Meta("", "", fac.designation, "", "", "og:description")
+        val twTitle = new Meta("", "", fac.fullName, "", "twitter:title", "")
+        val twDesc = new Meta("", "", fac.designation, "", "twitter:description", "")
+
+        val overrideKeysName = Set("title", "description", "twitter:title", "twitter:description")
+        val overrideKeysProp = Set("og:title", "og:description")
+
+        val remaining = originalHead.getChildren.filter {
+          case m: Meta => !(overrideKeysName.contains(m.name) || overrideKeysProp.contains(m.property))
+          case _      => true
+        }
+
+        // Keep charset first so the declaration stays in the first 1024 bytes.
+        val (charsetMetas, otherChildren) = remaining.partition {
+          case m: Meta => m.charset.nonEmpty
+          case _       => false
+        }
+
+        val replacedHead = new Head(
+          charsetMetas ++ Seq(metaTitle, metaDesc, ogTitle, ogDesc, twTitle, twDesc) ++ otherChildren,
+          originalHead.getInnerText,
+          fac.fullName
+        )
+
+        children.map {
+          case _: Head => replacedHead
+          case other   => other
+        }
+
+      case _ => children
+    }
+
     val lang = utils.getAttrib(xmlNode, "lang").trim
-    return new HTML(children, innerText, if (lang.isEmpty) defaultLang else lang)
+    return new HTML(newChildren, innerText, if (lang.isEmpty) defaultLang else lang)
   }
 
   val defaultLang = "en"
