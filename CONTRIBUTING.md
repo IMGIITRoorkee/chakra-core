@@ -2,7 +2,7 @@
 
 The core is the Chakra transpiler: a Scala program that turns a page's XML into the static HTML served on iitr.ac.in, plus `app.py`, the small Flask service the backend calls to run it.
 Every published page goes through it, so a change to one component can change thousands of pages.
-It is part of MergeFest 2026 by IMG, IIT Roorkee.
+Chakra is built and maintained by IMG, IIT Roorkee, and this repo is taking part in MergeFest 2026, IMG's contribution event. If you're here for MergeFest, start with [Taking part in MergeFest](#taking-part-in-mergefest).
 
 Chakra is five repos: the [editor](https://github.com/IMGIITRoorkee/chakra-frontend) (Next.js), the [backend](https://github.com/IMGIITRoorkee/chakra-backend) (Django), the [transpiler](https://github.com/IMGIITRoorkee/chakra-core) (Scala) that builds pages from XML (this repo), the [component library](https://github.com/IMGIITRoorkee/chakra-library) (CSS and JavaScript every page loads), and the [Docker stack](https://github.com/IMGIITRoorkee/chakra-docker) that runs them together.
 

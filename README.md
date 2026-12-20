@@ -3,7 +3,7 @@
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 
 The transpiler of Chakra, the content management system that runs [iitr.ac.in](https://iitr.ac.in): a Scala program that turns a page's XML into static HTML, and `app.py`, the small Flask service the backend calls to run it.
-A MergeFest 2026 project by IMG, IIT Roorkee: to take part, read [CONTRIBUTING.md](CONTRIBUTING.md).
+Built and maintained by IMG, IIT Roorkee. This repo is taking part in MergeFest 2026, IMG's contribution event: see [how to take part](CONTRIBUTING.md#taking-part-in-mergefest).
 
 Chakra is five repos:
 
