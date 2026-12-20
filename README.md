@@ -86,6 +86,8 @@ To place other content between two sections, use two lists around it: the first 
 
 Set `show_description="false"` to leave the research-interest description off every card in the list. The READ MORE link stays. It defaults to `true`.
 
+In the location row, `IIT Roorkee` is joined with a non-breaking space so the card never wraps between the two words.
+
 ## Quick start
 
 To run the whole CMS (editor, backend, transpiler and library) on your machine, follow the [chakra-docker setup guide](https://github.com/IMGIITRoorkee/chakra-docker#readme).
