@@ -210,7 +210,12 @@ class TranspilerFailureTest(AppTestCase):
         self.assertEqual(response.status_code, 504)
         self.assertRegex(response.get_data(as_text=True), r"reference [0-9a-f]{12}")
         with open(pidfile) as f:
-            self.assertFalse(running(int(f.read())))
+            pid = int(f.read())
+        # SIGKILL is not instant: the child can still be exiting when the response returns.
+        deadline = time.monotonic() + 5
+        while running(pid) and time.monotonic() < deadline:
+            time.sleep(0.05)
+        self.assertFalse(running(pid))
 
 
 def running(pid):
