@@ -11,7 +11,7 @@ The structure of the new CMS is also documented here.
 
 ## CMS Structure
 
-This new CMS structure is built around the idea of the modular design of the [new IIT Roorkee website](www.iitr.ac.in). <br>
+This new CMS structure is built around the idea of the modular design of the [new IIT Roorkee website](https://www.iitr.ac.in). <br>
 The new design contains a [UI kit](https://www.figma.com/file/unmea392Qh2oQch8ucnBRi/IITR-UI-Kit) which has different components, such as **Cards**, **Containers**, **Tabs** etc and every component of every webpage is one of the elements of this UI Kit.
 
 Largely, a website can be thought of as a large m-way tree.
