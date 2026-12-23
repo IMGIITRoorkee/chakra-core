@@ -31,14 +31,15 @@ class HTMLType(cssClasses: List[String]) extends RawType(cssClasses) {
     ioWriter.inc
     writeBody(component)
     writeText(component.getInnerText)
-    utils.importJS(utils.js)
+    utils.importJS(utils.js -- utils.headJs)
     ioWriter.dec
     writeFooter()
   }
 
 }
 
-class BodyType(cssClasses: List[String]) extends RawType(cssClasses) {
+// The theme is set on html before paint. A body theme would shadow its colour variables.
+class BodyType(cssClasses: List[String]) extends RawType(cssClasses.filterNot(_ == "light")) {
 
   override def htmlTag: String = "body"
 
@@ -51,6 +52,7 @@ class HeadType(cssClasses: List[String]) extends RawType(cssClasses) {
     writeHeader(component)
     ioWriter.inc
     writeBody(component)
+    utils.importJS(utils.headJs)
     utils.importCSS(utils.css)
     component match {
       case headComponent: Head => {
