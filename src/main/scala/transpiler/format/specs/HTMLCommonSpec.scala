@@ -70,7 +70,7 @@ object HTML {
           charsetMetas ++ Seq(metaTitle, metaDesc, ogTitle, ogDesc, twTitle, twDesc) ++ otherChildren,
           originalHead.getInnerText,
           fac.fullName
-        )
+        ).locatedAt(originalHead.location)
 
         children.map {
           case _: Head => replacedHead

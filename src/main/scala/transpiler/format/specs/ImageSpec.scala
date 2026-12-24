@@ -62,7 +62,7 @@ class FluidImage(
     extends FluidImageSpec(innerText, src, alt, children, contentLink, lazyLoad) {
 
   def withLazyLoad: FluidImage =
-    new FluidImage("", src, alt, getChildren, contentLink, lazyLoad = true)
+    new FluidImage("", src, alt, getChildren, contentLink, lazyLoad = true).locatedAt(location)
 
   override def componentName: String = "FluidImage"
 

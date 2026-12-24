@@ -43,10 +43,7 @@ class NumberedCardType(cssClasses: List[String]) extends RawType(cssClasses) {
         // Description
         requireChildren(numberCardSpec, 1)
         var child = numberCardSpec.getChildren(0)
-        child.rawType match {
-          case Some(typObj) => typObj.write(child)
-          case None         => throw CustomException("Type Object Not found")
-        }
+        writeChild(child)
       }
       case other => unexpected(other)
     }
@@ -101,13 +98,7 @@ class SpotlightCardType(cssClasses: List[String]) extends CardType(cssClasses) {
       case miniImageCardComponent: SpotlightCard => {
         requireChildren(miniImageCardComponent, 1)
         var child = miniImageCardComponent.getChildren(0)
-        child.rawType match {
-          case Some(typObj) => typObj.write(child)
-          case None =>
-            throw CustomException(
-              s"Type Object Not found for ${child.componentName}"
-            )
-        }
+        writeChild(child)
 
         ioWriter.puts(
           s"<div class=\"caption\">${HtmlSafe.text(miniImageCardComponent.caption)}</div>"
@@ -130,31 +121,13 @@ class CompleteInfoCardType(cssClasses: List[String])
         ioWriter.puts("<div class=\"flex\">")
         ioWriter.inc
         var child = completeInfoCard.getChildren(0)
-        child.rawType match {
-          case Some(typObj) => typObj.write(child)
-          case None =>
-            throw CustomException(
-              s"Type Object Not found for ${child.componentName}"
-            )
-        }
+        writeChild(child)
         child = completeInfoCard.getChildren(1)
-        child.rawType match {
-          case Some(typObj) => typObj.write(child)
-          case None =>
-            throw CustomException(
-              s"Type Object Not found for ${child.componentName}"
-            )
-        }
+        writeChild(child)
         ioWriter.dec
         ioWriter.puts("</div>")
         child = completeInfoCard.getChildren(2)
-        child.rawType match {
-          case Some(typObj) => typObj.write(child)
-          case None =>
-            throw CustomException(
-              s"Type Object Not found for ${child.componentName}"
-            )
-        }
+        writeChild(child)
       }
       case _ =>
     }
@@ -171,56 +144,43 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
       case facultyCardComponent: FacultyCard => {
         requireChildren(facultyCardComponent, 2)
         var child = facultyCardComponent.getChildren(0)
-        child.rawType match {
-          case Some(typObj) => typObj.write(child)
-          case None =>
-            throw CustomException(
-              s"Type Object Not found for ${child.componentName}"
-            )
-        }
+        writeChild(child)
         child = facultyCardComponent.getChildren(1)
         child match {
           case infoSpec: Info => {
-            infoSpec.rawType match {
-              case Some(typObj) => {
-                typObj.writeHeader(infoSpec)
+            RawType.writeWith(infoSpec) { typObj =>
+              typObj.writeHeader(infoSpec)
 
-                ioWriter.inc
+              ioWriter.inc
 
-                var a = 0;
-                for (a <- 0 until 8) {
-                  var className = ""
-                  if (a == 0) {
-                    className = "name"
-                  } else if (a == 1) {
-                    className = "designation"
-                  } else {
-                    className = "info-content"
-                  }
-                  if (Seq(0, 1, 2, 4, 6).contains(a)) {
-                    ioWriter.puts(s"<div class=\"${className}\">")
-                    ioWriter.inc
-                  }
-
-                  val children = infoSpec.getChildren
-                  if (a < children.length) {
-                    children(a).rawType match {
-                      case Some(childTypeObj) =>
-                        childTypeObj.write(children(a))
-                      case _ =>
-                    }
-                  }
-
-                  if (Seq(0, 1, 3, 5, 7).contains(a)) {
-                    ioWriter.dec
-                    ioWriter.puts("</div>")
-                  }
+              var a = 0;
+              for (a <- 0 until 8) {
+                var className = ""
+                if (a == 0) {
+                  className = "name"
+                } else if (a == 1) {
+                  className = "designation"
+                } else {
+                  className = "info-content"
+                }
+                if (Seq(0, 1, 2, 4, 6).contains(a)) {
+                  ioWriter.puts(s"<div class=\"${className}\">")
+                  ioWriter.inc
                 }
 
-                ioWriter.dec
-                typObj.writeFooter()
+                val children = infoSpec.getChildren
+                if (a < children.length) {
+                  writeChild(children(a))
+                }
+
+                if (Seq(0, 1, 3, 5, 7).contains(a)) {
+                  ioWriter.dec
+                  ioWriter.puts("</div>")
+                }
               }
-              case None => throw CustomException("Type Matching returned None")
+
+              ioWriter.dec
+              typObj.writeFooter()
             }
           }
           case _ =>
@@ -233,13 +193,7 @@ class FacultyCardType(cssClasses: List[String]) extends CardType(cssClasses) {
           ioWriter.puts("<div class=\"body\">")
           ioWriter.inc
           bodyChildren.foreach { bodyChild =>
-            bodyChild.rawType match {
-              case Some(typObj) => typObj.write(bodyChild)
-              case None =>
-                throw CustomException(
-                  s"Type Object Not found for ${bodyChild.componentName}"
-                )
-            }
+            writeChild(bodyChild)
           }
           ioWriter.dec
           ioWriter.puts("</div>")
@@ -276,13 +230,7 @@ class QuoteCardType(cssClasses: List[String]) extends CardType(cssClasses) {
             ioWriter.inc
           }
           var child = quoteCard.getChildren(i)
-          child.rawType match {
-            case Some(typObj) => typObj.write(child)
-            case None =>
-              throw CustomException(
-                s"Type Object Not found for ${child.componentName}"
-              )
-          }
+          writeChild(child)
           if (i == 4) {
             ioWriter.dec
             ioWriter.puts("</div>")
@@ -321,13 +269,7 @@ class ContactCardType(cssClasses: List[String]) extends CardType(cssClasses) {
             ioWriter.puts("<br/>")
           }
           var child = contactCard.getChildren(i)
-          child.rawType match {
-            case Some(typObj) => typObj.write(child)
-            case None =>
-              throw CustomException(
-                s"Type Object Not found for ${child.componentName}"
-              )
-          }
+          writeChild(child)
         }
       }
       case _ =>
