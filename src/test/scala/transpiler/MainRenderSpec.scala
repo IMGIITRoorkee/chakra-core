@@ -42,4 +42,29 @@ class MainRenderSpec extends AnyFlatSpec with Matchers {
     val spec = XMLTree.fromString("<HTML><Head title=\"t\"/><Body/></HTML>").generateCompleteSpec()
     render(spec) should include("<!DOCTYPE html>")
   }
+
+  it should "write the library scripts in load order as the last thing in the body" in {
+    ioWriter.clear()
+    SpecUtils.reset()
+    val spec = XMLTree
+      .fromString("<HTML><Head title=\"t\"/><Body><FlexBox/><Breadcrumb/></Body></HTML>")
+      .generateCompleteSpec()
+    val html = Main.render(spec)
+
+    val (body, afterBody) = html.splitAt(html.indexOf("</body>"))
+    afterBody.split("\\s+") shouldEqual Array("</body>", "</html>")
+
+    val scripts = body.substring(body.lastIndexOf("</div>") + "</div>".length)
+    val names = """<script src="[^"]*/([^"/]+)"> </script>""".r
+    names.findAllMatchIn(scripts).map(_.group(1)).toSeq shouldEqual Seq(
+      "breadcrumb.js",
+      "search.js",
+      "menu.js",
+      "header.js",
+      "color_change.js",
+      "social-icon.js",
+      "icon-library.js"
+    )
+    names.replaceAllIn(scripts, "").trim shouldBe empty
+  }
 }
