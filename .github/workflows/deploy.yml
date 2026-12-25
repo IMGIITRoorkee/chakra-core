@@ -24,7 +24,7 @@ concurrency:
 
 env:
   STAGING_JOB: chakra-core-staging
-  PRODUCTION_JOB: canvas-chakra-core
+  PRODUCTION_JOB: chakra-core-prod
 
 jobs:
   staging:
