@@ -343,6 +343,15 @@ class TranspilerFailureTest(AppTestCase):
     def test_publish_failure_logs_stderr_under_a_reference(self):
         self.assert_logged_failure(write_stdout=False, output_path="HTML/index.html")
 
+    def test_failure_log_says_where_in_the_page_the_error_is(self):
+        line = 'HTML > Body > Nope ("प्रवेश"): Component Not implemented in the transpiler! Nope'
+        self.write_stub(self.transpiler, "#!/bin/sh\ncat >&2 <<'EOF'\n%s\nEOF\nexit 1\n" % line)
+        with self.assertLogs(shim.app.logger, "ERROR") as logs:
+            response = self.post()
+        self.assertEqual(response.status_code, 500)
+        self.assertNotIn("Nope", response.get_data(as_text=True))
+        self.assertIn(line, logs.output[0])
+
     @unittest.skipUnless(os.path.isdir("/proc/self"), "needs /proc to see the child")
     def test_hung_transpiler_is_killed_with_a_504(self):
         pidfile = os.path.join(self.tmp.name, "child.pid")

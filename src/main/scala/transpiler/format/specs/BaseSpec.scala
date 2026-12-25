@@ -1,9 +1,16 @@
 package transpiler.format.specs
 
+import transpiler.format.PageLocation
 import transpiler.format.types._
 
 /* A trait representing all components */
 abstract class Component(innerText: String, inverted: Boolean = false) {
+  // Set while the page is parsed. A component built by hand has none.
+  var location: Option[PageLocation] = None
+  def locatedAt(place: Option[PageLocation]): this.type = {
+    location = place
+    this
+  }
   def componentName: String
   def rawType: Option[RawType]
   def getInnerText: String = innerText

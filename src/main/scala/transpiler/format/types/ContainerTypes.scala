@@ -32,16 +32,10 @@ abstract class DividedContainerType(cssClasses: List[String])
         ioWriter.inc
 
         var child = dividedContainerSpec.getChildren(0)
-        child.rawType match {
-          case Some(typObj) => typObj.write(child)
-          case None         => throw CustomException("Type Object Not found")
-        }
+        writeChild(child)
 
         child = dividedContainerSpec.getChildren(1)
-        child.rawType match {
-          case Some(typObj) => typObj.write(child)
-          case None         => throw CustomException("Type Object Not found")
-        }
+        writeChild(child)
         ioWriter.dec
 
       }
@@ -118,10 +112,9 @@ class TabContainerType(cssClasses: List[String])
           {
             child match {
               case tabsSpec: Tab => {
-                requireChildren(tabsSpec, 1)
-                tabsSpec.rawType match {
-                  case Some(value) => value.write(tabsSpec)
-                  case _ => throw CustomException("Tabs Type Not found!")
+                RawType.writeWith(tabsSpec) { tabType =>
+                  requireChildren(tabsSpec, 1)
+                  tabType.write(tabsSpec)
                 }
                 contentList = contentList ++ List(tabsSpec.getChildren(0))
               }
@@ -136,14 +129,7 @@ class TabContainerType(cssClasses: List[String])
         ioWriter.puts(s"</div>")
         ioWriter.puts(s"<div class=\"contents\">")
         ioWriter.inc
-        contentList.foreach { child =>
-          {
-            child.rawType match {
-              case Some(value) => value.write(child)
-              case _ => throw CustomException("Contents Type Not found!")
-            }
-          }
-        }
+        contentList.foreach(writeChild)
         ioWriter.dec
         ioWriter.puts(s"</div>")
 

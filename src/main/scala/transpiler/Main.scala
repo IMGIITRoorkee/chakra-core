@@ -100,7 +100,7 @@ object Main {
   }
 
   // Throws rather than return an empty page, so a publish fails instead of syncing a blank file.
-  def render(componentSpec: Component): String = {
+  def render(componentSpec: Component): String = CustomException.locate(componentSpec.location) {
     componentSpec.rawType match {
       case Some(typObj) => typObj.write(componentSpec)
       case None =>
@@ -117,8 +117,19 @@ object Main {
     html
   }
 
-  def main(args: Array[String]): Unit = {
-    var execConfig = parseCommandLine(args) match {
+  def main(args: Array[String]): Unit = System.exit(run(args, System.err))
+
+  /* Returns the exit code. An error in the page is one line, any other error keeps its stack trace. */
+  def run(args: Array[String], err: PrintStream): Int =
+    try transpile(args)
+    catch {
+      case error: CustomException =>
+        new PrintStream(err, true, "UTF-8").println(error.oneLine)
+        1
+    }
+
+  private def transpile(args: Array[String]): Int = {
+    parseCommandLine(args) match {
       case Some(config) => {
 
         var xmlTree: XMLTree = config.readFromStdin match {
@@ -138,7 +149,7 @@ object Main {
         if (config.writeToStdout == true) {
           // Both output paths pin UTF-8; the JVM default follows the locale.
           new PrintStream(System.out, true, "UTF-8").println(html)
-          System.exit(0)
+          return 0
         }
         val writer = new PrintWriter(config.outFilename, "UTF-8")
         writer.write(html)
@@ -146,10 +157,10 @@ object Main {
         println(
           s"Your XML has been transpiled and saved at ${config.outFilename}"
         )
-        System.exit(0)
+        0
 
       }
-      case None => System.exit(1)
+      case None => 1
 
     }
   }
