@@ -28,11 +28,11 @@ object SpecUtils {
       "icon-library.js",
       "social-icon.js",
       "color_change.js",
-      "header.js",
       "menu.js",
       "search.js"
     )
 
+  val headJs: ListSet[String] = ListSet("header.js")
   var js: ListSet[String] = defaultJs
 
   // Every page links the same URL for an asset, so browsers and CDNs can share one cached copy.

@@ -20,44 +20,29 @@ class MenuType(
   def writeAccessibility(): Unit = {
     return ioWriter.puts(s"""
       <ul class="accessibility-hamburger">
-                <li>
-                    <div>
-                        <div class="ABox" onclick="contrast_light()">
-                            <svg width="10" height="11" viewBox="0 0 10 11" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M6.608 7.276L5.033 3.195C4.98633 3.07367 4.93733 2.93367 4.886 2.775C4.83467 2.61167 4.78567 2.439 4.739 2.257C4.641 2.635 4.54067 2.95 4.438 3.202L2.863 7.276H6.608ZM9.436 11H8.386C8.26467 11 8.16667 10.9697 8.092 10.909C8.01733 10.8483 7.96133 10.7713 7.924 10.678L6.986 8.256H2.485L1.547 10.678C1.519 10.762 1.46533 10.8367 1.386 10.902C1.30667 10.9673 1.20867 11 1.092 11H0.042L4.053 0.968999H5.425L9.436 11Z"
-                                    fill="black" />
-                            </svg>
-                        </div>
-                        <div class="ABoxFilled" onclick="contrast_dark()">
-                            <svg width="10" height="11" viewBox="0 0 10 11" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M6.608 7.276L5.033 3.195C4.98633 3.07367 4.93733 2.93367 4.886 2.775C4.83467 2.61167 4.78567 2.439 4.739 2.257C4.641 2.635 4.54067 2.95 4.438 3.202L2.863 7.276H6.608ZM9.436 11H8.386C8.26467 11 8.16667 10.9697 8.092 10.909C8.01733 10.8483 7.96133 10.7713 7.924 10.678L6.986 8.256H2.485L1.547 10.678C1.519 10.762 1.46533 10.8367 1.386 10.902C1.30667 10.9673 1.20867 11 1.092 11H0.042L4.053 0.968999H5.425L9.436 11Z"
-                                    fill="white" />
-                            </svg>
-                        </div>
-                    </div>
-                </li>
-
-                <li>
-                    <div class="sizechange">
-                        <div class="small">
-                            <img class="ui icon" data-icon="text_small" />
-                        </div>
-                        <div class="medium">
-                            <img class="ui icon" data-icon="text_medium" />
-                        </div>
-                        <div class="big">
-                            <img class="ui icon" data-icon="text_big" />
-                        </div>
-                    </div>
-                </li>
-                <li class="language">
-                    <a>&#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;</a>&#9474;<a>Eng</a>
-                </li>
-            </ul>""")
+        <li>
+          <div>
+            <button type="button" class="ABox" aria-label="Light mode" aria-pressed="true" onclick="contrast_light()"><span aria-hidden="true">A</span></button>
+            <button type="button" class="ABoxFilled" aria-label="Dark mode" aria-pressed="false" onclick="contrast_dark()"><span aria-hidden="true">A</span></button>
+          </div>
+        </li>
+        <li>
+          <div class="sizechange">
+            <button type="button" class="small" aria-label="Smaller text" aria-pressed="false">
+              <img class="ui icon" data-icon="text_small" alt="" />
+            </button>
+            <button type="button" class="medium" aria-label="Default text size" aria-pressed="true">
+              <img class="ui icon" data-icon="text_medium" alt="" />
+            </button>
+            <button type="button" class="big" aria-label="Larger text" aria-pressed="false">
+              <img class="ui icon" data-icon="text_big" alt="" />
+            </button>
+          </div>
+        </li>
+        <li class="language">
+          <a>&#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;</a>&#9474;<a>Eng</a>
+        </li>
+      </ul>""")
   }
 
   override def writeBody(component: Component): Unit = {
