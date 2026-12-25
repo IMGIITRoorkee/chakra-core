@@ -7,7 +7,9 @@ import transpiler.format.utils.HtmlSafe
 import transpiler.format.specs.{
   Component,
   ParentNodeComponent,
-  LeafNodeComponent
+  LeafNodeComponent,
+  TextPart,
+  ComponentPart
 }
 import transpiler.format.CustomException
 
@@ -71,28 +73,63 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
     ioWriter.puts(innerText)
   }
 
+  private val inlineLeadingPunctuation: Set[Char] =
+    Set('.', ',', ';', ':', '!', '?', ')', ']')
+
+  protected def writeChild(child: Component): Unit = {
+    child.rawType match {
+      case Some(typObj) => typObj.write(child)
+      case None =>
+        throw CustomException(
+          s"Type Object Not found for ${child.componentName}"
+        )
+    }
+  }
+
   def writeBody(component: Component): Unit = {
 
     component match {
-      case parentNode: ParentNodeComponent => {
-        parentNode.getChildren.foreach { child =>
-          {
-            child.rawType match {
-              case Some(typObj) => typObj.write(child)
-              case None =>
-                throw CustomException(
-                  s"Type Object Not found for ${child.componentName}"
-                )
-            }
-          }
-
-        }
-      }
+      case parentNode: ParentNodeComponent =>
+        parentNode.getChildren.foreach(writeChild)
 
       case leafNode: LeafNodeComponent =>
 
     }
 
+  }
+
+  protected def writeParts(component: Component): Unit = {
+    component match {
+      case parentNode: ParentNodeComponent =>
+        parentNode.getParts match {
+          case Some(parts)
+              if parts.exists(_.isInstanceOf[TextPart]) &&
+                parts.exists(_.isInstanceOf[ComponentPart]) =>
+            var afterComponent = false
+            parts.foreach {
+              case TextPart(text) =>
+                if (
+                  afterComponent &&
+                  text.nonEmpty &&
+                  inlineLeadingPunctuation.contains(text.head)
+                ) {
+                  ioWriter.appendInline(text)
+                } else {
+                  writeText(text)
+                }
+                afterComponent = false
+              case ComponentPart(child) =>
+                writeChild(child)
+                afterComponent = true
+            }
+          case _ =>
+            writeBody(component)
+            writeText(component.getInnerText)
+        }
+      case _ =>
+        writeBody(component)
+        writeText(component.getInnerText)
+    }
   }
 
   def write(
@@ -102,8 +139,7 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
     writeHeader(component)
 
     ioWriter.inc
-    writeBody(component)
-    writeText(component.getInnerText)
+    writeParts(component)
     ioWriter.dec
 
     writeFooter()

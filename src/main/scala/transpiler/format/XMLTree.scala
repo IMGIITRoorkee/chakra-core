@@ -25,18 +25,21 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
   ): Component = {
 
     var children: Seq[Component] = Seq()
-    var innerText: String = ""
+    var parts: Seq[ContentPart] = Seq()
     xmlNode.child.foreach { child =>
-      {
-        if (child.label == "#PCDATA") {
-          innerText = child.toString()
-        } else {
-          children =
-            children :+ generateComponentSpec(child, menu, header, footer)
+      if (child.label == "#PCDATA") {
+        val text = child.toString()
+        if (text.nonEmpty) {
+          parts = parts :+ TextPart(text)
         }
-
+      } else {
+        val childComponent = generateComponentSpec(child, menu, header, footer)
+        children = children :+ childComponent
+        parts = parts :+ ComponentPart(childComponent)
       }
     }
+    val innerText: String =
+      parts.collect { case TextPart(text) => text }.mkString(" ")
     // Big Switch Coming up!!
     var component: Component = xmlNode.label match {
       case "FullWidthContainer" =>
@@ -151,6 +154,11 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"
         )
+    }
+    component match {
+      case parent: ParentNodeComponent if parts.nonEmpty =>
+        parent.setParts(parts)
+      case _ =>
     }
     // We append js files to the start of the set, because fixed JS Files (color change)
     // etc have to be added last
