@@ -25,6 +25,12 @@ class HTMLType(cssClasses: List[String]) extends RawType(cssClasses) {
 
   }
 
+}
+
+class BodyType(cssClasses: List[String]) extends RawType(cssClasses) {
+
+  override def htmlTag: String = "body"
+
   override def write(component: Component): Unit = {
 
     writeHeader(component)
@@ -35,12 +41,6 @@ class HTMLType(cssClasses: List[String]) extends RawType(cssClasses) {
     ioWriter.dec
     writeFooter()
   }
-
-}
-
-class BodyType(cssClasses: List[String]) extends RawType(cssClasses) {
-
-  override def htmlTag: String = "body"
 
 }
 

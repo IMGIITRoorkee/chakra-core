@@ -66,8 +66,8 @@ class MenuType(
       case parentNode: ParentNodeComponent => {
         parentNode.getChildren.foreach { child =>
           {
-            child.rawType match {
-              case Some(flexBoxType: FlexBoxType) => {
+            RawType.writeWith(child) {
+              case flexBoxType: FlexBoxType => {
                 flexBoxType.writeHeader(child)
                 flexBoxType.writeBody(child)
                 writeAccessibility()
@@ -75,11 +75,7 @@ class MenuType(
                 ioWriter.inc
                 flexBoxType.writeFooter()
               }
-              case Some(typObj) => typObj.write(child)
-              case None =>
-                throw CustomException(
-                  s"Type Object Not found for ${child.componentName}"
-                )
+              case typObj => typObj.write(child)
             }
           }
 
@@ -118,7 +114,7 @@ class MenuItemType(
       case linkSpec @ (_: TypographyText | _: IconTypography) => {
         ioWriter.puts(s"<a href=\"${HtmlSafe.urlAttr(getLink(menuItem))}\">")
         ioWriter.inc
-        linkSpec.rawType.get.write(menuLink)
+        writeChild(linkSpec)
         ioWriter.puts(s"</a>")
       }
       case other =>
@@ -132,8 +128,8 @@ class MenuItemType(
       ioWriter.inc
       menuItems.foreach { item =>
         {
-          item.rawType match {
-            case Some(menuItemType: MenuItemType) => {
+          RawType.writeWith(item) {
+            case menuItemType: MenuItemType => {
               menuItemType.write(item)
             }
             case _ => throw new CustomException("Invalid child for MenuItem")

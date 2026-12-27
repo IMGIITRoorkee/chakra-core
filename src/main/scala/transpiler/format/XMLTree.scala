@@ -8,8 +8,28 @@ import transpiler.format.specs.dynamicComponents._
 
 final case class CustomException(
     private val message: String = "",
-    private val cause: Throwable = None.orNull
-) extends Exception(message, cause)
+    private val cause: Throwable = None.orNull,
+    location: Option[PageLocation] = None
+) extends Exception(message, cause) {
+
+  def oneLine: String =
+    PageLocation.singleLine(location.fold(message)(place => s"$place: $message"))
+}
+
+object CustomException {
+
+  /* Adds the location to an error from body. The innermost component is kept, except when it is in
+  XML that a component such as FacultyList builds itself: the editor only sees that component. */
+  def locate[T](location: Option[PageLocation])(body: => T): T =
+    try body
+    catch {
+      case error: CustomException
+          if location.exists(place => !error.location.exists(_.root eq place.root)) =>
+        val located = error.copy(location = location)
+        located.setStackTrace(error.getStackTrace)
+        throw located
+    }
+}
 
 case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 
@@ -21,9 +41,11 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       xmlNode: xml.Node,
       menu: String = "",
       header: String = "",
-      footer: String = ""
+      footer: String = "",
+      parent: Option[PageLocation] = None
   ): Component = {
 
+    val location = Some(parent.fold(new PageLocation(xmlNode))(_.child(xmlNode)))
     var children: Seq[Component] = Seq()
     var parts: Seq[ContentPart] = Seq()
     xmlNode.child.foreach { child =>
@@ -33,7 +55,8 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
           parts = parts :+ TextPart(text)
         }
       } else {
-        val childComponent = generateComponentSpec(child, menu, header, footer)
+        val childComponent =
+          generateComponentSpec(child, menu, header, footer, location)
         children = children :+ childComponent
         parts = parts :+ ComponentPart(childComponent)
       }
@@ -41,7 +64,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
     val innerText: String =
       parts.collect { case TextPart(text) => text }.mkString(" ")
     // Big Switch Coming up!!
-    var component: Component = xmlNode.label match {
+    var component: Component = CustomException.locate(location)(xmlNode.label match {
       case "FullWidthContainer" =>
         FullWidthContainer.parseNode(xmlNode, children, innerText)
       case "HalfWidthContainer" =>
@@ -154,7 +177,7 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         throw CustomException(
           s"Component Not implemented in the transpiler! ${whoa}"
         )
-    }
+    }).locatedAt(location)
     component match {
       case parent: ParentNodeComponent if parts.nonEmpty =>
         parent.setParts(parts)
@@ -177,7 +200,10 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
       case rootComponent: ParentNodeComponent => rootComponent
 
       case _ =>
-        throw CustomException("XML base didnt have a proper parent component")
+        throw CustomException(
+          "XML base didnt have a proper parent component",
+          location = Some(new PageLocation(rootDocumentNode))
+        )
 
     }
 

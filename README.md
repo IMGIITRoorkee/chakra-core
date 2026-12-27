@@ -51,7 +51,7 @@ Other behaviour:
 - **Headings.** `TypographyText` with a `section-heading` style is written as `h2`, and a `sub-heading` style as `h3`.
 - **Page language.** `<HTML lang="...">` wins; otherwise pages under an `XML/Hindi/` folder get `lang="hi"` and all others `lang="en"`.
 - **PDF embeds.** An `Iframe` whose `src` ends in `.pdf` also gets an "Open PDF" link, which the library shows on small screens.
-- **Fails loudly.** A page that renders nothing, a component with too few children, or an unknown tag ends the transpile with an error, so a publish never writes a blank file.
+- **Fails loudly.** A page that renders nothing, a component with too few children, or an unknown tag ends the transpile with an error, so a publish never writes a blank file. The error is one line that says where in the page it is, for example `HTML > Body > FlexBox[2] > TypographyText[2] ("Admissions 2027"): Invalid typography type found - intro`.
 
 ### Library asset URLs
 

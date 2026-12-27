@@ -117,4 +117,20 @@ class MixedContentSpec extends AnyFlatSpec with Matchers {
     html should include("Overview")
     html should include("Tab body")
   }
+
+  it should "keep custom writeBody when TabContainer has stray text alongside children" in {
+    val html = render(
+      """<TabContainer>stray text<Tab>Overview<Content isBase64="false">Tab body</Content></Tab></TabContainer>"""
+    )
+    html should include("Overview")
+    html should include("Tab body")
+  }
+
+  it should "not attach punctuation inline when non-whitespace text follows it" in {
+    val html = render(
+      """<FlexBox><Table><TableRow><TableValueCell><TextLink link="/a.html">the list</TextLink> .NET</TableValueCell></TableRow></Table></FlexBox>"""
+    )
+    html should not include ("</div>.NET")
+    html.indexOf("the list") should be < html.indexOf(".NET")
+  }
 }

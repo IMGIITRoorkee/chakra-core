@@ -50,6 +50,9 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
         s"<${component.componentName}> needs at least $count ${if (count == 1) "child" else "children"}, found ${component.getChildren.length}"
       )
 
+  // Every child is written through here, so an error always says which one it came from.
+  protected def writeChild(child: Component): Unit = RawType.write(child)
+
   def writeHeader(component: Component): Unit = {
     val header: StringBuilder = new StringBuilder
     header.append(
@@ -73,24 +76,12 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
     ioWriter.puts(innerText)
   }
 
-  private val inlineLeadingPunctuation: Set[Char] =
-    Set('.', ',', ';', ':', '!', '?', ')', ']')
-
-  protected def writeChild(child: Component): Unit = {
-    child.rawType match {
-      case Some(typObj) => typObj.write(child)
-      case None =>
-        throw CustomException(
-          s"Type Object Not found for ${child.componentName}"
-        )
-    }
-  }
-
   def writeBody(component: Component): Unit = {
 
     component match {
-      case parentNode: ParentNodeComponent =>
+      case parentNode: ParentNodeComponent => {
         parentNode.getChildren.foreach(writeChild)
+      }
 
       case leafNode: LeafNodeComponent =>
 
@@ -98,9 +89,17 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
 
   }
 
+  private val inlineLeadingPunctuation: Set[Char] =
+    Set('.', ',', ';', ':', '!', '?', ')', ']')
+
+  private lazy val usesDefaultWriteBody: Boolean =
+    getClass
+      .getMethod("writeBody", classOf[Component])
+      .getDeclaringClass == classOf[RawType]
+
   protected def writeParts(component: Component): Unit = {
     component match {
-      case parentNode: ParentNodeComponent =>
+      case parentNode: ParentNodeComponent if usesDefaultWriteBody =>
         parentNode.getParts match {
           case Some(parts)
               if parts.exists(_.isInstanceOf[TextPart]) &&
@@ -111,7 +110,11 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
                 if (
                   afterComponent &&
                   text.nonEmpty &&
-                  inlineLeadingPunctuation.contains(text.head)
+                  inlineLeadingPunctuation.contains(text.head) &&
+                  text
+                    .dropWhile(inlineLeadingPunctuation.contains)
+                    .headOption
+                    .forall(_.isWhitespace)
                 ) {
                   ioWriter.appendInline(text)
                 } else {
@@ -146,6 +149,23 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
 
   }
 
+}
+
+object RawType {
+
+  def write(component: Component): Unit = writeWith(component)(_.write(component))
+
+  /* For a parent that does more than write the whole child. */
+  def writeWith(component: Component)(write: RawType => Unit): Unit =
+    CustomException.locate(component.location) {
+      component.rawType match {
+        case Some(rawType) => write(rawType)
+        case None =>
+          throw CustomException(
+            s"Type Object Not found for ${component.componentName}"
+          )
+      }
+    }
 }
 
 abstract class CachedType(cssClasses: List[String], id: String = "")

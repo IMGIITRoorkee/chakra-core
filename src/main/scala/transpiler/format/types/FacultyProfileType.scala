@@ -75,19 +75,15 @@ class FacultyProfileType(cssClasses: List[String]) extends RawType(cssClasses) {
       case parentNode: ParentNodeComponent => {
         parentNode.getChildren.foreach { child =>
           {
-            child.rawType match {
-              case Some(firstType: FirstContainerType) => {
+            RawType.writeWith(child) {
+              case firstType: FirstContainerType => {
                 super.writeHeader(parentNode)
                 firstType.writeHeader(child)
                 writeFixedNestedList()
                 ioWriter.inc
                 firstType.writeFooter()
               }
-              case Some(typObj) => typObj.write(child)
-              case None =>
-                throw CustomException(
-                  s"Type Object Not found for ${child.componentName}"
-                )
+              case typObj => typObj.write(child)
             }
           }
         }
