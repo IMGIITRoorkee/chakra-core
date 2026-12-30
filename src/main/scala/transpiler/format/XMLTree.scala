@@ -179,8 +179,14 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
         )
     }).locatedAt(location)
     component match {
-      case parent: ParentNodeComponent if parts.nonEmpty =>
-        parent.setParts(parts)
+      case parent: ParentNodeComponent
+          if parts.nonEmpty && parent.getChildren.length == children.length =>
+        val childIter = parent.getChildren.iterator
+        val resolvedParts = parts.map {
+          case ComponentPart(_) => ComponentPart(childIter.next())
+          case textPart         => textPart
+        }
+        parent.setParts(resolvedParts)
       case _ =>
     }
     // We append js files to the start of the set, because fixed JS Files (color change)

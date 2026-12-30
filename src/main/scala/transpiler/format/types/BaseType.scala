@@ -90,7 +90,7 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
   }
 
   private val inlineLeadingPunctuation: Set[Char] =
-    Set('.', ',', ';', ':', '!', '?', ')', ']')
+    Set('.', ',', ';', ':', '!', '?', ')', ']', '\u0964')
 
   private lazy val usesDefaultWriteBody: Boolean =
     getClass
