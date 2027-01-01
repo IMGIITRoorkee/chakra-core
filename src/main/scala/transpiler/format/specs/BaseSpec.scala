@@ -3,6 +3,10 @@ package transpiler.format.specs
 import transpiler.format.PageLocation
 import transpiler.format.types._
 
+sealed trait ContentPart
+final case class TextPart(text: String) extends ContentPart
+final case class ComponentPart(component: Component) extends ContentPart
+
 /* A trait representing all components */
 abstract class Component(innerText: String, inverted: Boolean = false) {
   // Set while the page is parsed. A component built by hand has none.
@@ -32,6 +36,14 @@ abstract class ParentNodeComponent(
   def validChildren: Seq[String]
 
   def getChildren: Seq[Component] = children
+
+  private var orderedParts: Option[Seq[ContentPart]] = None
+
+  def setParts(parts: Seq[ContentPart]): Unit = {
+    orderedParts = Some(parts)
+  }
+
+  def getParts: Option[Seq[ContentPart]] = orderedParts
 
   def isChildValid(child: Component): Boolean = {
     return validChildren.contains(child.componentName)

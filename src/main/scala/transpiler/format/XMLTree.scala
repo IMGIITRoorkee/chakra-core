@@ -47,18 +47,22 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 
     val location = Some(parent.fold(new PageLocation(xmlNode))(_.child(xmlNode)))
     var children: Seq[Component] = Seq()
-    var innerText: String = ""
+    var parts: Seq[ContentPart] = Seq()
     xmlNode.child.foreach { child =>
-      {
-        if (child.label == "#PCDATA") {
-          innerText = child.toString()
-        } else {
-          children =
-            children :+ generateComponentSpec(child, menu, header, footer, location)
+      if (child.label == "#PCDATA") {
+        val text = child.toString()
+        if (text.nonEmpty) {
+          parts = parts :+ TextPart(text)
         }
-
+      } else {
+        val childComponent =
+          generateComponentSpec(child, menu, header, footer, location)
+        children = children :+ childComponent
+        parts = parts :+ ComponentPart(childComponent)
       }
     }
+    val innerText: String =
+      parts.collect { case TextPart(text) => text }.mkString(" ")
     // Big Switch Coming up!!
     var component: Component = CustomException.locate(location)(xmlNode.label match {
       case "FullWidthContainer" =>
@@ -174,6 +178,17 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
           s"Component Not implemented in the transpiler! ${whoa}"
         )
     }).locatedAt(location)
+    component match {
+      case parent: ParentNodeComponent
+          if parts.nonEmpty && parent.getChildren.length == children.length =>
+        val childIter = parent.getChildren.iterator
+        val resolvedParts = parts.map {
+          case ComponentPart(_) => ComponentPart(childIter.next())
+          case textPart         => textPart
+        }
+        parent.setParts(resolvedParts)
+      case _ =>
+    }
     // We append js files to the start of the set, because fixed JS Files (color change)
     // etc have to be added last
     utils.js ++= JSONConfig.getJsFiles(component.componentName)

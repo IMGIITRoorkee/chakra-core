@@ -7,7 +7,9 @@ import transpiler.format.utils.HtmlSafe
 import transpiler.format.specs.{
   Component,
   ParentNodeComponent,
-  LeafNodeComponent
+  LeafNodeComponent,
+  TextPart,
+  ComponentPart
 }
 import transpiler.format.CustomException
 
@@ -87,6 +89,52 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
 
   }
 
+  private val inlineLeadingPunctuation: Set[Char] =
+    Set('.', ',', ';', ':', '!', '?', ')', ']', '\u0964')
+
+  private lazy val usesDefaultWriteBody: Boolean =
+    getClass
+      .getMethod("writeBody", classOf[Component])
+      .getDeclaringClass == classOf[RawType]
+
+  protected def writeParts(component: Component): Unit = {
+    component match {
+      case parentNode: ParentNodeComponent if usesDefaultWriteBody =>
+        parentNode.getParts match {
+          case Some(parts)
+              if parts.exists(_.isInstanceOf[TextPart]) &&
+                parts.exists(_.isInstanceOf[ComponentPart]) =>
+            var afterComponent = false
+            parts.foreach {
+              case TextPart(text) =>
+                if (
+                  afterComponent &&
+                  text.nonEmpty &&
+                  inlineLeadingPunctuation.contains(text.head) &&
+                  text
+                    .dropWhile(inlineLeadingPunctuation.contains)
+                    .headOption
+                    .forall(_.isWhitespace)
+                ) {
+                  ioWriter.appendInline(text)
+                } else {
+                  writeText(text)
+                }
+                afterComponent = false
+              case ComponentPart(child) =>
+                writeChild(child)
+                afterComponent = true
+            }
+          case _ =>
+            writeBody(component)
+            writeText(component.getInnerText)
+        }
+      case _ =>
+        writeBody(component)
+        writeText(component.getInnerText)
+    }
+  }
+
   def write(
       component: Component
   ): Unit = {
@@ -94,8 +142,7 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
     writeHeader(component)
 
     ioWriter.inc
-    writeBody(component)
-    writeText(component.getInnerText)
+    writeParts(component)
     ioWriter.dec
 
     writeFooter()

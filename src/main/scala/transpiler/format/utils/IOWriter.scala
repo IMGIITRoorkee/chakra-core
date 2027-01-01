@@ -20,6 +20,15 @@ object StringLanguageOutputWriter {
   def put(s: String): Unit = {
     sb.append(s)
   }
+  def appendInline(s: String): Unit = {
+    if (sb.endsWith("\n")) {
+      sb.deleteCharAt(sb.length - 1)
+      sb.append(s)
+      sb.append("\n")
+    } else {
+      puts(s)
+    }
+  }
   def puts: Unit = sb.append("\n")
   def close = {}
 

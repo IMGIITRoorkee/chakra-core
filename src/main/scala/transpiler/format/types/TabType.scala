@@ -68,24 +68,20 @@ class ContentType(cssClasses: List[String]) extends RawType(cssClasses) {
     writeHeader(component)
 
     ioWriter.inc
-    writeBody(component)
-    val modifiedText = component match {
-      case content: Content => {
-        content.isBase64 match {
-          case true => {
-            val contentString = new String(
-              Base64.getDecoder().decode(content.getInnerText),
-              UTF_8
-            )
-            richTextPolicy.sanitize(ContentType.unescapeXml(contentString))
-          }
-          case false =>
-            content.getInnerText
-        }
-      }
+    component match {
+      case content: Content if content.isBase64 =>
+        writeBody(component)
+        val contentString = new String(
+          Base64.getDecoder().decode(content.getInnerText),
+          UTF_8
+        )
+        writeText(
+          richTextPolicy.sanitize(ContentType.unescapeXml(contentString))
+        )
+      case _: Content =>
+        writeParts(component)
       case _ => throw new CustomException("Invalid component for ContentType")
     }
-    writeText(modifiedText)
     ioWriter.dec
 
     writeFooter()
