@@ -114,7 +114,9 @@ class ErrorLocationSpec extends AnyFlatSpec with Matchers {
     try {
       Files.write(file, xml.getBytes("UTF-8"))
       val args = Array("-i", file.toString, "-c", "components.json", "-m", "", "-o", s"$file.html")
-      (Main.run(args, new PrintStream(err)), err.toString("UTF-8"))
+      val exitCode = Main.run(args, new PrintStream(err, true, "UTF-8"))
+      val output = err.toString("UTF-8").replace("\r\n", "\n")
+      (exitCode, output)
     } finally {
       Files.deleteIfExists(file)
       Files.deleteIfExists(file.resolveSibling(s"${file.getFileName}.html"))

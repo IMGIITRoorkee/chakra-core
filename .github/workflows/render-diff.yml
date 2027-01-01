@@ -1,6 +1,7 @@
 name: render-diff
 
-# Renders a fixed set of pages with the base branch and with the PR, and reports what changed.
+# Renders fixtures with the base branch and PR, compares output,
+# and checks rendered HTML for new validation errors.
 on:
   pull_request:
     paths:
@@ -9,22 +10,28 @@ on:
       - 'project/**'
       - 'components.json'
       - '.github/scripts/render_diff.py'
+      - '.github/scripts/html_check.py'
+      - '.github/scripts/html_check_test.py'
+      - '.github/html-check-baseline.json'
       - '.github/workflows/render-diff.yml'
       - '.github/actions/setup-sbt/**'
+      - 'README.md'
 
 permissions:
   contents: read
 
 jobs:
   render:
-    name: render diff
+    name: render diff and HTML validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
           persist-credentials: false
+
       - uses: ./.github/actions/setup-sbt
+
       - name: Build the base branch and this PR
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -33,9 +40,11 @@ jobs:
           for tree in "$RUNNER_TEMP/base" "$PWD"; do
             (cd "$tree" && sbt -batch dist && unzip -q -o target/universal/chakra-core-0.2.0-SNAPSHOT.zip -d target/universal/)
           done
+
       - name: Render every fixture with both builds
         run: |
           mkdir -p "$RUNNER_TEMP/render-diff-comment"
+          mkdir -p "$RUNNER_TEMP/html-check/html"
           python3 .github/scripts/render_diff.py \
             --base-bin "$RUNNER_TEMP/base/target/universal/chakra-core-0.2.0-SNAPSHOT/bin/chakra-core" \
             --head-bin target/universal/chakra-core-0.2.0-SNAPSHOT/bin/chakra-core \
@@ -43,7 +52,33 @@ jobs:
             --head-components components.json \
             --corpus src/test/resources/component-tests \
             --corpus src/test/resources/render-diff \
-            --summary "$RUNNER_TEMP/render-diff-comment/summary.md"
+            --summary "$RUNNER_TEMP/render-diff-comment/summary.md" \
+            --head-html-dir "$RUNNER_TEMP/html-check/html"
+
+      - name: Set up Java 17 for Nu HTML Checker
+        uses: actions/setup-java@cf27760eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Download and verify Nu HTML Checker
+        run: |
+          curl --fail --location --silent --show-error \
+            https://github.com/validator/validator/releases/download/latest/vnu.jar \
+            --output "$RUNNER_TEMP/vnu.jar"
+
+          echo "c1ff73b3d2c7977738f303e4d532d7ce8e10aa8bcbee21b5ea2324fbb6ee6b42  $RUNNER_TEMP/vnu.jar" \
+            | sha256sum --check
+
+          java -jar "$RUNNER_TEMP/vnu.jar" --version
+
+      - name: Check rendered HTML against baseline
+        run: |
+          python3 .github/scripts/html_check.py \
+            --jar "$RUNNER_TEMP/vnu.jar" \
+            --html-dir "$RUNNER_TEMP/html-check/html" \
+            --baseline .github/html-check-baseline.json
+
       - name: Save the summary for the PR comment
         if: always()
         env:
@@ -54,6 +89,7 @@ jobs:
           if [ -f "$RUNNER_TEMP/render-diff-comment/summary.md" ]; then
             cat "$RUNNER_TEMP/render-diff-comment/summary.md" >> "$GITHUB_STEP_SUMMARY"
           fi
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

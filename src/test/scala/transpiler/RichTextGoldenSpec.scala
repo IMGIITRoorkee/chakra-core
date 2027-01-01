@@ -24,6 +24,10 @@ class RichTextGoldenSpec extends AnyFlatSpec with Matchers {
 
   JSONConfig.createConfig("components.json")
 
+  // Git may check golden files out with CRLF on Windows; renderer output uses LF.
+  private def normalizeLineEndings(value: String): String =
+    value.replace("\r\n", "\n").replace("\r", "\n")
+
   private def read(resource: String): String = {
     val source = Source.fromInputStream(getClass.getResourceAsStream(resource), "UTF-8")
     try source.mkString
@@ -46,8 +50,10 @@ class RichTextGoldenSpec extends AnyFlatSpec with Matchers {
     s"Rich text fixture $fixture" should "render to its golden HTML" in {
       val html = render(read(s"/rich-text-tests/$fixture.html"))
       val golden = goldenDir.resolve(s"$fixture.html")
-      if (update) Files.write(golden, html.getBytes(UTF_8))
-      html shouldBe new String(Files.readAllBytes(golden), UTF_8)
+      if (update) Files.write(golden, normalizeLineEndings(html).getBytes(UTF_8))
+      normalizeLineEndings(html) shouldBe normalizeLineEndings(
+        new String(Files.readAllBytes(golden), UTF_8)
+      )
     }
 
     it should "show no entity name as text" in {

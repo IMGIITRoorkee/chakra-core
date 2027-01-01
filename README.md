@@ -175,8 +175,64 @@ The same workflow also runs:
 Other checks on pull requests:
 
 - **Render diff** ([`render-diff.yml`](.github/workflows/render-diff.yml)): when `src/`, the build or `components.json` changes, CI builds the base branch and your branch, renders every page in `src/test/resources/component-tests` and `src/test/resources/render-diff` with both, and comments on the pull request with what changed. A page that rendered before and fails after fails the check.
+- **HTML validation** (part of [`render-diff.yml`](.github/workflows/render-diff.yml)): rendered fixtures are checked with the Nu HTML Checker. Existing errors are recorded in [`.github/html-check-baseline.json`](.github/html-check-baseline.json); CI fails when a fixture introduces additional errors.
 - **Description** ([`pr-description.yml`](.github/workflows/pr-description.yml)): the description needs a `## Summary` and a `## Test plan` section.
 - **Workflow lint** ([`workflow-lint.yml`](.github/workflows/workflow-lint.yml)): actionlint and zizmor on changes under `.github/`.
+
+### Run HTML validation locally
+
+The HTML validation check requires Java 17 or newer and Python 3.12.
+
+Build and render the fixtures using the existing render-diff script:
+
+```sh
+sbt -batch dist
+unzip -q -o target/universal/chakra-core-0.2.0-SNAPSHOT.zip -d target/universal/
+
+mkdir -p target/html-check/html
+
+python3 .github/scripts/render_diff.py \
+  --base-bin target/universal/chakra-core-0.2.0-SNAPSHOT/bin/chakra-core \
+  --head-bin target/universal/chakra-core-0.2.0-SNAPSHOT/bin/chakra-core \
+  --base-components components.json \
+  --head-components components.json \
+  --corpus src/test/resources/component-tests \
+  --corpus src/test/resources/render-diff \
+  --summary target/html-check/summary.md \
+  --head-html-dir target/html-check/html
+```
+
+Download and verify the pinned Nu HTML Checker (`26.12.22 (f695b15)`). The SHA-256 check below verifies the exact downloaded artifact; do not use it if verification fails.
+
+```sh
+curl --fail --location --silent --show-error \
+  https://github.com/validator/validator/releases/download/latest/vnu.jar \
+  --output target/html-check/vnu.jar
+
+echo "c1ff73b3d2c7977738f303e4d532d7ce8e10aa8bcbee21b5ea2324fbb6ee6b42  target/html-check/vnu.jar" \
+  | sha256sum --check
+```
+
+Run the validation:
+
+```sh
+python3 .github/scripts/html_check.py \
+  --jar target/html-check/vnu.jar \
+  --html-dir target/html-check/html \
+  --baseline .github/html-check-baseline.json
+```
+
+To regenerate the baseline after reviewing intentional changes:
+
+```sh
+python3 .github/scripts/html_check.py \
+  --jar target/html-check/vnu.jar \
+  --html-dir target/html-check/html \
+  --baseline .github/html-check-baseline.json \
+  --write-baseline
+```
+
+Review baseline changes before committing them.
 
 ### Development guidelines
 

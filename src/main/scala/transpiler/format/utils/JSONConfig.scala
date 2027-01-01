@@ -1,6 +1,7 @@
 package transpiler.format.utils
 
 import scala.io.Source
+import scala.util.Using
 
 import org.json4s._
 import org.json4s.jackson.JsonMethods._
@@ -17,11 +18,11 @@ object JSONConfig {
   }
 
   def createConfig(fileName: String): Unit = {
-
-    val fileContents = Source.fromFile(fileName, "UTF-8").getLines.mkString
+    val fileContents = Using.resource(Source.fromFile(fileName, "UTF-8")) {
+      source => source.getLines().mkString
+    }
 
     configMap = jsonStrToMap(fileContents)
-
   }
 
   def getCSSClasses(component: String): List[String] = {
