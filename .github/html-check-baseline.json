@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "checker_version": "26.12.22 (f695b15)",
+  "errors": [
+    {
+      "fixture": "component-tests/cards.xml.html",
+      "message": "Bad value “16px” for attribute “height” on element “img”: Expected a digit but saw “p” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/cards.xml.html",
+      "message": "Bad value “16px” for attribute “width” on element “img”: Expected a digit but saw “p” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/cards.xml.html",
+      "message": "Bad value “2rem” for attribute “height” on element “img”: Expected a digit but saw “r” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/cards.xml.html",
+      "message": "Bad value “2rem” for attribute “width” on element “img”: Expected a digit but saw “r” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/cards.xml.html",
+      "message": "Bad value “32px” for attribute “height” on element “img”: Expected a digit but saw “p” instead.",
+      "count": 6
+    },
+    {
+      "fixture": "component-tests/cards.xml.html",
+      "message": "Bad value “32px” for attribute “width” on element “img”: Expected a digit but saw “p” instead.",
+      "count": 6
+    },
+    {
+      "fixture": "component-tests/cards.xml.html",
+      "message": "Element “img” is missing one or more of the following attributes: “src”, “srcset”.",
+      "count": 8
+    },
+    {
+      "fixture": "component-tests/iconCard.xml.html",
+      "message": "Bad value “2rem” for attribute “height” on element “img”: Expected a digit but saw “r” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/iconCard.xml.html",
+      "message": "Bad value “2rem” for attribute “width” on element “img”: Expected a digit but saw “r” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/iconCard.xml.html",
+      "message": "Element “img” is missing one or more of the following attributes: “src”, “srcset”.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/iframe.xml.html",
+      "message": "Bad value “400px” for attribute “height” on element “iframe”: Expected a digit but saw “p” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/iframe.xml.html",
+      "message": "Bad value “700px” for attribute “height” on element “iframe”: Expected a digit but saw “p” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/iframe_pdf.xml.html",
+      "message": "Bad value “500px” for attribute “height” on element “iframe”: Expected a digit but saw “p” instead.",
+      "count": 5
+    },
+    {
+      "fixture": "component-tests/iframe_pdf.xml.html",
+      "message": "Bad value “https://example.org/files/100%.pdf” for attribute “href” on element “a”: Percentage (\"%\") is not followed by two hexadecimal digits.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/iframe_pdf.xml.html",
+      "message": "Bad value “https://example.org/files/100%.pdf” for attribute “src” on element “iframe”: Percentage (\"%\") is not followed by two hexadecimal digits.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/image-accordion.xml.html",
+      "message": "Attribute “contentlink” not allowed on element “img” at this point.",
+      "count": 2
+    },
+    {
+      "fixture": "component-tests/images.xml.html",
+      "message": "Attribute “contentlink” not allowed on element “img” at this point.",
+      "count": 5
+    },
+    {
+      "fixture": "component-tests/new_menu.xml.html",
+      "message": "An “img” element must have an “alt” attribute, except under certain conditions. For details, consult guidance on providing text alternatives for images.",
+      "count": 3
+    },
+    {
+      "fixture": "component-tests/new_menu.xml.html",
+      "message": "Bad value “” for attribute “height” on element “img”: The empty string is not a valid non-negative integer.",
+      "count": 2
+    },
+    {
+      "fixture": "component-tests/new_menu.xml.html",
+      "message": "Bad value “” for attribute “width” on element “img”: The empty string is not a valid non-negative integer.",
+      "count": 2
+    },
+    {
+      "fixture": "component-tests/new_menu.xml.html",
+      "message": "Element “div” not allowed as child of element “ul” in this context. (Suppressing further errors from this subtree.)",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/new_menu.xml.html",
+      "message": "Element “img” is missing one or more of the following attributes: “src”, “srcset”.",
+      "count": 5
+    },
+    {
+      "fixture": "component-tests/stats_card.xml.html",
+      "message": "Bad value “2rem” for attribute “height” on element “img”: Expected a digit but saw “r” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/stats_card.xml.html",
+      "message": "Bad value “2rem” for attribute “width” on element “img”: Expected a digit but saw “r” instead.",
+      "count": 1
+    },
+    {
+      "fixture": "component-tests/stats_card.xml.html",
+      "message": "Element “img” is missing one or more of the following attributes: “src”, “srcset”.",
+      "count": 1
+    },
+    {
+      "fixture": "render-diff/XML/page.xml.html",
+      "message": "Bad value “” for attribute “height” on element “img”: The empty string is not a valid non-negative integer.",
+      "count": 1
+    },
+    {
+      "fixture": "render-diff/XML/page.xml.html",
+      "message": "Bad value “” for attribute “width” on element “img”: The empty string is not a valid non-negative integer.",
+      "count": 1
+    },
+    {
+      "fixture": "render-diff/XML/page.xml.html",
+      "message": "Element “img” is missing one or more of the following attributes: “src”, “srcset”.",
+      "count": 1
+    }
+  ]
+}
