@@ -24,6 +24,10 @@ class ComponentGoldenSpec extends AnyFlatSpec with Matchers {
 
   private val update = sys.props.get("golden.update").contains("true")
 
+  // Git may check golden files out with CRLF on Windows; renderer output uses LF.
+  private def normalizeLineEndings(value: String): String =
+    value.replace("\r\n", "\n").replace("\r", "\n")
+
   // Menu discards its XML children and renders this payload instead.
   private val menuArg = Base64.getEncoder.encodeToString(
     """[
@@ -73,10 +77,12 @@ class ComponentGoldenSpec extends AnyFlatSpec with Matchers {
       val golden = goldenDir.resolve(s"${fixture}.html")
       if (update) {
         Files.createDirectories(goldenDir)
-        Files.write(golden, actual.getBytes(UTF_8))
+        Files.write(golden, normalizeLineEndings(actual).getBytes(UTF_8))
       } else {
         withClue(s"missing golden $golden; ") { Files.exists(golden) shouldBe true }
-        actual shouldEqual new String(Files.readAllBytes(golden), UTF_8)
+        normalizeLineEndings(actual) shouldEqual normalizeLineEndings(
+          new String(Files.readAllBytes(golden), UTF_8)
+        )
       }
     }
   }
