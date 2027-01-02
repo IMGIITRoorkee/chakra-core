@@ -29,21 +29,6 @@ object HtmlSafe {
 
   def urlAttr(raw: String): String = attr(safeUrl(raw))
 
-  // For a URL inside a single-quoted JavaScript string inside a double-quoted attribute, as in onclick="window.open('...')".
-  def scriptUrlAttr(raw: String): String =
-    attr(safeUrl(raw).flatMap {
-      case '\\'     => "\\\\"
-      case '\''     => "\\'"
-      case '"'      => "\\x22"
-      case '<'      => "\\x3C"
-      case '>'      => "\\x3E"
-      case '\n'     => "\\n"
-      case '\r'     => "\\r"
-      case '\u2028' => "\\u2028"
-      case '\u2029' => "\\u2029"
-      case c        => c.toString
-    })
-
   // A CSS keyword such as flex-start; anything else is dropped so it cannot add declarations.
   def cssKeywordAttr(raw: String): String =
     if (raw.matches("\\s*[a-zA-Z-]*\\s*")) raw else ""

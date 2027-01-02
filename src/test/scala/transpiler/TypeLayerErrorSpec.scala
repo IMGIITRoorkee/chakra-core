@@ -63,10 +63,10 @@ class TypeLayerErrorSpec extends AnyFlatSpec with Matchers {
     "SecondContainerType" -> new SecondContainerType(List()).writeHeader,
     "TabContainerType" -> new TabContainerType(List()).writeBody,
     "NumberedCardType" -> new NumberedCardType(List()).write,
-    "SpotlightCardType" -> new SpotlightCardType(List()).writeHeader,
-    "ListItemType" -> new ListItemType(List()).writeHeader,
-    "NoticeItemType" -> new NoticeItemType(List()).writeHeader,
-    "EventItemType" -> new EventItemType(List()).writeHeader,
+    "SpotlightCardType" -> new SpotlightCardType(List()).write,
+    "ListItemType" -> new ListItemType(List()).write,
+    "NoticeItemType" -> new NoticeItemType(List()).write,
+    "EventItemType" -> new EventItemType(List()).write,
     "BulletedListType" -> new BulletedListType(List()).writeHeader,
     "HTMLType" -> new HTMLType(List()).writeHeader,
     "MetaType" -> new MetaType(List()).writeHeader,
@@ -77,7 +77,7 @@ class TypeLayerErrorSpec extends AnyFlatSpec with Matchers {
     "TypographyLinkType" -> new TypographyLinkType(List()).writeHeader,
     "ButtonType" -> new ButtonType(List()).writeHeader,
     "IframeType" -> new IframeType(List()).writeHeader,
-    "ProfilePlaceholderType" -> new ProfilePlaceholderType(List()).writeHeader
+    "ProfilePlaceholderType" -> new ProfilePlaceholderType(List()).write
   )
 
   renderers.foreach { case (name, write) =>

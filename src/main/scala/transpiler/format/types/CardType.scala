@@ -79,15 +79,19 @@ class DescriptionCardType(cssClasses: List[String])
     extends CardType(cssClasses) {}
 
 // MINI IMAGE CARD TYPE (SPOTLIGHT)
-class SpotlightCardType(cssClasses: List[String]) extends CardType(cssClasses) {
+class SpotlightCardType(cssClasses: List[String])
+    extends CardType(cssClasses)
+    with LinkWriter {
 
-  override def writeHeader(component: Component): Unit = {
+  override def write(component: Component): Unit = {
 
     component match {
       case spotlightSpec: SpotlightCard =>
-        ioWriter.puts(
-          s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\" onclick=\"{window.location = '${HtmlSafe.scriptUrlAttr(spotlightSpec.link)}'}\" >"
-        )
+        writeLinked(
+          spotlightSpec.link,
+          cssClasses,
+          style("display:block;text-decoration:none")
+        )(writeContent(component))
       case other => unexpected(other)
     }
 

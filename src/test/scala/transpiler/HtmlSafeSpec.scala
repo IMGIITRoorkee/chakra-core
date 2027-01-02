@@ -57,14 +57,6 @@ class HtmlSafeSpec extends AnyFlatSpec with Matchers {
     HtmlSafe.urlAttr("javascript:alert(1)") shouldEqual "#"
   }
 
-  "HtmlSafe.scriptUrlAttr" should "keep a URL inside its JavaScript string" in {
-    HtmlSafe.scriptUrlAttr("/institute/pages/x.html") shouldEqual "/institute/pages/x.html"
-    HtmlSafe.scriptUrlAttr("/x');alert(1);//") shouldEqual "/x\\');alert(1);//"
-    HtmlSafe.scriptUrlAttr("/x\\');alert(1);//") shouldEqual "/x\\\\\\');alert(1);//"
-    HtmlSafe.scriptUrlAttr("/x\"><img>") shouldEqual "/x\\x22\\x3E\\x3Cimg\\x3E"
-    HtmlSafe.scriptUrlAttr("javascript:alert(1)") shouldEqual "#"
-  }
-
   "HtmlSafe.cssKeywordAttr" should "keep a keyword and drop anything that adds CSS" in {
     HtmlSafe.cssKeywordAttr("flex-start") shouldEqual "flex-start"
     HtmlSafe.cssKeywordAttr("") shouldEqual ""
