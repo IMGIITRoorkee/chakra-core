@@ -202,7 +202,7 @@ This project is written in Scala 2 (2.13), so follow Scala 2 syntax. Add a test 
   - `write` is what the transpiler calls for each component; override it when the component needs a different structure
 - Every value from the page XML, the menu or footer config, or Channel i goes through `HtmlSafe` before it is written.
 - Component names and CSS classes come from [chakra-library](https://github.com/IMGIITRoorkee/chakra-library) and `components.json`. If you add a component, say which library component it renders.
-- Format Scala with [scalafmt](https://scalameta.org/scalafmt/docs/installation.html), and don't reformat code you aren't changing.
+- Format the Scala files you change with `sbt scalafmtAll`, which runs [scalafmt](https://scalameta.org/scalafmt/) with the settings in [`.scalafmt.conf`](.scalafmt.conf). It leaves files you did not change alone, and CI checks the same files with `sbt scalafmtCheckAll`.
 - Header and footer are not children of other components: they come from the header URL and the footer config passed on the command line.
 
 ## Contributing

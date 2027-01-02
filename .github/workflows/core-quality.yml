@@ -48,6 +48,23 @@ jobs:
       # only duplicate the dependency download.
       - run: sbt -batch test
 
+  format:
+    name: scalafmt on changed files
+    # Only a pull request has a base branch to compare with.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The merge commit and its first parent, which is the base branch.
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: ./.github/actions/setup-sbt
+      - name: Check the Scala files this pull request changes
+        env:
+          SCALAFMT_BASE: HEAD^1
+        run: sbt -batch scalafmtCheckAll
+
   contract:
     name: backend contract
     runs-on: ubuntu-latest
@@ -88,7 +105,7 @@ jobs:
   all-checks:
     name: all checks
     if: always()
-    needs: [comments, python, test, contract, duplication]
+    needs: [comments, python, test, format, contract, duplication]
     runs-on: ubuntu-latest
     steps:
       - name: Fail unless every job passed or was skipped

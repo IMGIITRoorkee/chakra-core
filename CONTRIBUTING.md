@@ -61,11 +61,15 @@ CI runs these on every pull request ([`core-quality.yml`](.github/workflows/core
 sbt -batch test
 python -m unittest -v
 git ls-files -z '*.scala' '*.sbt' '*.py' '*.sh' | xargs -0 python3 .github/scripts/comment_lint.py
+sbt -batch scalafmtCheckAll   # formatting of the Scala files you changed
 ```
+
+`sbt scalafmtAll` formats the Scala files that differ from `upstream/staging` and leaves every other file alone, and `sbt scalafmtCheckAll` only reports them. Run `git fetch upstream` first. To compare with another branch, set `SCALAFMT_BASE`, for example `SCALAFMT_BASE=origin/staging sbt scalafmtAll`. The settings are in [`.scalafmt.conf`](.scalafmt.conf).
 
 CI also checks:
 
 - **Backend contract:** it packages the transpiler and sends `app.py` the same request chakra-backend sends when it publishes a page (`.github/scripts/backend_contract.py`).
+- **Formatting:** every Scala file your pull request changes must be formatted with scalafmt. Files you did not change are not checked.
 - **Copy-paste:** duplicated Scala must not grow (`jscpd`).
 - **Comments:** no commented-out code, no comment blocks over two lines, no issue numbers, no notes saying which tool wrote the code.
 - **Rendered output:** a bot comments on your pull request with how the HTML of sample pages changed. Check it, and explain any change you didn't intend.
@@ -100,7 +104,7 @@ Reviewers may ask for changes. Push new commits to the same branch instead of op
 ## Ground rules
 
 - Follow the component guide in the [README](README.md#development-guidelines): every concrete component gets a companion object with `parseNode`, and every new or changed component gets a test in `src/test/scala/`.
-- Format Scala with scalafmt, and don't reformat code you aren't changing.
+- Format the Scala files you change with `sbt scalafmtAll` (see [Checks](#checks)), and don't reformat files you aren't changing.
 - Component names and CSS classes come from [chakra-library](https://github.com/IMGIITRoorkee/chakra-library) and `components.json`. If you add a component here, say which library component it renders.
 - Existing pages only pick up a change when they are published again. Say in **Merge Danger** which pages your change affects.
 

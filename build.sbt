@@ -5,6 +5,12 @@ ThisBuild / version := "0.2.0-SNAPSHOT"
 ThisBuild / organization := "in.channeli.img"
 ThisBuild / organizationName := "Information Management Group"
 
+// scalafmt looks only at the Scala files that differ from this ref, so old code is not reformatted.
+Global / scalafmtFilter := s"diff-ref=${sys.env.getOrElse("SCALAFMT_BASE", "upstream/staging")}"
+Global / scalafmtPrintDiff := true
+// sbt does not see that the scalafmt tasks read the filter, and would warn that it is unused.
+Global / excludeLintKeys += scalafmtFilter
+
 lazy val root = (project in file("."))
   .enablePlugins(JavaAppPackaging)
   .settings(
