@@ -21,6 +21,16 @@ object StringLanguageOutputWriter {
     sb.append(s)
   }
   def puts: Unit = sb.append("\n")
+
+  // Runs the block and returns what it wrote, without keeping it in the output.
+  def capture(block: => Unit): String = {
+    val start = sb.length
+    block
+    val written = sb.substring(start)
+    sb.setLength(start)
+    written
+  }
+
   def close = {}
 
   def clear(): Unit = {

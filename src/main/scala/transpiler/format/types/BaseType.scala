@@ -92,14 +92,16 @@ abstract class RawType(cssClasses: List[String], id: String = "") {
   ): Unit = {
 
     writeHeader(component)
+    writeContent(component)
+    writeFooter()
 
+  }
+
+  protected def writeContent(component: Component): Unit = {
     ioWriter.inc
     writeBody(component)
     writeText(component.getInnerText)
     ioWriter.dec
-
-    writeFooter()
-
   }
 
 }

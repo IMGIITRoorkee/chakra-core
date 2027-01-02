@@ -42,7 +42,8 @@ class TypographyHeadingSpec extends AnyFlatSpec with Matchers {
 
   it should "keep its classes, id and link on a heading" in {
     val html = render("section-heading", """ id="admissions" link="https://example.org"""")
-    html should include("""<h2 class="ui section-heading" onclick="window.open('https://example.org')">""")
+    html should include("""<h2 class="ui section-heading">""")
+    html should include("""<a href="https://example.org" target="_blank" rel="noopener"""")
     render("sub-heading", """ id="admissions"""") should include(
       """<h3 class="ui sub-heading " id="admissions">"""
     )

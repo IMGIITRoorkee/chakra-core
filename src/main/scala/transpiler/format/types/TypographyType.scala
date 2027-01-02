@@ -8,7 +8,8 @@ abstract class TypographyType(cssClasses: List[String], id: String = "")
     extends RawType(cssClasses, id) {}
 
 class TypographyTextType(cssClasses: List[String], id: String = "")
-    extends TypographyType(cssClasses, id) {
+    extends TypographyType(cssClasses, id)
+    with LinkWriter {
 
   // Heading styles become real headings; the library's reset keeps them looking like the div.
   override def htmlTag: String =
@@ -16,27 +17,43 @@ class TypographyTextType(cssClasses: List[String], id: String = "")
     else if (cssClasses.exists(Set("sub-heading", "sub-heading-blue"))) "h3"
     else "div"
 
+  override def write(component: Component): Unit = {
+    component match {
+      case typographySpec: TypographyText if typographySpec.link.nonEmpty =>
+        val look = "display:block;text-decoration:none"
+        // A heading stays a heading, with the link inside it.
+        if (htmlTag == "div") {
+          writeLinked(typographySpec.link, cssClasses, newTab + style(look))(
+            writeContent(component)
+          )
+        } else {
+          ioWriter.puts(s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\">")
+          writeLinked(
+            typographySpec.link,
+            Nil,
+            newTab + style(s"$look;color:inherit"),
+            plainTag = ""
+          )(writeContent(component))
+          writeFooter()
+        }
+      case _ => super.write(component)
+    }
+  }
+
   override def writeHeader(component: Component): Unit = {
     component match {
       case typographySpec: TypographyText => {
-        if (typographySpec.link.equals("")) {
-          val element: StringBuilder = new StringBuilder
-          element.append(
-            s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)} ${HtmlSafe.attr(typographySpec.alignment)}\""
-          )
-          id match {
-            case "" =>
-            case _ =>
-              element.append(s" id=\"${HtmlSafe.attr(id)}\"")
-          }
-          element.append(s">")
-          ioWriter.puts(element.result)
-        } else {
-          ioWriter.puts(
-            s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)}\" onclick=\"window.open('${HtmlSafe.scriptUrlAttr(typographySpec.link)}')\">"
-          )
+        val element: StringBuilder = new StringBuilder
+        element.append(
+          s"<$htmlTag class=\"${HtmlSafe.classAttr(cssClasses)} ${HtmlSafe.attr(typographySpec.alignment)}\""
+        )
+        id match {
+          case "" =>
+          case _ =>
+            element.append(s" id=\"${HtmlSafe.attr(id)}\"")
         }
-
+        element.append(s">")
+        ioWriter.puts(element.result)
       }
       case other => unexpected(other)
     }

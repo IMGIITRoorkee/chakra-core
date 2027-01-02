@@ -81,11 +81,17 @@ class AttributeEscapingSpec extends AnyFlatSpec with Matchers {
     html should include("href=\"https://iitr.ac.in/search?a=1&amp;b=2\"")
   }
 
-  "An onclick link" should "stay inside its JavaScript string" in {
+  "A linked component" should "reject script schemes and escape the rest" in {
     val html = render(
-      """<FlexBox><TypographyText type="intro-text" link="/x');alert(1);//">a</TypographyText></FlexBox>"""
+      """<FlexBox>
+        |<TypographyText type="intro-text" link="/x&quot; onclick=&quot;alert(1)">a</TypographyText>
+        |<TypographyText type="intro-text" link="javascript:alert(1)">b</TypographyText>
+        |</FlexBox>""".stripMargin
     )
-    html should include("onclick=\"window.open('/x\\');alert(1);//')\"")
+    html should include("href=\"/x&quot; onclick=&quot;alert(1)\"")
+    html should include("href=\"#\"")
+    html should not include "javascript:"
+    html should not include "onclick=\""
   }
 
   "Ordinary attributes" should "render as before" in {
@@ -102,6 +108,6 @@ class AttributeEscapingSpec extends AnyFlatSpec with Matchers {
     html should include("href=\"#\"")
     html should include("href=\"mailto:registrar@iitr.ac.in\"")
     html should include("alt=\"भारतीय प्रौद्योगिकी संस्थान रुड़की\"")
-    html should include("onclick=\"window.open('pages/about.html')\"")
+    html should include("<a href=\"pages/about.html\" class=\"ui intro-text\"")
   }
 }
