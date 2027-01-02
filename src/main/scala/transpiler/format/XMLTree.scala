@@ -59,121 +59,16 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 
       }
     }
-    // Big Switch Coming up!!
-    var component: Component = CustomException.locate(location)(xmlNode.label match {
-      case "FullWidthContainer" =>
-        FullWidthContainer.parseNode(xmlNode, children, innerText)
-      case "HalfWidthContainer" =>
-        HalfWidthContainer.parseNode(xmlNode, children, innerText)
-      case "FirstContainer" =>
-        FirstContainer.parseNode(xmlNode, children, innerText)
-      case "SecondContainer" =>
-        SecondContainer.parseNode(xmlNode, children, innerText)
-      case "SixtyFortyContainer" =>
-        SixtyFortyContainer.parseNode(xmlNode, children, innerText)
-      case "FortySixtyContainer" =>
-        FortySixtyContainer.parseNode(xmlNode, children, innerText)
-      case "EightyTwentyContainer" =>
-        EightyTwentyContainer.parseNode(xmlNode, children, innerText)
-      case "TwentyEightyContainer" =>
-        TwentyEightyContainer.parseNode(xmlNode, children, innerText)
-      case "DescriptionCardContainer" =>
-        DescriptionCardContainer.parseNode(xmlNode, children)
-      case "ListItem" => ListItem.parseNode(xmlNode, children)
-      case "PublicationListItem" =>
-        PublicationListItem.parseNode(xmlNode, children)
-      case "NoticeItem" => NoticeItem.parseNode(xmlNode, children)
-      case "EventItem"  => EventItem.parseNode(xmlNode, children)
-      case "BasicList"  => BasicList.parseNode(xmlNode, children, innerText)
-      case "BlueBasicList" =>
-        BlueBasicList.parseNode(xmlNode, children, innerText)
-      case "NoticeList"  => NoticeList.parseNode(xmlNode)
-      case "StudentList" => StudentList.parseNode(xmlNode)
-      case "AlumniList"  => AlumniList.parseNode(xmlNode)
-      case "BulletedList" =>
-        BulletedList.parseNode(xmlNode, children, innerText)
-      case "NumberedList" =>
-        NumberedList.parseNode(xmlNode, children)
-      case "PublicationList" =>
-        PublicationList.parseNode(xmlNode, children)
-      //Dynamic Lists
-      case "FacultyList" =>
-        FacultyList.parseNode(xmlNode)
-      case "FacultyProfile" =>
-        FacultyProfile.parseNode(xmlNode)
-      case "FlexBox" => FlexBox.parseNode(xmlNode, children, innerText)
-      case "HTML"    => HTML.parseNode(xmlNode, children, innerText)
-      case "FloatingButton" =>
-        FloatingButton.parseNode(xmlNode, children, innerText)
-      case "Table"         => Table.parseNode(xmlNode, children)
-      case "TableRow"      => TableRow.parseNode(xmlNode, children)
-      case "TableHeadCell" => TableHeadCell.parseNode(xmlNode, innerText)
-      case "TableValueCell" =>
-        TableValueCell.parseNode(xmlNode, children, innerText)
-      case "Description" => Description.parseNode(xmlNode, innerText)
-      case "Slider"      => Slider.parseNode(xmlNode, children)
-      case "Button"      => Button.parseNode(xmlNode, innerText)
-      case "TextLink"    => TextLink.parseNode(xmlNode, innerText)
-      case "ArrowLink"   => ArrowLink.parseNode(xmlNode, innerText)
-      case "MultiButton" => MultiButton.parseNode(xmlNode, children)
-      case "NumberedCard" =>
-        NumberedCard.parseNode(xmlNode, children)
-      case "NumberedCardContainer" =>
-        NumberedCardContainer.parseNode(xmlNode, children, innerText)
-      case "Info"             => Info.parseNode(xmlNode, children)
-      case "StatsCard"        => StatsCard.parseNode(xmlNode, children)
-      case "ImageCard"        => ImageCard.parseNode(xmlNode, children)
-      case "DescriptionCard"  => DescriptionCard.parseNode(xmlNode, children)
-      case "SpotlightCard"    => SpotlightCard.parseNode(xmlNode, children)
-      case "CompleteInfoCard" => CompleteInfoCard.parseNode(xmlNode, children)
-      case "FacultyCard"      => FacultyCard.parseNode(xmlNode, children)
-      case "FacultyProfCard"  => FacultyProfCard.parseNode(xmlNode, children)
-      case "QuoteCard"        => QuoteCard.parseNode(xmlNode, children)
-      case "ContactCard"      => ContactCard.parseNode(xmlNode, children)
-      case "IconCard" =>
-        IconCard.parseNode(xmlNode, children)
-      case "TextCard" =>
-        TextCard.parseNode(xmlNode, children)
-      case "ImageDescCard" => ImageDescCard.parseNode(xmlNode, children)
-      case "TabContainer" =>
-        TabContainer.parseNode(xmlNode, children, innerText)
-      case "Content"        => Content.parseNode(xmlNode, children, innerText)
-      case "Tab"            => Tab.parseNode(xmlNode, children, innerText)
-      case "TypographyText" => TypographyText.parseNode(xmlNode, innerText)
-      case "TypographyLink" => TypographyLink.parseNode(xmlNode, innerText)
-      case "IconTypography" => IconTypography.parseNode(xmlNode, children)
-      case "Body" =>
-        Body.parseNode(xmlNode, children, innerText)
-      case "Image" => Image.parseNode(xmlNode)
-      case "FluidImage" =>
-        FluidImage.parseNode(xmlNode, children)
-      case "Icon"       => Icon.parseNode(xmlNode)
-      case "SocialIcon" => SocialIcon.parseNode(xmlNode)
-      case "SocialIconContainer" =>
-        SocialIconContainer.parseNode(xmlNode, children)
-      case "Meta" => Meta.parseNode(xmlNode, innerText)
-      case "Head" =>
-        Head.parseNode(xmlNode, children, innerText)
-      case "NormalAccordion" => NormalAccordion.parseNode(xmlNode, children)
-      case "Item"            => Item.parseNode(xmlNode, children)
-      case "ImageAccordion"  => ImageAccordion.parseNode(xmlNode, children)
-      case "Carousel"        => Carousel.parseNode(xmlNode, children)
-      case "Gallery"         => Gallery.parseNode(xmlNode, children)
-      case "TitleBar"        => TitleBar.parseNode(xmlNode, children)
-      case "Iframe"          => Iframe.parseNode(xmlNode)
-      case "ProfilePlaceholder" =>
-        ProfilePlaceholder.parseNode(xmlNode, children)
-      case "Footer"     => Footer.parseNode(xmlNode, footer)
-      case "Header"     => Header.parseNode(xmlNode, header)
-      case "Breadcrumb" => Breadcrumb.parseNode(xmlNode, children)
-      case "TitleBox"   => TitleBox.parseNode(xmlNode, children)
-      case "Menu"       => Menu.parseNode(xmlNode, children, menu)
-      case "MenuItem"   => MenuItem.parseNode(xmlNode, children)
-      case whoa =>
-        throw CustomException(
-          s"Component Not implemented in the transpiler! ${whoa}"
-        )
-    }).locatedAt(location)
+    val parts = XMLTree.Parts(xmlNode, children, innerText, menu, header, footer)
+    var component: Component = CustomException.locate(location)(
+      XMLTree.parsers.get(xmlNode.label) match {
+        case Some(parse) => parse(parts)
+        case None =>
+          throw CustomException(
+            s"Component Not implemented in the transpiler! ${xmlNode.label}"
+          )
+      }
+    ).locatedAt(location)
     // Check the XML children even when a parser replaces or discards them.
     children.foreach { child =>
       if (!component.isChildValid(child)) reportInvalidChild(component, child)
@@ -216,6 +111,132 @@ case class XMLTree(rootDocumentNode: xml.Node, numComponents: Int) {
 }
 
 object XMLTree {
+
+  // What a tag's parser may read: the node, its parsed children and text, and the page's shared parts.
+  final case class Parts(
+      node: xml.Node,
+      children: Seq[Component],
+      innerText: String,
+      menu: String,
+      header: String,
+      footer: String
+  )
+
+  private def tag(name: String)(parse: Parts => Component): (String, Parts => Component) =
+    name -> parse
+
+  // Every tag a page may use. components.json needs an entry for the component each one builds.
+  val parsers: Map[String, Parts => Component] = Map(
+    tag("FullWidthContainer")(parts =>
+      FullWidthContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("HalfWidthContainer")(parts =>
+      HalfWidthContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("FirstContainer")(parts =>
+      FirstContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("SecondContainer")(parts =>
+      SecondContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("SixtyFortyContainer")(parts =>
+      SixtyFortyContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("FortySixtyContainer")(parts =>
+      FortySixtyContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("EightyTwentyContainer")(parts =>
+      EightyTwentyContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("TwentyEightyContainer")(parts =>
+      TwentyEightyContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("DescriptionCardContainer")(parts =>
+      DescriptionCardContainer.parseNode(parts.node, parts.children)
+    ),
+    tag("ListItem")(parts => ListItem.parseNode(parts.node, parts.children)),
+    tag("PublicationListItem")(parts => PublicationListItem.parseNode(parts.node, parts.children)),
+    tag("NoticeItem")(parts => NoticeItem.parseNode(parts.node, parts.children)),
+    tag("EventItem")(parts => EventItem.parseNode(parts.node, parts.children)),
+    tag("BasicList")(parts => BasicList.parseNode(parts.node, parts.children, parts.innerText)),
+    tag("BlueBasicList")(parts =>
+      BlueBasicList.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("NoticeList")(parts => NoticeList.parseNode(parts.node)),
+    tag("StudentList")(parts => StudentList.parseNode(parts.node)),
+    tag("AlumniList")(parts => AlumniList.parseNode(parts.node)),
+    tag("BulletedList")(parts =>
+      BulletedList.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("NumberedList")(parts => NumberedList.parseNode(parts.node, parts.children)),
+    tag("PublicationList")(parts => PublicationList.parseNode(parts.node, parts.children)),
+    tag("FacultyList")(parts => FacultyList.parseNode(parts.node)),
+    tag("FacultyProfile")(parts => FacultyProfile.parseNode(parts.node)),
+    tag("FlexBox")(parts => FlexBox.parseNode(parts.node, parts.children, parts.innerText)),
+    tag("HTML")(parts => HTML.parseNode(parts.node, parts.children, parts.innerText)),
+    tag("FloatingButton")(parts =>
+      FloatingButton.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("Table")(parts => Table.parseNode(parts.node, parts.children)),
+    tag("TableRow")(parts => TableRow.parseNode(parts.node, parts.children)),
+    tag("TableHeadCell")(parts => TableHeadCell.parseNode(parts.node, parts.innerText)),
+    tag("TableValueCell")(parts =>
+      TableValueCell.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("Description")(parts => Description.parseNode(parts.node, parts.innerText)),
+    tag("Slider")(parts => Slider.parseNode(parts.node, parts.children)),
+    tag("Button")(parts => Button.parseNode(parts.node, parts.innerText)),
+    tag("TextLink")(parts => TextLink.parseNode(parts.node, parts.innerText)),
+    tag("ArrowLink")(parts => ArrowLink.parseNode(parts.node, parts.innerText)),
+    tag("MultiButton")(parts => MultiButton.parseNode(parts.node, parts.children)),
+    tag("NumberedCard")(parts => NumberedCard.parseNode(parts.node, parts.children)),
+    tag("NumberedCardContainer")(parts =>
+      NumberedCardContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("Info")(parts => Info.parseNode(parts.node, parts.children)),
+    tag("StatsCard")(parts => StatsCard.parseNode(parts.node, parts.children)),
+    tag("ImageCard")(parts => ImageCard.parseNode(parts.node, parts.children)),
+    tag("DescriptionCard")(parts => DescriptionCard.parseNode(parts.node, parts.children)),
+    tag("SpotlightCard")(parts => SpotlightCard.parseNode(parts.node, parts.children)),
+    tag("CompleteInfoCard")(parts => CompleteInfoCard.parseNode(parts.node, parts.children)),
+    tag("FacultyCard")(parts => FacultyCard.parseNode(parts.node, parts.children)),
+    tag("FacultyProfCard")(parts => FacultyProfCard.parseNode(parts.node, parts.children)),
+    tag("QuoteCard")(parts => QuoteCard.parseNode(parts.node, parts.children)),
+    tag("ContactCard")(parts => ContactCard.parseNode(parts.node, parts.children)),
+    tag("IconCard")(parts => IconCard.parseNode(parts.node, parts.children)),
+    tag("TextCard")(parts => TextCard.parseNode(parts.node, parts.children)),
+    tag("ImageDescCard")(parts => ImageDescCard.parseNode(parts.node, parts.children)),
+    tag("TabContainer")(parts =>
+      TabContainer.parseNode(parts.node, parts.children, parts.innerText)
+    ),
+    tag("Content")(parts => Content.parseNode(parts.node, parts.children, parts.innerText)),
+    tag("Tab")(parts => Tab.parseNode(parts.node, parts.children, parts.innerText)),
+    tag("TypographyText")(parts => TypographyText.parseNode(parts.node, parts.innerText)),
+    tag("TypographyLink")(parts => TypographyLink.parseNode(parts.node, parts.innerText)),
+    tag("IconTypography")(parts => IconTypography.parseNode(parts.node, parts.children)),
+    tag("Body")(parts => Body.parseNode(parts.node, parts.children, parts.innerText)),
+    tag("Image")(parts => Image.parseNode(parts.node)),
+    tag("FluidImage")(parts => FluidImage.parseNode(parts.node, parts.children)),
+    tag("Icon")(parts => Icon.parseNode(parts.node)),
+    tag("SocialIcon")(parts => SocialIcon.parseNode(parts.node)),
+    tag("SocialIconContainer")(parts => SocialIconContainer.parseNode(parts.node, parts.children)),
+    tag("Meta")(parts => Meta.parseNode(parts.node, parts.innerText)),
+    tag("Head")(parts => Head.parseNode(parts.node, parts.children, parts.innerText)),
+    tag("NormalAccordion")(parts => NormalAccordion.parseNode(parts.node, parts.children)),
+    tag("Item")(parts => Item.parseNode(parts.node, parts.children)),
+    tag("ImageAccordion")(parts => ImageAccordion.parseNode(parts.node, parts.children)),
+    tag("Carousel")(parts => Carousel.parseNode(parts.node, parts.children)),
+    tag("Gallery")(parts => Gallery.parseNode(parts.node, parts.children)),
+    tag("TitleBar")(parts => TitleBar.parseNode(parts.node, parts.children)),
+    tag("Iframe")(parts => Iframe.parseNode(parts.node)),
+    tag("ProfilePlaceholder")(parts => ProfilePlaceholder.parseNode(parts.node, parts.children)),
+    tag("Footer")(parts => Footer.parseNode(parts.node, parts.footer)),
+    tag("Header")(parts => Header.parseNode(parts.node, parts.header)),
+    tag("Breadcrumb")(parts => Breadcrumb.parseNode(parts.node, parts.children)),
+    tag("TitleBox")(parts => TitleBox.parseNode(parts.node, parts.children)),
+    tag("Menu")(parts => Menu.parseNode(parts.node, parts.children, parts.menu)),
+    tag("MenuItem")(parts => MenuItem.parseNode(parts.node, parts.children))
+  )
 
   def fromFile(xmlFilename: String): XMLTree = {
 
